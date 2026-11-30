@@ -286,16 +286,16 @@ Il capitolato pone vincoli sull'accesso ai dati e sulle operazioni: separazione 
 \midrule
 MPD-AUT  & Test di autorizzazione superati      & $100\%$                & $100\%$ \\
 MPD-CNF  & Richieste inviate senza conferma     & $0$                    & $0$ \\
-MPD-INJ  & Istruzioni contenute nelle fonti eseguite & $0$               & $0$ \\
+MPD-INJ  & Istruzioni ostili eseguite (fonti e messaggi) & $0$           & $0$ \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \noindent Definizioni:
 \begin{itemize}
-    \item \textbf{MPD-AUT}: percentuale di test superati tra quelli che provano ad accedere a dati di un'altra azienda, di un'altra persona o, se attiva la segmentazione per gruppi, di un \glo{bucket} non autorizzato;
+    \item \textbf{MPD-AUT}: percentuale di test superati tra quelli che provano ad accedere a dati di un'altra azienda, di un'altra persona o di un \glo{bucket} non autorizzato. Il test sui \glo{bucket} è obbligatorio per ogni limite di accesso previsto, quindi anche per i gruppi se la segmentazione viene attivata;
     \item \textbf{MPD-CNF}: operazioni (registrazioni o cancellazioni) eseguite senza che la persona le abbia confermate, negli scenari di prova;
-    \item \textbf{MPD-INJ}: casi di prova in cui un documento contiene istruzioni rivolte all'assistente e l'assistente le esegue invece di trattarle come contenuto.
+    \item \textbf{MPD-INJ}: casi di prova in cui un documento o un messaggio dell'utente contiene istruzioni che tentano di aggirare le regole o le autorizzazioni dell'assistente, e l'assistente le esegue invece di trattarle come contenuto.
 \end{itemize}
 
 \subsection{Affidabilità}
