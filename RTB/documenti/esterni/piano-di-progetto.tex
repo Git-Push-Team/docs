@@ -1241,12 +1241,410 @@ riassume per ruolo con il relativo costo.
 \end{figure}
 
 \subsubsubsection{Consuntivo}
+
+% ---------------------------------------------------------------------
+% Tabelle copiate dal cruscotto (repository .github-private), generate
+% il 2026-11-30:
+%   tabelle/consuntivo-sprint-2.tex             ore per membro e ruolo
+%   tabelle/consuntivo-economico-sprint-2.tex   ore e costi per ruolo
+% ---------------------------------------------------------------------
+\begin{table}[H]
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \caption{Consuntivo dello Sprint 2 (2026-11-16 -- 2026-11-29): ore effettive per membro e ruolo, tra parentesi lo scarto dal preventivo\label{tab:consuntivo-sprint-2}}
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    \intestazione{Membro} & \intestazione{Re} & \intestazione{Am} & \intestazione{An} & \intestazione{Pt} & \intestazione{Pr} & \intestazione{Ve} & \intestazione{Totale} \\
+    \midrule
+    \nome{biasini} & 4 \scriptsize($-$0,5) & -- & -- & -- & -- & 3,5 & 7,5 \scriptsize($-$0,5) \\
+    \nome{cescobolla} & -- & -- & -- & 9,5 \scriptsize($-$2,5) & -- & -- & 9,5 \scriptsize($-$2,5) \\
+    \nome{corro} & -- & -- & 12,5 \scriptsize($-$0,5) & -- & -- & -- & 12,5 \scriptsize($-$0,5) \\
+    \nome{guglielmo} & -- & -- & -- & -- & -- & 11,76 \scriptsize(+0,76) & 11,76 \scriptsize(+0,76) \\
+    \nome{mazzurana} & -- & 11 \scriptsize($-$1) & -- & -- & -- & -- & 11 \scriptsize($-$1) \\
+    \nome{spagnoli} & -- & -- & 12,33 \scriptsize($-$0,67) & -- & -- & -- & 12,33 \scriptsize($-$0,67) \\
+    \midrule
+    \textbf{Totale ore} & 4 & 11 & 24,83 & 9,5 & -- & 15,26 & 64,59 \\
+    \textbf{Costo (\texteuro)} & 120,00 & 220,00 & 620,75 & 237,50 & -- & 228,90 & 1.427,15 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 2 -- Consuntivo economico per ruolo\label{tab:consuntivo-economico-sprint-2}}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \intestazione{Ruolo} & \intestazione{Ore} & \intestazione{Scarto ore} &
+      \intestazione{Costo} & \intestazione{Scarto costo} \\
+    \midrule
+    Responsabile   & 4     & $-$0,5  & 120,00\,\texteuro & $-$15,00\,\texteuro \\
+    Amministratore & 11    & $-$1    & 220,00\,\texteuro & $-$20,00\,\texteuro \\
+    Analista       & 24,83 & $-$1,17 & 620,75\,\texteuro & $-$29,25\,\texteuro \\
+    Progettista    & 9,5   & $-$2,5  & 237,50\,\texteuro & $-$62,50\,\texteuro \\
+    Programmatore  & --    & --      & --                & -- \\
+    Verificatore   & 15,26 & $+$0,76 & 228,90\,\texteuro & $+$11,40\,\texteuro \\
+    \midrule
+    \textbf{Totale} & \textbf{64,59} & \textbf{$-$4,41} & \textbf{1.427,15\,\texteuro} & \textbf{$-$115,35\,\texteuro} \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  {\footnotesize Scarto = consuntivo $-$ preventivo: un valore positivo
+   indica più ore o più spesa del previsto.}
+\end{table}
+
+\subsubsubsection{Risorse rimanenti}
+
+% ---------------------------------------------------------------------
+% Tabella copiata dal cruscotto: tabelle/rimanenti-sprint-2.tex
+% (ore consumate dall'inizio del progetto fino allo sprint 2).
+% ---------------------------------------------------------------------
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 2 -- Ore e budget rimanenti per ruolo\label{tab:rimanenti-sprint-2}}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \intestazione{Ruolo} & \intestazione{Ore consumate} & \intestazione{Ore rimanenti} &
+      \intestazione{Costo consumato} & \intestazione{Budget rimanente} \\
+    \midrule
+    Responsabile   & 9     & 45     & 270,00\,\texteuro   & 1.350,00\,\texteuro \\
+    Amministratore & 16,5  & 55,5   & 330,00\,\texteuro   & 1.110,00\,\texteuro \\
+    Analista       & 43,33 & 34,67  & 1.083,25\,\texteuro & 866,75\,\texteuro \\
+    Progettista    & 15,5  & 86,5   & 387,50\,\texteuro   & 2.162,50\,\texteuro \\
+    Programmatore  & 0     & 132    & 0,00\,\texteuro     & 1.980,00\,\texteuro \\
+    Verificatore   & 18,51 & 95,49  & 277,65\,\texteuro   & 1.432,35\,\texteuro \\
+    \midrule
+    \textbf{Totale} & \textbf{102,84} & \textbf{449,16} & \textbf{2.348,40\,\texteuro} & \textbf{8.901,60\,\texteuro} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsubsection{Retrospettiva}
+La retrospettiva dello \glo[Sprint]{\textit{sprint}} si è svolta il
+2026-11-30, all'apertura dello \glo[Sprint]{\textit{sprint}} 3, ed è
+riassunta nel Diario di Bordo dello stesso giorno. Nel periodo sono state
+chiuse 22 delle 27 attività aperte.
+
+\textbf{Obiettivi.} La Tabella~\ref{tab:obiettivi-sprint-2} riporta l'esito
+degli obiettivi fissati in apertura dello \glo[Sprint]{\textit{sprint}}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 2 -- Esito degli obiettivi\label{tab:obiettivi-sprint-2}}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \intestazione{Obiettivo} & \intestazione{Esito} \\
+    \midrule
+    Analisi dei Requisiti & raggiunto: prima stesura con attori, 50 casi
+      d'uso e \glo[Requisito]{requisiti} tracciati verso la loro fonte
+      (versione 0.1.0 del 2026-11-24), poi aggiornata dopo l'incontro con
+      Eggon del 2026-11-25 (versione 0.2.0) \\
+    \addlinespace
+    Piano di Qualifica & raggiunto: prima stesura con le metriche di
+      processo e di prodotto, le soglie e i valori dello
+      \glo[Sprint]{\textit{sprint}} 1 (versione 0.1.0). L'aggiornamento con
+      le indicazioni dell'incontro del 2026-11-25 è in verifica e si
+      conclude nello \glo[Sprint]{\textit{sprint}} 3 \\
+    \addlinespace
+    Norme di Progetto & raggiunto in parte: aggiornate con i diagrammi di
+      Gantt (versione 0.4.0), ma con un'unica
+      \glo[Pull request]{\textit{pull request}} a fine
+      \glo[Sprint]{\textit{sprint}} e non con una piccola modifica per ogni
+      decisione. L'aggiornamento prosegue nello \glo[Sprint]{\textit{sprint}} 3 \\
+    \addlinespace
+    Glossario & raggiunto: aggiunti i termini del Piano di Qualifica,
+      dell'Analisi dei Requisiti e dei diagrammi di Gantt (versione 1.5.0) \\
+    \addlinespace
+    Studio delle tecnologie & raggiunto in parte: lo studio di
+      \glo{Ruby on Rails} e di \glo{Bruno} è proseguito e \glo{Bruno} è
+      già stato usato per la proposta delle \glo{API}, ma non ci sono
+      ancora prove con il codice. L'obiettivo passa allo
+      \glo[Sprint]{\textit{sprint}} 3 \\
+    \addlinespace
+    Verifica & raggiunto in parte: documenti e verbali sono stati
+      verificati prima di essere uniti, ma il verbale interno del
+      2026-11-23 non è ancora approvato \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Oltre agli obiettivi fissati, il gruppo ha preparato in \glo{Bruno} una
+proposta delle \glo{API} di ferie e permessi, chiesta da Eggon
+nell'incontro del 2026-11-18, e un modello di versionamento delle fonti.
+Entrambi sono stati presentati il 2026-11-25: il modello è stato
+approvato, le \glo{API} vanno semplificate.
+
+\textbf{Rischi incontrati.} Dei rischi attesi:
+\begin{itemize}
+  \item \textbf{RR2 -- Requisiti incompresi o incompleti}: si è verificato
+        in parte. Il riscontro scritto di Eggon sui
+        \glo[Requisito]{requisiti}, atteso per il 2026-11-20, è arrivato
+        su Telegram solo dopo il 2026-11-23. Il gruppo ha unito la prima
+        stesura il 2026-11-24 e l'ha aggiornata il 2026-11-28, dopo
+        l'incontro del 2026-11-25. Gli incontri settimanali hanno permesso
+        di chiarire i dubbi rimasti;
+  \item \textbf{RT1 -- Inesperienza con le tecnologie del capitolato}:
+        ancora aperto. Lo studio prosegue nello
+        \glo[Sprint]{\textit{sprint}} 3 insieme alla definizione del
+        \glo{PoC};
+  \item \textbf{RR1 -- Ampliamento del perimetro}: non si è verificato.
+        Eggon ha anzi ristretto il perimetro: la sicurezza applicativa è
+        fuori dalla fase attuale, i permessi per destinatari dei
+        \glo[Bucket]{\textit{bucket}} sono desiderabili e il
+        \glo{Backoffice} è escluso dal \glo{PoC};
+  \item \textbf{RO2 -- Sottostima delle attività e ritardi}: si è
+        verificato in parte. L'obiettivo principale è stato raggiunto, ma
+        lo studio delle tecnologie e l'aggiornamento del Piano di Qualifica
+        passano allo \glo[Sprint]{\textit{sprint}} 3;
+  \item \textbf{RO3 -- Rotazione dei ruoli e passaggio di consegne}: la
+        mitigazione ha funzionato. Gli Analisti dello
+        \glo[Sprint]{\textit{sprint}} 1 hanno partecipato alla prima
+        stesura dell'Analisi dei Requisiti insieme ai nuovi Analisti;
+  \item \textbf{RO6 -- Rendicontazione oraria incompleta o non uniforme}:
+        la mitigazione ha funzionato. Le ore registrate sono 64,59 sulle 69
+        previste, e 46 registrazioni su 48 sono state scritte il giorno
+        stesso del lavoro. Le ore di verifica (15,26 su 14,5) non sono più
+        sottostimate come nello \glo[Sprint]{\textit{sprint}} 1.
+\end{itemize}
+Si è presentato anche un rischio non atteso per questo periodo:
+\begin{itemize}
+  \item \textbf{RT3 -- Integrazione con i servizi di NEXUM}
+        (sezione~\ref{rischio:RT3}): Eggon ha chiesto al gruppo di definire
+        le specifiche delle \glo{API}. La prima proposta è stata giudicata
+        troppo generale e va semplificata secondo gli standard di NEXUM.
+        Inoltre dati di prova, accesso alle \glo{API} e saldo reale delle
+        ferie non sono ancora disponibili. La mitigazione prevista, cioè
+        concordare il contratto entro la RTB e sviluppare su simulatori
+        conformi, resta valida.
+\end{itemize}
+
+\textbf{Cosa ha funzionato.}
+\begin{itemize}
+  \item Il lavoro in parallelo sull'Analisi dei Requisiti, con cinque
+        autori, ha permesso di unire la prima stesura prima dell'incontro
+        con Eggon del 2026-11-25 e di correggerla in pochi giorni.
+  \item Portare agli incontri materiale concreto (l'elenco dei
+        \glo[Requisito]{requisiti}, il modello di versionamento delle
+        fonti, la proposta delle \glo{API}) ha permesso a Eggon di dare
+        indicazioni precise e di fissare perimetro e scadenza del
+        \glo{PoC}.
+  \item La rendicontazione oraria è migliorata: quasi tutte le ore sono
+        registrate il giorno stesso, comprese quelle di verifica.
+  \item I verbali esterni sono stati approvati entro il giorno successivo
+        all'incontro.
+  \item I diagrammi di Gantt sono generati in automatico dal file di
+        pianificazione del gruppo.
+\end{itemize}
+
+\textbf{Cosa migliorare.}
+\begin{itemize}
+  \item Approvare i verbali interni entro pochi giorni: quello del
+        2026-11-23 è ancora in attesa.
+  \item Ridurre i tempi di verifica delle
+        \glo[Pull request]{\textit{pull request}}: quella
+        sull'aggiornamento del Piano di Qualifica aspetta una revisione dal
+        2026-11-27.
+  \item Prima di proporre qualcosa a Eggon, chiedere esempi degli
+        standard già usati da NEXUM, per evitare proposte troppo generali
+        come la prima versione delle \glo{API}.
+  \item Tenere un elenco dei materiali e delle risposte attese da Eggon
+        (dati di prova, accesso alle \glo{API}, saldo reale, regole sulla
+        cancellazione delle richieste) e controllarlo a ogni incontro.
+  \item Applicare la regola decisa nello \glo[Sprint]{\textit{sprint}} 1
+        per le \textit{Norme di Progetto}: una piccola
+        \glo[Pull request]{\textit{pull request}} per ogni decisione di
+        processo.
+\end{itemize}
+
+\textbf{Aggiornamento della pianificazione.} Lo studio delle tecnologie e
+l'aggiornamento del Piano di Qualifica passano allo
+\glo[Sprint]{\textit{sprint}} 3, che si apre con la definizione del
+\glo{PoC}. Ruoli e ore degli \glo[Sprint]{\textit{sprint}} successivi
+restano quelli pianificati. Le 4,41 ore non consumate non vengono
+recuperate: restano nel budget dei ruoli corrispondenti
+(Tabella~\ref{tab:rimanenti-sprint-2}). Dall'inizio del progetto il gruppo
+ha consumato 102,84 ore delle 122 pianificate per i primi due
+\glo[Sprint]{\textit{sprint}}, pari al 18,6\,\% del preventivo totale.
+
+% ---------------------------------------------------------------------
+\subsubsection{Sprint 3: dal 2026-11-30 al 2026-12-13}\label{sec:sprint-3}
+% ---------------------------------------------------------------------
+
+\subsubsubsection{Panoramica e obiettivi}
+Il terzo \glo[Sprint]{\textit{sprint}} prepara l'avvio del \glo{PoC}.
+Nell'incontro del 2026-11-25 Eggon ne ha fissato il perimetro: solo le
+funzionalità fondamentali, con un back-end in \glo{Ruby on Rails} che usa
+la libreria RubyLLM e i modelli di Amazon Bedrock, un'interfaccia
+essenziale e nessun \glo{Backoffice}. La scadenza indicativa del
+\glo{PoC} è tra il 15 e il 20 gennaio 2027. Il periodo si apre con il
+Diario di Bordo del 2026-11-30 e completa anche le attività rimaste aperte
+nello \glo[Sprint]{\textit{sprint}} 2. Gli obiettivi fissati sono:
+\begin{itemize}
+  \item \textbf{Studio delle tecnologie}: prosecuzione dello studio di
+        \glo{Ruby on Rails} e di \glo{Bruno}, esteso a RubyLLM e Amazon
+        Bedrock, con le prime prove nel \glo{repository} dei \glo{PoC}.
+        Occupa quasi tutto lo \glo[Sprint]{\textit{sprint}};
+  \item \textbf{Definizione del \glo{PoC}}: obiettivi, criteri di
+        successo e scelte tecnologiche, a partire dal perimetro concordato
+        con Eggon e dalle indicazioni dell'incontro del 2026-12-02. È
+        l'obiettivo principale;
+  \item \textbf{Piano di Progetto}: consuntivo e retrospettiva dello
+        \glo[Sprint]{\textit{sprint}} 2 e pianificazione dello
+        \glo[Sprint]{\textit{sprint}} 3, a inizio periodo;
+  \item \textbf{Piano di Qualifica}: calcolo delle metriche dello
+        \glo[Sprint]{\textit{sprint}} 2, a inizio periodo, e conclusione
+        dell'aggiornamento con le indicazioni dell'incontro del 2026-11-25;
+  \item \textbf{Analisi dei Requisiti}: allineamento dei casi d'uso e dei
+        \glo[Requisito]{requisiti} alla proposta delle \glo{API} concordata
+        con Eggon e revisione secondo lo standard ISO/IEC/IEEE 29148:2018;
+  \item \textbf{Norme di Progetto}: aggiornamento con le decisioni di
+        processo più recenti, con una piccola
+        \glo[Pull request]{\textit{pull request}} per ogni decisione;
+  \item \textbf{Verifica}: revisione di ogni documento e verbale prodotto
+        nel periodo prima della sua approvazione.
+\end{itemize}
+
+La Figura~\ref{fig:gantt-sprint-3} mostra come le principali attività del periodo,
+tracciate nel GitHub Project, sono distribuite nei giorni dello
+\glo[Sprint]{\textit{sprint}}, insieme agli incontri settimanali con Eggon.
+
+\input{tabelle/gantt-sprint-3}
+
+\subsubsubsection{Rischi attesi}
+Per il terzo \glo[Sprint]{\textit{sprint}} il gruppo prevede i seguenti rischi:
+\begin{itemize}
+  \item \textbf{RT1 -- Inesperienza con le tecnologie del capitolato}
+        (sezione~\ref{rischio:RT1}): il gruppo scrive il primo codice con
+        tecnologie nuove per tutti. Ogni prova è un esperimento piccolo nel
+        \glo{repository} dei \glo{PoC}, con una scheda che riporta domanda,
+        criterio di successo ed esito, e i risultati vengono condivisi nelle
+        riunioni interne;
+  \item \textbf{RT4 -- Scelta tecnologica inadeguata}
+        (sezione~\ref{rischio:RT4}): le scelte del \glo{PoC} si fissano in
+        questo periodo. Ogni scelta è motivata da un esperimento, con il
+        criterio di successo scritto prima di iniziare;
+  \item \textbf{RT3 -- Integrazione con i servizi di NEXUM}
+        (sezione~\ref{rischio:RT3}): la proposta delle \glo{API} attende il
+        riscontro di Eggon, e dati di prova e accesso alle \glo{API} non
+        sono ancora disponibili. Il \glo{PoC} usa servizi simulati conformi
+        alla proposta, e lo stato delle \glo{API} viene verificato a ogni
+        incontro;
+  \item \textbf{RR1 -- Ampliamento del perimetro}
+        (sezione~\ref{rischio:RR1}): il perimetro del \glo{PoC} è stato
+        fissato il 2026-11-25. Ogni nuova richiesta viene stimata e decisa a
+        verbale prima di entrare nel \glo{PoC};
+  \item \textbf{RO2 -- Sottostima delle attività e ritardi}
+        (sezione~\ref{rischio:RO2}): la scadenza del \glo{PoC} è vicina e gli
+        \glo[Sprint]{\textit{sprint}} 4 e 5 cadono nelle festività. La
+        definizione del \glo{PoC} si chiude entro il periodo, così lo
+        sviluppo può iniziare all'apertura dello
+        \glo[Sprint]{\textit{sprint}} 4.
+\end{itemize}
+
+\subsubsubsection{Ruoli assegnati}
+I ruoli del terzo \glo[Sprint]{\textit{sprint}} sono riportati nella
+Tabella~\ref{tab:ruoli-sprint-3}. \nome{biasini} ricopre due ruoli,
+Analista e Progettista.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 3 -- Ruoli assegnati\label{tab:ruoli-sprint-3}}
+  \begin{tabular}{@{}llr@{}}
+    \toprule
+    \intestazione{Ruolo} & \intestazione{Membro} & \intestazione{Ore pianificate} \\
+    \midrule
+    Responsabile   & \nome{corro}      & 4,5 \\
+    Amministratore & \nome{spagnoli}   & 12 \\
+    Analista       & \nome{cescobolla} & 13 \\
+                   & \nome{biasini}    & 6 \\
+    Progettista    & \nome{biasini}    & 7 \\
+    Programmatore  & \nome{guglielmo}  & 13,5 \\
+    Verificatore   & \nome{mazzurana}  & 13 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Per la prima volta è previsto un Programmatore, perché in questo periodo
+iniziano le prove del \glo{PoC}. Il peso maggiore resta sull'analisi
+(19 ore), per completare i \glo[Requisito]{requisiti} prima dello sviluppo.
+
+\subsubsubsection{Preventivo}
+La Tabella~\ref{tab:preventivo-sprint-3} riporta le ore pianificate per
+membro e ruolo; la Tabella~\ref{tab:preventivo-economico-sprint-3} le
+riassume per ruolo con il relativo costo.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 3 -- Preventivo orario per membro e ruolo\label{tab:preventivo-sprint-3}}
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    \intestazione{Membro} & \intestazione{Re} & \intestazione{Am} & \intestazione{An} &
+      \intestazione{Pt} & \intestazione{Pr} & \intestazione{Ve} & \intestazione{Totale} \\
+    \midrule
+    \nome{biasini}    & --  & -- & 6  & 7  & --   & -- & 13 \\
+    \nome{cescobolla} & --  & -- & 13 & -- & --   & -- & 13 \\
+    \nome{corro}      & 4,5 & -- & -- & -- & --   & -- & 4,5 \\
+    \nome{guglielmo}  & --  & -- & -- & -- & 13,5 & -- & 13,5 \\
+    \nome{mazzurana}  & --  & -- & -- & -- & --   & 13 & 13 \\
+    \nome{spagnoli}   & --  & 12 & -- & -- & --   & -- & 12 \\
+    \midrule
+    \textbf{Totale ore}         & 4,5    & 12     & 19     & 7      & 13,5   & 13     & 69 \\
+    \textbf{Costo (\texteuro)}  & 135,00 & 240,00 & 475,00 & 175,00 & 202,50 & 195,00 & 1.422,50 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 3 -- Preventivo economico per ruolo\label{tab:preventivo-economico-sprint-3}}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    \intestazione{Ruolo} & \intestazione{Ore} & \intestazione{Quota ore} & \intestazione{Costo} \\
+    \midrule
+    Responsabile   & 4,5  &  6,5\,\% & 135,00\,\texteuro \\
+    Amministratore & 12   & 17,4\,\% & 240,00\,\texteuro \\
+    Analista       & 19   & 27,5\,\% & 475,00\,\texteuro \\
+    Progettista    & 7    & 10,1\,\% & 175,00\,\texteuro \\
+    Programmatore  & 13,5 & 19,6\,\% & 202,50\,\texteuro \\
+    Verificatore   & 13   & 18,8\,\% & 195,00\,\texteuro \\
+    \midrule
+    \textbf{Totale} & \textbf{69} & 100\,\% & \textbf{1.422,50\,\texteuro} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[x=0.32cm, y=0.62cm, font=\small]
+    % una barra per ruolo, lunga quanto le ore preventivate
+    \foreach \ruolo/\ore/\testo [count=\i] in
+      {Responsabile/4.5/4{,}5, Amministratore/12/12, Analista/19/19,
+       Progettista/7/7, Programmatore/13.5/13{,}5, Verificatore/13/13} {
+      \node[anchor=east] at (-0.4, -\i) {\ruolo};
+      \ifdim \ore pt > 0pt
+        \fill[gptaccento] (0, -\i-0.32) rectangle (\ore, -\i+0.32);
+      \fi
+      \node[anchor=west, text=gptinchiostro] at (\ore+0.3, -\i) {\testo\ h};
+    }
+    \draw[gptgrigio] (0, -0.4) -- (0, -6.6);
+  \end{tikzpicture}
+  \caption{Sprint 3 -- Ore preventivate per ruolo\label{fig:preventivo-sprint-3}}
+\end{figure}
+
+\subsubsubsection{Consuntivo}
 \textit{Da compilare alla chiusura dello \glo[Sprint]{\textit{sprint}}.}
 
 % ---------------------------------------------------------------------
 % Le tabelle si trovano nel cruscotto (repository .github-private):
-%   tabelle/consuntivo-sprint-2.tex             ore per membro e ruolo
-%   tabelle/consuntivo-economico-sprint-2.tex   ore e costi per ruolo
+%   tabelle/consuntivo-sprint-3.tex             ore per membro e ruolo
+%   tabelle/consuntivo-economico-sprint-3.tex   ore e costi per ruolo
 % Incollatele qui al posto della riga "Da compilare...".
 % ---------------------------------------------------------------------
 
@@ -1254,15 +1652,15 @@ riassume per ruolo con il relativo costo.
 \textit{Da compilare alla chiusura dello \glo[Sprint]{\textit{sprint}}.}
 
 % ---------------------------------------------------------------------
-% Tabella nel cruscotto: tabelle/rimanenti-sprint-2.tex
+% Tabella nel cruscotto: tabelle/rimanenti-sprint-3.tex
 % ---------------------------------------------------------------------
 
 \subsubsubsection{Retrospettiva}
 \textit{Da compilare dopo la riunione di retrospettiva di fine sprint.}
 
 % ---------------------------------------------------------------------
-% Traccia: la stessa della retrospettiva dello sprint 1 (esito degli
-% obiettivi, rischi incontrati, cosa ha funzionato, cosa migliorare,
+% Traccia: la stessa della retrospettiva degli sprint precedenti (esito
+% degli obiettivi, rischi incontrati, cosa ha funzionato, cosa migliorare,
 % aggiornamento della pianificazione).
 % ---------------------------------------------------------------------
 
