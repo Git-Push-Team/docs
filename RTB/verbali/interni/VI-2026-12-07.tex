@@ -1,0 +1,86 @@
+\documentclass[verbale=interno]{gpt}
+ 
+\titolo{Studio delle tecnologie e primo scheletro architetturale}
+\data{2026-12-07}
+\orario{18:00}{20:00}
+\luogo{Discord}
+\redattore{spagnoli}
+\verificatore{mazzurana}
+%\assenti{}
+ 
+\componenti{biasini,cescobolla,corro,guglielmo,mazzurana,spagnoli}
+ 
+\begin{document}
+ 
+\section{Ordine del giorno}
+\begin{enumerate}
+  \item Studio comune delle tecnologie.
+  \item Chiusura delle \textit{issue} pendenti.
+  \item Primo scheletro architetturale del \textit{Proof of Concept} (PoC).
+  \item Ratifica delle decisioni tecniche.
+  \item Assegnazione delle attività.
+\end{enumerate}
+ 
+\clearpage
+ 
+\section{Svolgimento}
+ 
+\subsection{Studio comune delle tecnologie}
+Il gruppo ha studiato insieme le tecnologie necessarie al progetto, tra cui Bruno, i servizi AWS e gli altri strumenti individuati per il PoC.
+ 
+\subsection{Chiusura delle issue pendenti}
+Il gruppo ha chiuso le \textit{issue} rimaste aperte.
+ 
+\subsection{Primo scheletro architetturale}
+Sulla base dello studio comune, il gruppo ha visualizzato quello che potrebbe essere un primo scheletro architetturale del PoC.
+Partendo da questo, il Progettista si impegna a presentare una proposta di architettura entro mercoledì 9 dicembre 2026.
+ 
+\subsection{Ratifica delle decisioni tecniche}
+In seguito allo studio comune, il gruppo ha ratificato le decisioni tecniche riportate nella sezione \textit{Decisioni}.
+ 
+\subsection{Assegnazione delle attività}
+In attesa della proposta del Progettista, il gruppo ha distribuito le attività:
+\begin{itemize}
+  \item l'Amministratore predispone il repository del PoC;
+  \item il Programmatore avvia i primi test ed esperimenti e carica la struttura del progetto;
+  \item il Responsabile definisce il \textit{Way of Working} per il PoC;
+  \item gli Analisti verificano che l'architettura proposta soddisfi i requisiti, eventualmente aggiornandoli, esaminano le API inviate dalla proponente e redigono le domande da porle.
+\end{itemize}
+ 
+\section{Decisioni}
+\begin{decisioni}
+  \decisione{Vale il contratto API di Eggon: la \textit{collection} si copia identica in \texttt{contratto-api/eggon/} e i test usano i suoi esempi e i suoi schemi.}
+  \decisione{L'applicazione parla con NEXUM solo tramite la porta \texttt{Nexum::Gateway}, con un adattatore simulato (tabelle \texttt{sim\_}) e uno HTTP verso le API di Eggon.}
+  \decisione{Ogni classe riceve le dipendenze nel costruttore, con i valori predefiniti dalle fabbriche in \texttt{config/initializers/}, unico punto in cui compaiono gli adattatori concreti.}
+  \decisione{Test con Minitest in TDD, prove di contratto per ogni porta, rete bloccata da WebMock, corpi verificati con \texttt{json\_schemer} e copertura misurata con SimpleCov.}
+  \decisione{I vettori per la strategia RAG stanno in PostgreSQL con l'estensione pgvector, usata da Rails tramite la gem \texttt{neighbor}.}
+  \decisione{Il server MCP (gem \texttt{mcp}) non conserva sessioni, ricava il dipendente solo da un token interno firmato e di breve durata, non scrive su NEXUM ed è chiamato nello stesso processo.}
+  \decisione{Gli inserimenti si ripetono senza duplicati: la chiave di idempotenza nasce alla conferma della richiesta, si salva prima della chiamata e si riusa a ogni tentativo.}
+  \decisione{Le versioni dei componenti sono quelle disponibili su RubyGems, saranno fissate in \texttt{Gemfile.lock}.}
+\end{decisioni}
+ 
+\section{Azioni da intraprendere}
+\begin{azioni}
+  \azione[doc\#173]{Stesura verbale interno della riunione odierna.}{spagnoli}{08/12/2026}
+  \azione[poc\#4]{Sviluppo di una proposta di architettura da discutere con Eggon mercoledì.}{biasini}{09/12/2026}
+  \azione[poc\#5]{Strutturazione del repository del PoC e della CI.}{spagnoli}{11/12/2026}
+  \azione[poc\#8]{Aggiunta dei modelli GitHub, della CI e di Dependabot.}{spagnoli, guglielmo}{09/12/2026}
+  \azione[poc\#6]{Fondamenta del PoC.}{guglielmo}{08/12/2026}
+  \azione[poc\#7]{Aggiunta del contratto di Eggon e della verifica dei suoi esempi.}{guglielmo}{08/12/2026}
+  \azione[poc\#9]{Aggiunta delle mappe per gli agenti e aggiornamento del README.}{guglielmo}{09/12/2026}
+  \azione[poc\#10]{Preparazione del database all'avvio di ogni container.}{guglielmo}{10/12/2026}
+  \azione[poc\#13]{NEXUM simulata con errori, porta e oggetti del dominio, anteprima, inserimento e cancellazione simulati.}{guglielmo}{13/12/2026}
+  \azione[poc\#14]{Preparazione di tre esperimenti per il PoC.}{guglielmo}{13/12/2026}
+  \azione[doc\#172]{Aggiornare le norme di progetto secondo \textit{way of working} del poc}{corro}{11/12/2026}
+  \azione[doc\#174]{Allineamento ore del file .toml al Piano di Progetto}{corro}{10/12/2026}
+  \azione[.github\#8]{Aggiornare gli obiettivi nel toml}{corro}{12/12/2026}
+  \azione[poc\#11]{Inserimento delle milestone discusse durante la riunione.}{spagnoli}{12/12/2026}
+  \azione[poc\#12]{Verifica che l'architettura proposta soddisfi i requisiti trattati finora ed eventuale aggiornamento dei requisiti.}{cescobolla,biasini}{12/12/2026}
+  \azione[poc\#15]{Valutazione delle API proposte da Eggon e preparazione delle domande per l'incontro.}{mazzurana,guglielmo}{09/12/2026}
+\end{azioni}
+ 
+\section{Prossima riunione}
+Il prossimo appuntamento è l'incontro settimanale con Eggon di mercoledì 9 dicembre 2026 alle 17:00, a cui il gruppo mostrerà una soluzione architetturale per la poc e porterà le domande sulle API inviate dalla proponente.
+ 
+\end{document}
+ 
