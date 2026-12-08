@@ -549,4 +549,78 @@ I rischi verificatisi sono RR2 e RT1, attesi, e RO6 e RO7, non previsti. MPC-QMS
 
 Gli scostamenti sono coerenti con un primo \glo[Sprint]{\textit{sprint}} di avvio e sono stati discussi nella \glo{retrospettiva} del 2026-11-18. Le azioni correttive (registrazione delle ore il giorno stesso, date di scadenza nelle \glo[Issue]{\textit{issue}}, \textit{Norme di Progetto} aggiornate con piccole \textit{pull request}) sono riportate nel \textit{Piano di Progetto}.
 
+\subsection{Sprint 2: dal 2026-11-16 al 2026-11-29}
+
+\subsubsection{Fornitura}
+I valori sono cumulati dall'inizio del progetto e calcolati dai preventivi e dai consuntivi degli \glo[Sprint]{\textit{sprint}} 1 e 2 riportati nel \textit{Piano di Progetto}. Dei 6 obiettivi fissati per lo \glo[Sprint]{\textit{sprint}} 2 ne sono stati raggiunti 4: le \textit{Norme di Progetto} e lo studio delle tecnologie sono stati raggiunti solo in parte, quindi sono contati come non raggiunti. L'EV dello \glo[Sprint]{\textit{sprint}} 2 vale $1.542{,}50 \times 4/6 = 1.028{,}33$\,\texteuro, da sommare agli 894,38\,\texteuro{} dello \glo[Sprint]{\textit{sprint}} 1.
+
+\begin{table}[H]
+	\centering
+	\caption{Sprint 2 -- Metriche di fornitura}
+	\begin{tabularx}{\linewidth}{@{}lXrc@{}}
+		\toprule
+		\intestazione{ID} & \intestazione{Metrica} & \intestazione{Valore} & \intestazione{Esito} \\
+		\midrule
+		MPC-PV  & Planned Value                 & 2.735,00\,\texteuro & -- \\
+		MPC-AC  & Actual Cost                   & 2.348,40\,\texteuro & -- \\
+		MPC-EV  & Earned Value ($894{,}38 + 1.028{,}33$) & 1.922,71\,\texteuro & -- \\
+		MPC-CV  & Cost Variance                 & $-$425,69\,\texteuro ($-$22,1\,\%) & non conforme \\
+		MPC-SV  & Schedule Variance             & $-$812,29\,\texteuro ($-$29,7\,\%) & non conforme \\
+		MPC-CPI & Cost Performance Index        & 0,82                 & non conforme \\
+		MPC-SPI & Schedule Performance Index    & 0,70                 & non conforme \\
+		MPC-EAC & Estimate at Completion        & 13.740,77\,\texteuro ($+$22,1\,\%) & non conforme \\
+		MPC-ETC & Estimate to Complete          & 11.392,37\,\texteuro (128\,\% del residuo) & non conforme \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+La spesa effettiva è inferiore a quella pianificata: l'AC è il 14,1\,\% sotto il PV. Gli indici sfavorevoli dipendono quindi dagli obiettivi non completati, che nell'EV valgono zero anche quando sono stati raggiunti in parte: nello \glo[Sprint]{\textit{sprint}} 1 l'Analisi dei Requisiti e lo studio delle tecnologie, nello \glo[Sprint]{\textit{sprint}} 2 le \textit{Norme di Progetto} e ancora lo studio delle tecnologie. Per lo stesso motivo l'EAC è probabilmente pessimistico. Rispetto allo \glo[Sprint]{\textit{sprint}} 1 il CPI scende da 0,97 a 0,82 e lo SPI da 0,75 a 0,70. Il dato orario dello \glo[Sprint]{\textit{sprint}} 2 è invece affidabile, perché le ore sono state registrate quasi sempre il giorno stesso (rischio RO6 del \textit{Piano di Progetto}).
+
+\subsubsection{Documentazione}
+Valori misurati alla chiusura dello \glo[Sprint]{\textit{sprint}} sui documenti scritti o modificati nel periodo.
+
+\begin{table}[H]
+	\centering
+	\caption{Sprint 2 -- Indice di Gulpease e correttezza ortografica}
+	\begin{tabularx}{\linewidth}{@{}Xrrc@{}}
+		\toprule
+		\intestazione{Documento} & \intestazione{MPC-GULP} & \intestazione{MPC-ORT} & \intestazione{Esito} \\
+		\midrule
+		Analisi dei Requisiti      & 59,8 & 0 & accettabile \\
+		Piano di Progetto          & 49,7 & 0 & accettabile \\
+		Piano di Qualifica         & 50,6 & 0 & accettabile \\
+		Norme di Progetto          & 48,1 & 0 & accettabile \\
+		Glossario                  & 45,8 & 0 & accettabile \\
+		Verbale esterno 2026-11-18 & 54,1 & 0 & accettabile \\
+		Verbale esterno 2026-11-25 & 54,2 & 0 & accettabile \\
+		Verbale interno 2026-11-05 & 48,5 & 0 & accettabile \\
+		Verbale interno 2026-11-16 & 52,9 & 0 & accettabile \\
+		Verbale interno 2026-11-18 & 56,9 & 0 & accettabile \\
+		Verbale interno 2026-11-23 & 57,0 & 0 & accettabile \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+Tutti i documenti superano la soglia accettabile di leggibilità; l'Analisi dei Requisiti è vicina a quella ottimale. I refusi segnalati nello \glo[Sprint]{\textit{sprint}} 1 sono stati corretti. Le segnalazioni rimaste sono falsi positivi: termini tecnici corretti (per esempio \textit{idempotenza}, \textit{postcondizioni}, \textit{metadati}), parole composte con il trattino e indicazioni di stile sulla \textit{d} eufonica. I termini tecnici vanno aggiunti all'elenco delle parole ammesse dallo script.
+
+\subsubsection{Gestione dei processi e della qualità}
+\begin{table}[H]
+	\centering
+	\caption{Sprint 2 -- Metriche di gestione}
+	\begin{tabularx}{\linewidth}{@{}lXrc@{}}
+		\toprule
+		\intestazione{ID} & \intestazione{Metrica} & \intestazione{Valore} & \intestazione{Esito} \\
+		\midrule
+		MPC-EO  & Efficienza oraria ($1 - 4{,}41/69$)  & 94\,\%  & accettabile \\
+		MPC-PRI & Percentuale rischi inattesi (1 su 4) & 25\,\%  & accettabile \\
+		MPC-TV  & Tempo medio di verifica (23 \glo[Pull request]{\textit{pull request}}) & 13 ore & ottimale \\
+		MPC-QMS & Quality Metrics Satisfied (5 su 11)  & 45\,\%  & non conforme \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+I rischi verificatisi sono RR2, RT1 e RO2, attesi, e RT3, non previsto per il periodo. MPC-TV è calcolato dal cruscotto interno sulle \glo[Pull request]{\textit{pull request}} approvate nello \glo[Sprint]{\textit{sprint}}. MPC-QMS considera le undici metriche con una soglia già misurabili: CV, SV, CPI, SPI, EAC, ETC, GULP, ORT, EO, PRI e TV. MPC-RSI si misurerà dopo l'approvazione della prima versione dell'\textit{Analisi dei Requisiti}; le metriche sul codice dall'avvio del \glo{PoC}.
+
+Rispetto allo \glo[Sprint]{\textit{sprint}} 1 migliorano efficienza oraria, rischi inattesi e documentazione. Le metriche di fornitura restano non conformi per gli obiettivi non completati. Le azioni correttive sono riportate nella \glo{retrospettiva} dello \glo[Sprint]{\textit{sprint}} 2 del \textit{Piano di Progetto}: chiudere gli obiettivi rimasti aperti nello \glo[Sprint]{\textit{sprint}} 3 e approvare i verbali interni entro pochi giorni.
+
 \end{document}
