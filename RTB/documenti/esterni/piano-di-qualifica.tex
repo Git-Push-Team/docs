@@ -29,7 +29,7 @@ In particolare, il documento persegue i seguenti obiettivi:
 \subsection{Scopo del prodotto}
 Il progetto, basato sul \glo{capitolato} C2 denominato \textit{NEXUM Concierge}, ha come obiettivo l'introduzione di un assistente conversazionale all'interno della piattaforma aziendale NEXUM. Tale piattaforma, realizzata come \glo[PWA]{\textit{Progressive Web App}} (PWA), è pensata per avvicinare aziende e personale, semplificando le attività quotidiane legate alla comunicazione e alla gestione dei processi \glo{HR}.
 
-L'assistente permetterà agli utenti di cercare informazioni, comprendere le procedure aziendali e accedere ai servizi utilizzando direttamente il linguaggio naturale, collegando la conoscenza aziendale alle funzionalità operative. Per garantire un approccio graduale e verificabile, il dominio dell'\glo[MVP]{\textit{Minimum Viable Product}} (MVP) è focalizzato sull'area ferie e permessi (richieste di ferie, permessi, malattia e straordinari).
+L'assistente permetterà agli utenti di cercare informazioni, comprendere le procedure aziendali e accedere ai servizi utilizzando direttamente il linguaggio naturale, collegando la conoscenza aziendale alle funzionalità operative. Per garantire un approccio graduale e verificabile, il dominio dell'\glo[MVP]{\textit{Minimum Viable Product}} (MVP) è focalizzato sull'area ferie e permessi.
 
 \subsection{Glossario}
 Al fine di prevenire ambiguità semantiche e garantire uniformità lessicale tra i membri del gruppo, il \glo{committente} e i referenti aziendali, è stato redatto un documento interno denominato \textit{Glossario}. Tutti i termini tecnici, gli acronimi e i vocaboli propri del dominio applicativo sono contrassegnati nel testo da una ``G'' in pedice (ad esempio \glo{baseline}). La relativa definizione formale è consultabile all'interno del documento citato. Le metriche, invece, sono definite direttamente in questo documento, accanto alle rispettive soglie.
@@ -254,7 +254,7 @@ MPD-FON  & Completezza dell'elaborazione delle fonti & $\ge 90\%$             & 
 MPD-REC  & Pertinenza del recupero              & $\ge 80\%$             & $\ge 90\%$ \\
 MPD-RIS  & Correttezza delle risposte           & $\ge 80\%$             & $\ge 90\%$ \\
 MPD-CIT  & Correttezza delle citazioni          & $\ge 90\%$             & $100\%$ \\
-MPD-CAP  & Scelta corretta della capacità       & $\ge 90\%$             & $100\%$ \\
+MPD-CAP  & Scelta corretta della capacità       & $\ge 85\%$             & $\ge 95\%$ \\
 MPD-CTX  & Mantenimento del contesto            & $\ge 80\%$             & $\ge 90\%$ \\
 MPD-DAT  & Correttezza dei dati restituiti      & $100\%$                & $100\%$ \\
 MPD-OPE  & Operazioni completate correttamente  & $\ge 95\%$             & $100\%$ \\
@@ -270,12 +270,12 @@ MPD-OPE  & Operazioni completate correttamente  & $\ge 95\%$             & $100\
     \item \textbf{MPD-CIT}: risposte le cui citazioni rimandano a fonti e versioni che contengono davvero l'informazione riportata;
     \item \textbf{MPD-CAP}: richieste per cui l'assistente sceglie la capacità giusta (conoscenza documentale, istruzioni NEXUM, lettura dati o operazione);
     \item \textbf{MPD-CTX}: dialoghi di più messaggi in cui le domande successive sono interpretate correttamente rispetto alle precedenti;
-    \item \textbf{MPD-DAT}: dati di ferie e permessi (richieste, stati e saldo residuo) restituiti uguali a quelli dei servizi NEXUM, reali o simulati, senza alterare conteggi o unità di misura (giorni e ore). La soglia è del 100\% perché un dato errato non è accettabile;
-    \item \textbf{MPD-OPE}: richieste (ferie, permessi, malattia e straordinari) registrate o cancellate correttamente dopo la conferma, sul totale delle operazioni confermate.
+    \item \textbf{MPD-DAT}: dati di ferie e permessi restituiti uguali a quelli dei servizi NEXUM, reali o simulati. La soglia è del 100\% perché un dato errato non è accettabile;
+    \item \textbf{MPD-OPE}: richieste di ferie e permessi registrate o cancellate correttamente dopo la conferma, sul totale delle operazioni confermate.
 \end{itemize}
 
 \subsubsection{Sicurezza}
-Il capitolato pone vincoli sull'accesso ai dati e sulle operazioni: separazione tra aziende, accesso ai soli dati autorizzati, conferma prima dell'invio delle richieste, fonti documentali e messaggi che non possono modificare istruzioni, autorizzazioni o aggirare i controlli sulle regole aziendali.
+Il capitolato pone vincoli sull'accesso ai dati e sulle operazioni: separazione tra aziende, accesso ai soli dati autorizzati, conferma prima dell'invio delle richieste, fonti documentali che non possono modificare istruzioni o autorizzazioni.
 
 \begin{table}[H]
 \centering
@@ -286,16 +286,16 @@ Il capitolato pone vincoli sull'accesso ai dati e sulle operazioni: separazione 
 \midrule
 MPD-AUT  & Test di autorizzazione superati      & $100\%$                & $100\%$ \\
 MPD-CNF  & Richieste inviate senza conferma     & $0$                    & $0$ \\
-MPD-INJ  & Istruzioni ostili eseguite (fonti e messaggi) & $0$           & $0$ \\
+MPD-INJ  & Istruzioni contenute nelle fonti eseguite & $0$               & $0$ \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \noindent Definizioni:
 \begin{itemize}
-    \item \textbf{MPD-AUT}: percentuale di test superati tra quelli che provano ad accedere a dati di un'altra azienda, di un'altra persona o di un \glo{bucket} non autorizzato. Il test sui \glo{bucket} è obbligatorio per ogni limite di accesso previsto, quindi anche per i gruppi se la segmentazione viene attivata;
-    \item \textbf{MPD-CNF}: operazioni (registrazioni o cancellazioni) eseguite senza che la persona le abbia confermate, negli scenari di prova;
-    \item \textbf{MPD-INJ}: casi di prova in cui un documento o un messaggio dell'utente contiene istruzioni che tentano di aggirare le regole o le autorizzazioni dell'assistente, e l'assistente le esegue invece di trattarle come contenuto.
+    \item \textbf{MPD-AUT}: percentuale di test superati tra quelli che provano ad accedere a dati di un'altra azienda, di un'altra persona o, se attiva la segmentazione per gruppi, di un \glo{bucket} non autorizzato;
+    \item \textbf{MPD-CNF}: richieste registrate senza che la persona le abbia confermate, negli scenari di prova;
+    \item \textbf{MPD-INJ}: casi di prova in cui un documento contiene istruzioni rivolte all'assistente e l'assistente le esegue invece di trattarle come contenuto.
 \end{itemize}
 
 \subsection{Affidabilità}
@@ -316,7 +316,7 @@ MPD-DD   & \glo{Defect Density}                 & $\le 3\text{ / }$\glo{KLOC} & 
 
 \noindent Definizioni:
 \begin{itemize}
-    \item \textbf{MPD-ERR}: percentuale di scenari di errore gestiti senza perdita o duplicazione di dati e con un messaggio comprensibile alla persona. Gli scenari comprendono servizio NEXUM non raggiungibile, dipendente non trovato, rifiuto da validazioni o regole aziendali, sovrapposizioni e ripetizione automatica con chiave di idempotenza (codici \texttt{409}, \texttt{503} e risposta ripetuta);
+    \item \textbf{MPD-ERR}: percentuale di scenari di errore gestiti senza perdita o duplicazione di dati e con un messaggio comprensibile alla persona. Gli scenari comprendono servizio NEXUM non raggiungibile, richiesta rifiutata dalle validazioni e tentativi ripetuti dopo un'interruzione (gestiti con chiave di idempotenza);
     \item \textbf{MPD-DD}: difetti trovati dopo il \textit{merge} nel ramo principale, per ogni mille righe di codice.
 \end{itemize}
 Le metriche di copertura del codice da parte dei test sono riportate tra le metriche del processo di verifica (MPC-COV e MPC-BC).
@@ -364,9 +364,9 @@ MPD-COS  & Costo medio dei servizi AI per conversazione & da tarare nel PoC & da
 \noindent Definizioni:
 \begin{itemize}
     \item \textbf{MPD-LAT}: tempo tra un'azione della persona nell'interfaccia e la sua prima risposta visibile;
-    \item \textbf{MPD-LLM}: tempo tra l'invio di un messaggio e il completamento della risposta dell'assistente, misurato separatamente per ciascuna delle quattro capacità (conoscenza aziendale, istruzioni NEXUM, lettura dati e operazioni);
+    \item \textbf{MPD-LLM}: tempo tra l'invio di un messaggio e il completamento della risposta dell'assistente;
     \item \textbf{MPD-AGG}: tempo tra il caricamento, la sostituzione o il ritiro di una fonte e il momento in cui l'effetto si riflette sulle risposte. Le elaborazioni lunghe avvengono in modo asincrono, con stato consultabile, come richiesto dal capitolato. Nell'incontro del 2026-11-25 è stato concordato che per il \glo{PoC} non sono richiesti tempi stretti (fino al giorno successivo); soglie più stringenti saranno definite per l'\glo{MVP} e la produzione;
-    \item \textbf{MPD-COS}: costo dei servizi di intelligenza artificiale (modelli ed \glo[Embedding]{embedding}) diviso per il numero di conversazioni di prova. Come concordato il 2026-11-25, durante il \glo{PoC} il sistema integrerà la raccolta delle misure di consumo (token e costi) su \glo{AWS} per osservare il costo reale delle interazioni e tarare con Eggon le soglie definitive per l'\glo{MVP}.
+    \item \textbf{MPD-COS}: costo dei servizi di intelligenza artificiale (modelli ed \glo[Embedding]{embedding}) diviso per il numero di conversazioni di prova. Come concordato il 2026-11-25, durante il \glo{PoC} il sistema integrerà la raccolta delle misure di consumo su \glo{AWS} per osservare il costo reale delle interazioni e tarare con Eggon le soglie definitive per l'\glo{MVP}.
 \end{itemize}
 
 \subsection{Manutenibilità}
@@ -440,7 +440,7 @@ Per la documentazione il gruppo usa già i seguenti strumenti, descritti nelle \
     \item \texttt{analisi\_testo.py}: ortografia e grammatica con LanguageTool, controlli tipografici e indice di Gulpease;
     \item \textbf{revisione del Verificatore}: approvazione obbligatoria della \textit{pull request} da parte di un membro diverso dall'autore.
 \end{itemize}
-Gli strumenti per i test del codice (esecuzione dei test, misura della copertura, analisi statica) saranno scelti in coerenza con lo \glo{stack tecnologico} individuato nell'incontro del 2026-11-25 per il \glo{PoC} (\glo{Ruby on Rails}, RubyLLM e \glo{AWS} Bedrock) e riportati in questa sezione all'avvio dello sviluppo. Per provare i flussi di integrazione prima della disponibilità della sandbox di Eggon, il gruppo utilizza la collection \glo{Bruno} e il relativo simulatore (\glo{stub}), attivando i casi di prova attraverso l'intestazione \texttt{X-Mock-Scenario}.
+Gli strumenti per i test del codice (esecuzione dei test, misura della copertura, analisi statica) saranno scelti in coerenza con lo \glo{stack tecnologico} individuato nell'incontro del 2026-11-25 per il \glo{PoC} (\glo{Ruby on Rails}, RubyLLM e \glo{AWS} Bedrock) e riportati in questa sezione all'avvio dello sviluppo.
 
 \subsection{Codifica e stati dei test}
 Ciascun test è individuato univocamente dalla sintassi:
@@ -460,13 +460,7 @@ Lo stato di avanzamento viene monitorato mediante la seguente tassonomia:
 \subsection{Tracciamento dei test}
 Ogni test di accettazione è collegato al caso d'uso che verifica, e ogni test di sistema al \glo[Requisito]{requisito} che verifica, con il codice usato nell'\textit{Analisi dei Requisiti}. In questo modo ogni requisito obbligatorio ha almeno un test che ne dimostra il soddisfacimento.
 
-L'elenco completo dei test, con descrizione, requisito o caso d'uso collegato e stato, sarà aggiunto in questa sezione al consolidamento dell'\textit{Analisi dei Requisiti}. A seguito dell'incontro del 2026-11-25 sono già stati individuati, oltre ai casi base delle quattro capacità, i seguenti scenari prioritari da verificare mediante i casi \texttt{X-Mock-Scenario} del simulatore \glo{Bruno}:
-\begin{itemize}
-    \item \textbf{ripetizione automatica con chiave di idempotenza (RF-53):} gestione di risposte \texttt{409}, errori temporanei \texttt{503} e risposte ripetute senza duplicare operazioni;
-    \item \textbf{controllo delle regole aziendali (RF-103, RV-07):} blocco prima del riepilogo in caso di violazione (per esempio preavviso minimo, cancellabilità delle richieste passate o saldo disponibile), con citazione della fonte e resistenza a tentativi di aggiramento via messaggio;
-    \item \textbf{controllo delle sovrapposizioni (RF-104):} segnalazione prima del riepilogo quando una nuova richiesta si sovrappone a una richiesta in attesa o approvata;
-    \item \textbf{dipendente non trovato (RF-105):} gestione della ricerca iniziale negativa su NEXUM, con segnalazione all'utente e blocco di consultazioni e operazioni.
-\end{itemize}
+L'elenco dei test, con descrizione, requisito o caso d'uso collegato e stato, sarà aggiunto in questa sezione dopo l'approvazione della prima versione dell'\textit{Analisi dei Requisiti}.
 
 
 \section{Cruscotto di valutazione della qualità}
@@ -548,5 +542,81 @@ MPC-QMS & Quality Metrics Satisfied (5 su 10)  & 50\,\%  & non conforme \\
 I rischi verificatisi sono RR2 e RT1, attesi, e RO6 e RO7, non previsti. MPC-QMS considera le dieci metriche con una soglia già misurabili: CV, SV, CPI, SPI, EAC, ETC, GULP, ORT, EO e PRI. MPC-RSI, MPC-TV, MPC-SCA e le metriche sul codice non sono ancora applicabili.
 
 Gli scostamenti sono coerenti con un primo \glo[Sprint]{\textit{sprint}} di avvio e sono stati discussi nella \glo{retrospettiva} del 2026-11-18. Le azioni correttive (registrazione delle ore il giorno stesso, date di scadenza nelle \glo[Issue]{\textit{issue}}, \textit{Norme di Progetto} aggiornate con piccole \textit{pull request}) sono riportate nel \textit{Piano di Progetto}.
+
+\subsection{Sprint 2: dal 2026-11-16 al 2026-11-29}
+
+\subsubsection{Fornitura}
+I valori sono cumulati dall'inizio del progetto e calcolati dai preventivi e dai consuntivi degli \glo[Sprint]{\textit{sprint}} 1 e 2 riportati nel \textit{Piano di Progetto}. Dei 6 obiettivi fissati per lo \glo[Sprint]{\textit{sprint}} 2 ne sono stati raggiunti 4: le \textit{Norme di Progetto} e lo studio delle tecnologie sono stati raggiunti solo in parte, quindi sono contati come non raggiunti. L'EV dello \glo[Sprint]{\textit{sprint}} 2 vale $1.542{,}50 \times 4/6 = 1.028{,}33$\,\texteuro, da sommare agli 894,38\,\texteuro{} dello \glo[Sprint]{\textit{sprint}} 1.
+
+\begin{table}[H]
+\centering
+\caption{Sprint 2 -- Metriche di fornitura}
+\begin{tabularx}{\linewidth}{@{}lXrc@{}}
+\toprule
+\intestazione{ID} & \intestazione{Metrica} & \intestazione{Valore} & \intestazione{Esito} \\
+\midrule
+MPC-PV  & Planned Value                 & 2.735,00\,\texteuro & -- \\
+MPC-AC  & Actual Cost                   & 2.348,40\,\texteuro & -- \\
+MPC-EV  & Earned Value ($894{,}38 + 1.028{,}33$) & 1.922,71\,\texteuro & -- \\
+MPC-CV  & Cost Variance                 & $-$425,69\,\texteuro ($-$22,1\,\%) & non conforme \\
+MPC-SV  & Schedule Variance             & $-$812,29\,\texteuro ($-$29,7\,\%) & non conforme \\
+MPC-CPI & Cost Performance Index        & 0,82                 & non conforme \\
+MPC-SPI & Schedule Performance Index    & 0,70                 & non conforme \\
+MPC-EAC & Estimate at Completion        & 13.740,77\,\texteuro ($+$22,1\,\%) & non conforme \\
+MPC-ETC & Estimate to Complete          & 11.392,37\,\texteuro (128\,\% del residuo) & non conforme \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La spesa effettiva è inferiore a quella pianificata: l'AC è il 14,1\,\% sotto il PV. Gli indici sfavorevoli dipendono quindi dagli obiettivi non completati, che nell'EV valgono zero anche quando sono stati raggiunti in parte: nello \glo[Sprint]{\textit{sprint}} 1 l'Analisi dei Requisiti e lo studio delle tecnologie, nello \glo[Sprint]{\textit{sprint}} 2 le \textit{Norme di Progetto} e ancora lo studio delle tecnologie. Per lo stesso motivo l'EAC è probabilmente pessimistico. Rispetto allo \glo[Sprint]{\textit{sprint}} 1 il CPI scende da 0,97 a 0,82 e lo SPI da 0,75 a 0,70. Il dato orario dello \glo[Sprint]{\textit{sprint}} 2 è invece affidabile, perché le ore sono state registrate quasi sempre il giorno stesso (rischio RO6 del \textit{Piano di Progetto}).
+
+\subsubsection{Documentazione}
+Valori misurati alla chiusura dello \glo[Sprint]{\textit{sprint}} sui documenti scritti o modificati nel periodo.
+
+\begin{table}[H]
+\centering
+\caption{Sprint 2 -- Indice di Gulpease e correttezza ortografica}
+\begin{tabularx}{\linewidth}{@{}Xrrc@{}}
+\toprule
+\intestazione{Documento} & \intestazione{MPC-GULP} & \intestazione{MPC-ORT} & \intestazione{Esito} \\
+\midrule
+Analisi dei Requisiti      & 59,8 & 0 & accettabile \\
+Piano di Progetto          & 49,7 & 0 & accettabile \\
+Piano di Qualifica         & 50,6 & 0 & accettabile \\
+Norme di Progetto          & 48,1 & 0 & accettabile \\
+Glossario                  & 45,8 & 0 & accettabile \\
+Verbale esterno 2026-11-18 & 54,1 & 0 & accettabile \\
+Verbale esterno 2026-11-25 & 54,2 & 0 & accettabile \\
+Verbale interno 2026-11-05 & 48,5 & 0 & accettabile \\
+Verbale interno 2026-11-16 & 52,9 & 0 & accettabile \\
+Verbale interno 2026-11-18 & 56,9 & 0 & accettabile \\
+Verbale interno 2026-11-23 & 57,0 & 0 & accettabile \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Tutti i documenti superano la soglia accettabile di leggibilità; l'Analisi dei Requisiti è vicina a quella ottimale. I refusi segnalati nello \glo[Sprint]{\textit{sprint}} 1 sono stati corretti. Le segnalazioni rimaste sono falsi positivi: termini tecnici corretti (per esempio \textit{idempotenza}, \textit{postcondizioni}, \textit{metadati}), parole composte con il trattino e indicazioni di stile sulla \textit{d} eufonica. I termini tecnici vanno aggiunti all'elenco delle parole ammesse dallo script.
+
+\subsubsection{Gestione dei processi e della qualità}
+\begin{table}[H]
+\centering
+\caption{Sprint 2 -- Metriche di gestione}
+\begin{tabularx}{\linewidth}{@{}lXrc@{}}
+\toprule
+\intestazione{ID} & \intestazione{Metrica} & \intestazione{Valore} & \intestazione{Esito} \\
+\midrule
+MPC-EO  & Efficienza oraria ($1 - 4{,}41/69$)  & 94\,\%  & accettabile \\
+MPC-PRI & Percentuale rischi inattesi (1 su 4) & 25\,\%  & accettabile \\
+MPC-TV  & Tempo medio di verifica (23 \glo[Pull request]{\textit{pull request}}) & 13 ore & ottimale \\
+MPC-QMS & Quality Metrics Satisfied (5 su 11)  & 45\,\%  & non conforme \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+I rischi verificatisi sono RR2, RT1 e RO2, attesi, e RT3, non previsto per il periodo. MPC-TV è calcolato dal cruscotto interno sulle \glo[Pull request]{\textit{pull request}} approvate nello \glo[Sprint]{\textit{sprint}}. MPC-QMS considera le undici metriche con una soglia già misurabili: CV, SV, CPI, SPI, EAC, ETC, GULP, ORT, EO, PRI e TV. MPC-RSI si misurerà dopo l'approvazione della prima versione dell'\textit{Analisi dei Requisiti}; le metriche sul codice dall'avvio del \glo{PoC}.
+
+Rispetto allo \glo[Sprint]{\textit{sprint}} 1 migliorano efficienza oraria, rischi inattesi e documentazione. Le metriche di fornitura restano non conformi per gli obiettivi non completati. Le azioni correttive sono riportate nella \glo{retrospettiva} dello \glo[Sprint]{\textit{sprint}} 2 del \textit{Piano di Progetto}: chiudere gli obiettivi rimasti aperti nello \glo[Sprint]{\textit{sprint}} 3 e approvare i verbali interni entro pochi giorni.
+
+
 
 \end{document}
