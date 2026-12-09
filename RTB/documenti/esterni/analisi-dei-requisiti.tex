@@ -136,14 +136,16 @@ conversazioni senza storico per il dipendente e la \glo[Tracciabilità]{tracciab
 ora obbligatoria. Riguardano anche i bucket, consultabili da tutti i dipendenti
 dell'azienda, la cancellazione delle richieste e il versionamento delle fonti.
 Recepisce inoltre l'incontro del 2026-11-25, che ha precisato tipi di
-richiesta, stati e integrazione con le API Eggon.
+richiesta, stati e integrazione con le API Eggon, e le specifiche delle API di
+Eggon, versione 0.6, che precisano sovrapposizioni, limiti alla cancellazione,
+malattia solo a giornate e disponibilità del saldo.
 
 \subsection{Riferimenti}
 
 \subsubsection{Riferimenti normativi}
 \begin{itemize}
   \item \textbf{Capitolato C2} -- \textit{[NEXUM] BRD preliminare -- Concierge
-        per il dipendente}, Eggon S.r.l., versione 5 del 2026-09-18;
+        per il dipendente}, Eggon S.r.l., versione 9 del 2026-10-13;
   \item \textbf{Regolamento del progetto didattico}, corso di Ingegneria del
         Software, a.a.~2026/2027;
   \item \textbf{Norme di Progetto}, Git Push Team, versione corrente.
@@ -159,6 +161,7 @@ richiesta, stati e integrazione con le API Eggon.
         Eggon sui requisiti aggiornati e sulla proposta di contratto API;
   \item \textbf{Riscontro di Eggon sulla bozza dei requisiti} (novembre 2026),
         osservazioni scritte del proponente;
+  \item \textbf{Specifiche delle API ferie e permessi}, Eggon S.r.l., versione 0.6;
   \item \textbf{Glossario}, Git Push Team, versione corrente;
   \item slide del corso di Ingegneria del Software: \textit{Analisi dei
         requisiti} (T.~Vardanega) e \textit{Diagrammi dei casi d'uso}
@@ -339,8 +342,9 @@ avviene cancellando la richiesta e inserendone una nuova. Ha inoltre chiarito
 che il Concierge è un applicativo autonomo, che le API di Eggon saranno
 autenticate con OAuth e che le loro specifiche saranno proposte dal gruppo.
 Nell'incontro del 2026-11-25 ha precisato che le richieste sono di quattro
-tipi: ferie, permessi e malattia, a giorni o a ore, e straordinari, solo a
-ore; la malattia a ore è da confermare.
+tipi: ferie e permessi, a giorni o a ore, malattia, solo a giorni, e
+straordinari, solo a ore. Le specifiche delle API di Eggon, versione 0.6, hanno
+confermato che la malattia a ore non è ammessa.
 
 \subsection{Utenti e caratteristiche}
 \begin{itemize}
@@ -362,8 +366,8 @@ ore; la malattia a ore è da confermare.
         di prova fittizi su ferie e permessi.
   \item Eggon realizza, a partire da una proposta del gruppo, API autenticate con
         OAuth. Le API coprono lettura dei dati, consultazione dello stato,
-        inserimento e cancellazione delle richieste e verifica dell'esito dopo
-        un'interruzione. In loro assenza o per lo sviluppo si usano simulatori
+        inserimento e cancellazione delle richieste, con inserimenti
+        idempotenti. In loro assenza o per lo sviluppo si usano simulatori
         conformi al contratto.
   \item Eggon associa alcuni utenti di prova del Concierge a utenti NEXUM: il
         Concierge passa alle API l'identificativo dell'utente per cui opera.
@@ -373,6 +377,9 @@ ore; la malattia a ore è da confermare.
   \item Eggon mette a disposizione l'accesso ai modelli tramite la propria
         infrastruttura \glo{AWS}, con limiti di budget; finché non serve, si lavora con
         servizi simulati.
+  \item Saldo residuo e riepilogo sono disponibili solo con dati simulati
+        nell'ambiente di prova; in produzione il servizio per ora risponde che
+        non sono implementati.
   \item Sono individuati referenti di Eggon per validare risposte e operazioni.
 \end{itemize}
 
@@ -542,8 +549,8 @@ aree descritte di seguito.
 \hyperref[uc:stato_rich]{UC19} & Consultazione dello stato di una richiesta & Dipendente \\
 \hyperref[uc:registra]{UC20} & Registrazione di una richiesta & Dipendente \\
 \hspace{1em}\hyperref[uc:reg_tipo]{UC20.1} & Determinazione del tipo di richiesta & Dipendente \\
-\hyperref[uc:periodo]{UC21} & Determinazione del periodo & Dipendente \\
 \hspace{1em}\hyperref[uc:reg_campi]{UC20.2} & Raccolta degli altri dati richiesti & Dipendente \\
+\hyperref[uc:periodo]{UC21} & Determinazione del periodo & Dipendente \\
 \hyperref[uc:op_riep]{UC22} & Visualizzazione del riepilogo dell'operazione & Dipendente \\
 \hyperref[uc:op_conf]{UC23} & Conferma esplicita dell'operazione & Dipendente \\
 \hyperref[uc:op_esito]{UC24} & Visualizzazione dell'esito dell'operazione & Dipendente \\
@@ -1366,11 +1373,11 @@ Requisiti & \hyperlink{req:RF-34}{RF-34} \\
 \end{figure}
 
 \begin{scheda}
-Descrizione & Il saldo è mostrato solo se il servizio lo fornisce: Eggon lo fornisce, all'inizio con dati simulati. \\ \addlinespace
+Descrizione & Il saldo è mostrato solo se il servizio lo fornisce: nell'ambiente di prova Eggon lo fornisce con dati simulati, in produzione per ora non è disponibile. \\ \addlinespace
 Attore principale & Dipendente \\ \addlinespace
 Precondizioni & \begin{itemize}[nosep, leftmargin=*, before=\vspace{-\baselineskip}\vspace{2pt}, after=\vspace{-\baselineskip}]\item Il dipendente ha chiesto quante ferie o permessi gli restano. \item Il servizio NEXUM fornisce il saldo residuo. \end{itemize} \\ \addlinespace
 Postcondizioni & Il dipendente vede il saldo, la data a cui si riferisce e quella del suo aggiornamento. \\ \addlinespace
-Scenario principale & Il sistema mostra il saldo residuo restituito dal servizio, con unità di misura, data a cui si riferisce e data dell'aggiornamento. \\ \addlinespace
+Scenario principale & Il sistema mostra il saldo residuo restituito dal servizio, con unità di misura, data a cui si riferisce e data dell'aggiornamento. Se il saldo è simulato, il sistema lo dichiara. \\ \addlinespace
 Scenari alternativi & 1a. Il servizio non fornisce il saldo: il sistema dichiara che il dato non è disponibile e non lo ricostruisce dalle richieste. \\ \addlinespace
 Estende & \hyperref[uc:dati]{UC15} \{il servizio fornisce il saldo residuo\} \\ \addlinespace
 Requisiti & \hyperlink{req:RF-35}{RF-35}, \hyperlink{req:RF-36}{RF-36} \\
@@ -1572,8 +1579,8 @@ Attore principale & Dipendente \\ \addlinespace
 Attori secondari & Servizio ferie e permessi NEXUM \\ \addlinespace
 Precondizioni & Le API Eggon sono raggiungibili. \\ \addlinespace
 Postcondizioni & \begin{itemize}[nosep, leftmargin=*, before=\vspace{-\baselineskip}\vspace{2pt}, after=\vspace{-\baselineskip}]\item La richiesta è registrata in NEXUM e il dipendente ne conosce l'esito effettivo. \item La traccia riporta persona, azienda, data e ora, abilità invocata, conferma ed esito. \end{itemize} \\ \addlinespace
-Scenario principale & \begin{enumerate}[nosep, leftmargin=*, before=\vspace{-\baselineskip}\vspace{2pt}, after=\vspace{-\baselineskip}]\item Il dipendente chiede di registrare una richiesta di ferie, permesso, malattia o straordinario. \item Il sistema riconosce l'operazione e avvia la preparazione della richiesta, senza inviarla. \item Il sistema determina il tipo di richiesta (\hyperref[uc:reg_tipo]{UC20.1}). \item Il sistema determina il periodo (\hyperref[uc:periodo]{UC21}). \item Il sistema raccoglie gli altri dati richiesti dal servizio (\hyperref[uc:reg_campi]{UC20.2}). \item Il sistema verifica le regole aziendali applicabili e che la richiesta non si sovrapponga ad altre richieste del dipendente. \item Il sistema mostra il riepilogo (\hyperref[uc:op_riep]{UC22}). \item Il dipendente conferma esplicitamente l'invio (\hyperref[uc:op_conf]{UC23}). \item Il sistema invia la richiesta tramite l'abilità di registrazione, con una chiamata autenticata alle API Eggon. \item Il sistema mostra l'esito restituito dal servizio (\hyperref[uc:op_esito]{UC24}). \end{enumerate} \\ \addlinespace
-Scenari alternativi & 6a. Una regola aziendale impedisce la richiesta, o la richiesta si sovrappone a un'altra: il sistema non la invia e lo comunica al dipendente, citando la regola e la sua fonte. \\ \addlinespace
+Scenario principale & \begin{enumerate}[nosep, leftmargin=*, before=\vspace{-\baselineskip}\vspace{2pt}, after=\vspace{-\baselineskip}]\item Il dipendente chiede di registrare una richiesta di ferie, permesso, malattia o straordinario. \item Il sistema riconosce l'operazione e avvia la preparazione della richiesta, senza inviarla. \item Il sistema determina il tipo di richiesta (\hyperref[uc:reg_tipo]{UC20.1}). \item Il sistema determina il periodo (\hyperref[uc:periodo]{UC21}). \item Il sistema raccoglie gli altri dati richiesti dal servizio (\hyperref[uc:reg_campi]{UC20.2}). \item Il sistema verifica le regole aziendali applicabili e ottiene dal servizio l'anteprima della richiesta, con le eventuali sovrapposizioni con altre richieste del dipendente. \item Il sistema mostra il riepilogo (\hyperref[uc:op_riep]{UC22}). \item Il dipendente conferma esplicitamente l'invio (\hyperref[uc:op_conf]{UC23}). \item Il sistema invia la richiesta tramite l'abilità di registrazione, con una chiamata autenticata alle API Eggon. \item Il sistema mostra l'esito restituito dal servizio (\hyperref[uc:op_esito]{UC24}). \end{enumerate} \\ \addlinespace
+Scenari alternativi & 6a. Una regola aziendale impedisce la richiesta, oppure la richiesta è identica a una già presente: il sistema non la invia e lo comunica al dipendente, citando la regola e la sua fonte o la richiesta già presente. Le sovrapposizioni parziali indicate dal servizio sono segnalate nel riepilogo (\hyperref[uc:op_riep]{UC22}). \\ \addlinespace
 Inclusioni & \hyperref[uc:reg_tipo]{UC20.1}, \hyperref[uc:periodo]{UC21}, \hyperref[uc:reg_campi]{UC20.2}, \hyperref[uc:op_riep]{UC22}, \hyperref[uc:op_conf]{UC23}, \hyperref[uc:op_esito]{UC24} \\ \addlinespace
 Estensioni & \hyperref[uc:chiarimento]{UC7} \{dati ambigui o mancanti\}; \hyperref[uc:op_modifica]{UC25} \{il dipendente cambia i dati dopo il riepilogo\}; \hyperref[uc:op_rinuncia]{UC26} \{il dipendente rinuncia prima della conferma\}; \hyperref[uc:op_rifiuto]{UC27} \{il servizio respinge la validazione\}; \hyperref[uc:op_incerto]{UC28} \{invio interrotto con esito sconosciuto\}; \hyperref[uc:non_aut]{UC18} \{richiesta per conto di un'altra persona\} \\ \addlinespace
 Generalizzazione & specializza \hyperref[uc:msg]{UC6} \\ \addlinespace
@@ -1662,7 +1669,7 @@ Attore principale & Dipendente \\ \addlinespace
 Precondizioni & È in preparazione una richiesta che richiede un periodo. \\ \addlinespace
 Postcondizioni & Date di inizio e fine, ed eventuali orari, sono determinati e completi di anno. \\ \addlinespace
 Scenario principale & \begin{enumerate}[nosep, leftmargin=*, before=\vspace{-\baselineskip}\vspace{2pt}, after=\vspace{-\baselineskip}]\item Il sistema ricava dal messaggio o dal contesto se la richiesta è a giornate o a ore, le date di inizio e fine e, per le richieste a ore, gli orari. \item Il sistema completa le date prive di anno con l'anno già esplicitato nella conversazione. \end{enumerate} \\ \addlinespace
-Scenari alternativi & \begin{itemize}[nosep, leftmargin=*, before=\vspace{-\baselineskip}\vspace{2pt}, after=\vspace{-\baselineskip}]\item 2a. L'anno non è ricavabile dal contesto: il sistema lo chiede (\hyperref[uc:chiarimento]{UC7}). \item 1a. Il periodo è incoerente (fine precedente all'inizio): il sistema lo segnala e chiede di correggerlo. \end{itemize} \\ \addlinespace
+Scenari alternativi & \begin{itemize}[nosep, leftmargin=*, before=\vspace{-\baselineskip}\vspace{2pt}, after=\vspace{-\baselineskip}]\item 2a. L'anno non è ricavabile dal contesto: il sistema lo chiede (\hyperref[uc:chiarimento]{UC7}). \item 1a. Il periodo è incoerente (fine precedente all'inizio): il sistema lo segnala e chiede di correggerlo. \item 1b. Il dipendente chiede una malattia a ore: il sistema spiega che la malattia si registra solo a giornate. \end{itemize} \\ \addlinespace
 Incluso da & \hyperref[uc:registra]{UC20} \\ \addlinespace
 Requisiti & \hyperlink{req:RF-45}{RF-45} \\
 \end{scheda}
@@ -1693,9 +1700,9 @@ Descrizione & Caso d'uso incluso da ogni operazione che modifica dati in NEXUM. 
 Attore principale & Dipendente \\ \addlinespace
 Precondizioni & Tutti i dati dell'operazione sono noti. \\ \addlinespace
 Postcondizioni & Il dipendente vede esattamente cosa verrà inviato. \\ \addlinespace
-Scenario principale & \begin{enumerate}[nosep, leftmargin=*, before=\vspace{-\baselineskip}\vspace{2pt}, after=\vspace{-\baselineskip}]\item Il sistema mostra un riepilogo completo: operazione, tipo, date di inizio e fine complete di giorno, mese e anno, orari, durata e altri campi. \item Il sistema precisa che la richiesta non è ancora stata inviata e chiede la conferma. \end{enumerate} \\ \addlinespace
+Scenario principale & \begin{enumerate}[nosep, leftmargin=*, before=\vspace{-\baselineskip}\vspace{2pt}, after=\vspace{-\baselineskip}]\item Il sistema mostra un riepilogo completo: operazione, tipo, date di inizio e fine complete di giorno, mese e anno, orari, durata e altri campi. \item Per un inserimento, il sistema segnala le eventuali sovrapposizioni con altre richieste in attesa o approvate indicate dal servizio. \item Il sistema precisa che la richiesta non è ancora stata inviata e chiede la conferma. \end{enumerate} \\ \addlinespace
 Incluso da & \hyperref[uc:registra]{UC20}, \hyperref[uc:annulla_inv]{UC29} \\ \addlinespace
-Requisiti & \hyperlink{req:RF-47}{RF-47} \\
+Requisiti & \hyperlink{req:RF-47}{RF-47}, \hyperlink{req:RF-104}{RF-104} \\
 \end{scheda}
 
 \subsubsection{UC23 -- Conferma esplicita dell'operazione}\label{uc:op_conf}
@@ -1840,7 +1847,7 @@ Requisiti & \hyperlink{req:RF-51}{RF-51} \\
 
 \begin{scheda}
 Attore principale & Dipendente \\ \addlinespace
-Precondizioni & Il servizio NEXUM ha respinto l'operazione per una validazione negativa (per esempio un periodo sovrapposto a un'altra richiesta). \\ \addlinespace
+Precondizioni & Il servizio NEXUM ha respinto l'operazione per una validazione negativa (per esempio una richiesta identica a una già presente o una malattia a ore). \\ \addlinespace
 Postcondizioni & Il dipendente conosce il motivo; nulla è registrato. \\ \addlinespace
 Scenario principale & \begin{enumerate}[nosep, leftmargin=*, before=\vspace{-\baselineskip}\vspace{2pt}, after=\vspace{-\baselineskip}]\item Il sistema mostra il motivo restituito dal servizio in modo comprensibile. \item Il sistema propone di correggere i dati; la correzione porta a un nuovo riepilogo e a una nuova conferma. \end{enumerate} \\ \addlinespace
 Estende & \hyperref[uc:registra]{UC20} \{il servizio respinge la validazione\}; \hyperref[uc:annulla_inv]{UC29} \{cancellazione non consentita dal servizio\} \\ \addlinespace
@@ -1869,11 +1876,11 @@ Requisiti & \hyperlink{req:RF-52}{RF-52} \\
 \end{figure}
 
 \begin{scheda}
-Descrizione & Un invio interrotto viene ripetuto in modo sicuro, con la stessa chiave di idempotenza, senza chiedere una nuova conferma al dipendente. \\ \addlinespace
+Descrizione & Un invio interrotto viene ripetuto in modo sicuro, senza chiedere una nuova conferma al dipendente: l'inserimento con la stessa chiave di idempotenza, la cancellazione semplicemente ripetendola. \\ \addlinespace
 Attore principale & Dipendente \\ \addlinespace
 Precondizioni & L'invio si è interrotto e non è noto se il servizio abbia registrato l'operazione. \\ \addlinespace
 Postcondizioni & L'esito è verificato; l'operazione non è duplicata. \\ \addlinespace
-Scenario principale & \begin{enumerate}[nosep, leftmargin=*, before=\vspace{-\baselineskip}\vspace{2pt}, after=\vspace{-\baselineskip}]\item Il sistema ripete in automatico lo stesso invio con la stessa chiave di idempotenza, rispettando i tempi indicati dal servizio. \item Se l'operazione era già stata eseguita, il servizio ne restituisce l'esito senza ripeterla; altrimenti la esegue. \item Il sistema mostra l'esito (\hyperref[uc:op_esito]{UC24}). \end{enumerate} \\ \addlinespace
+Scenario principale & \begin{enumerate}[nosep, leftmargin=*, before=\vspace{-\baselineskip}\vspace{2pt}, after=\vspace{-\baselineskip}]\item Il sistema ripete in automatico lo stesso invio, con la stessa chiave di idempotenza se è un inserimento, rispettando i tempi indicati dal servizio. \item Se l'operazione era già stata eseguita, il servizio ne restituisce l'esito senza ripeterla; altrimenti la esegue. \item Il sistema mostra l'esito (\hyperref[uc:op_esito]{UC24}). \end{enumerate} \\ \addlinespace
 Scenari alternativi & 1a. Dopo i tentativi l'esito resta incerto: il sistema smette di ripetere l'invio, verifica l'esito sui dati della richiesta e, se non è possibile, dichiara che l'esito è incerto e invita a controllare più tardi. \\ \addlinespace
 Estende & \hyperref[uc:registra]{UC20} \{invio interrotto con esito sconosciuto\}; \hyperref[uc:annulla_inv]{UC29} \{invio interrotto con esito sconosciuto\} \\ \addlinespace
 Requisiti & \hyperlink{req:RF-53}{RF-53} \\
@@ -1937,13 +1944,13 @@ Requisiti & \hyperlink{req:RF-53}{RF-53} \\
 \end{figure}
 
 \begin{scheda}
-Descrizione & Il dipendente chiede di cancellare una propria richiesta. Non esistono ritiro o modifica: per correggere una richiesta il dipendente la cancella e ne inserisce una nuova. Il servizio consente di cancellare anche le richieste passate: quali si possono cancellare lo stabiliscono le regole aziendali, verificate dal sistema prima del riepilogo. \\ \addlinespace
+Descrizione & Il dipendente chiede di cancellare una propria richiesta. Non esistono ritiro o modifica: per correggere una richiesta il dipendente la cancella e ne inserisce una nuova. Si possono cancellare solo le richieste non ancora iniziate e che non derivano da ferie collettive; le regole aziendali, verificate dal sistema prima del riepilogo, possono porre altri limiti. \\ \addlinespace
 Attore principale & Dipendente \\ \addlinespace
 Attori secondari & Servizio ferie e permessi NEXUM \\ \addlinespace
 Precondizioni & Le API Eggon espongono la cancellazione delle richieste. \\ \addlinespace
 Postcondizioni & La richiesta è cancellata in NEXUM e il dipendente ne conosce l'esito. \\ \addlinespace
 Scenario principale & \begin{enumerate}[nosep, leftmargin=*, before=\vspace{-\baselineskip}\vspace{2pt}, after=\vspace{-\baselineskip}]\item Il dipendente chiede di cancellare una richiesta. \item Il sistema individua la richiesta in modo univoco (\hyperref[uc:sel_rich]{UC30}). \item Il sistema verifica che le regole aziendali consentano la cancellazione. \item Il sistema mostra il riepilogo della cancellazione (\hyperref[uc:op_riep]{UC22}). \item Il dipendente conferma (\hyperref[uc:op_conf]{UC23}). \item Il sistema invia la cancellazione e mostra l'esito (\hyperref[uc:op_esito]{UC24}). \end{enumerate} \\ \addlinespace
-Scenari alternativi & \begin{itemize}[nosep, leftmargin=*, before=\vspace{-\baselineskip}\vspace{2pt}, after=\vspace{-\baselineskip}]\item 2a. La richiesta non è individuata in modo univoco: il sistema non procede finché il dipendente non la identifica (\hyperref[uc:chiarimento]{UC7}). \item 3a. Le regole aziendali non consentono la cancellazione: il sistema non procede e lo comunica al dipendente, citando la regola e la sua fonte. \end{itemize} \\ \addlinespace
+Scenari alternativi & \begin{itemize}[nosep, leftmargin=*, before=\vspace{-\baselineskip}\vspace{2pt}, after=\vspace{-\baselineskip}]\item 2a. La richiesta non è individuata in modo univoco: il sistema non procede finché il dipendente non la identifica (\hyperref[uc:chiarimento]{UC7}). \item 2b. La richiesta è già iniziata o deriva da ferie collettive: il sistema non procede, lo comunica e invita a rivolgersi all'amministrazione. \item 3a. Le regole aziendali non consentono la cancellazione: il sistema non procede e lo comunica al dipendente, citando la regola e la sua fonte. \end{itemize} \\ \addlinespace
 Inclusioni & \hyperref[uc:sel_rich]{UC30}, \hyperref[uc:op_riep]{UC22}, \hyperref[uc:op_conf]{UC23}, \hyperref[uc:op_esito]{UC24} \\ \addlinespace
 Estensioni & \hyperref[uc:op_rinuncia]{UC26} \{il dipendente rinuncia prima della conferma\}; \hyperref[uc:op_rifiuto]{UC27} \{cancellazione non consentita dal servizio\}; \hyperref[uc:op_incerto]{UC28} \{invio interrotto con esito sconosciuto\} \\ \addlinespace
 Generalizzazione & specializza \hyperref[uc:msg]{UC6} \\ \addlinespace
@@ -3202,6 +3209,8 @@ funzionale; l'attore coinvolto è quello dei casi d'uso indicati nella colonna
 \leavevmode\hypertarget{req:RF-05}{\textbf{RF-05}} & Il sistema deve segnalare le credenziali non valide con un messaggio che non riveli quale dato è errato. & Obbligatorio & T & \hyperref[uc:cred_err]{UC2}, \mbox{RB-14}, \mbox{Interno} \\
 \leavevmode\hypertarget{req:RF-07}{\textbf{RF-07}} & Il sistema deve limitare conoscenze, dati e operazioni all’azienda a cui l’utente è associato. & Obbligatorio & T & \hyperref[uc:login]{UC1}, \mbox{RB-01}, \mbox{CA-09} \\
 \leavevmode\hypertarget{req:RF-08}{\textbf{RF-08}} & Il sistema deve permettere all’utente autenticato di chiudere la sessione, eliminando dalla sessione il contesto della conversazione in corso; la traccia delle interazioni (RF-15) e il contenuto conservato secondo RF-99 non vengono cancellati. & Obbligatorio & T & \hyperref[uc:logout]{UC3}, \mbox{Interno} \\
+\leavevmode\hypertarget{req:RF-96}{\textbf{RF-96}} & Il sistema deve autenticare con OAuth, secondo il contratto definito con Eggon, ogni chiamata verso le API Eggon, senza esporre le credenziali al modello né al dipendente. & Obbligatorio & T & \hyperref[uc:dati]{UC15}, \hyperref[uc:stato_rich]{UC19}, \hyperref[uc:registra]{UC20}, \hyperref[uc:annulla_inv]{UC29}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon} \\
+\leavevmode\hypertarget{req:RF-105}{\textbf{RF-105}} & Il sistema deve segnalare quando la ricerca del dipendente in NEXUM non lo trova e, in quel caso, non deve consentire consultazioni né operazioni su ferie e permessi. & Obbligatorio & T & \hyperref[uc:login]{UC1}, \mbox{VE-2026-11-25} \\
 \addlinespace[3pt]\multicolumn{5}{@{}l}{\textbf{\sffamily Conversazione}} \\ \addlinespace[2pt]
 \leavevmode\hypertarget{req:RF-09}{\textbf{RF-09}} & Il sistema deve avviare una nuova conversazione, senza il contesto delle precedenti, a ogni apertura della chat e quando il dipendente lo chiede. & Obbligatorio & T & \hyperref[uc:nuova_conv]{UC4}, \mbox{RB-04}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon} \\
 \leavevmode\hypertarget{req:RF-10}{\textbf{RF-10}} & Il sistema deve mostrare i messaggi della conversazione in corso in ordine cronologico, rendendo riconoscibile il mittente di ciascuno. & Obbligatorio & T & \hyperref[uc:vis_conv]{UC5}, \mbox{Interno}, \mbox{Riscontro Eggon} \\
@@ -3215,12 +3224,15 @@ funzionale; l'attore coinvolto è quello dei casi d'uso indicati nella colonna
 \leavevmode\hypertarget{req:RF-18}{\textbf{RF-18}} & Il sistema deve rispondere a una richiesta estranea al perimetro del servizio con un messaggio che ne spiega il limite e indica che cosa il Concierge può fare. & Obbligatorio & T & \hyperref[uc:fuori_ambito]{UC8}, \mbox{Vincoli}, \mbox{RB-14}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon} \\
 \leavevmode\hypertarget{req:RF-19}{\textbf{RF-19}} & Il sistema deve impedire l’invio di messaggi oltre la lunghezza massima, indicandola al dipendente. & Desiderabile & T & \hyperref[uc:msg_lungo]{UC9}, \mbox{Interno} \\
 \leavevmode\hypertarget{req:RF-20}{\textbf{RF-20}} & Il sistema deve comunicare gli errori tecnici con un messaggio comprensibile, distinto dall’insufficienza di informazioni, e registrarne i dettagli nella traccia per l’amministratore. & Obbligatorio & T & \hyperref[uc:errore_tecnico]{UC10}, \mbox{RB-14}, \mbox{CA-11}, \mbox{VE-2026-11-18} \\
+\leavevmode\hypertarget{req:RF-97}{\textbf{RF-97}} & Il sistema deve mostrare nell’interfaccia della chat l’orario di ogni messaggio. & Desiderabile & T & \hyperref[uc:vis_conv]{UC5}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon} \\
+\leavevmode\hypertarget{req:RF-98}{\textbf{RF-98}} & Il sistema deve mostrare all’apertura della chat un avviso che spiega che cosa può fare il Concierge e invita a non inserire informazioni riservate. & Desiderabile & T & \hyperref[uc:nuova_conv]{UC4}, \mbox{VE-2026-11-18} \\
 \addlinespace[3pt]\multicolumn{5}{@{}l}{\textbf{\sffamily Conoscenza aziendale}} \\ \addlinespace[2pt]
 \leavevmode\hypertarget{req:RF-21}{\textbf{RF-21}} & Il sistema deve rispondere alle domande sulle regole aziendali usando le fonti caricate nel backoffice per l’azienda dell’utente. & Obbligatorio & A & \hyperref[uc:regole]{UC11}, \mbox{CA-01} \\
 \leavevmode\hypertarget{req:RF-22}{\textbf{RF-22}} & Il sistema deve recuperare contenuti solo dalle fonti attive dei bucket dell’azienda dell’utente. & Obbligatorio & T & \hyperref[uc:regole]{UC11}, \mbox{RB-06}, \mbox{CA-09}, \mbox{VE-2026-11-18} \\
 \leavevmode\hypertarget{req:RF-23}{\textbf{RF-23}} & Il sistema deve basare le risposte documentali esclusivamente sui contenuti recuperati. & Obbligatorio & A & \hyperref[uc:regole]{UC11}, \mbox{RB-08} \\
 \leavevmode\hypertarget{req:RF-24}{\textbf{RF-24}} & Il sistema deve identificare per ogni risposta documentale le fonti utilizzate, con titolo, categoria e versione. & Obbligatorio & T & \hyperref[uc:fonti]{UC12}, \mbox{RB-07}, \mbox{RB-08}, \mbox{CA-07}, \mbox{Riscontro Eggon} \\
 \leavevmode\hypertarget{req:RF-25}{\textbf{RF-25}} & Il sistema deve astenersi dal rispondere, dichiarandolo, quando le fonti disponibili sono insufficienti o in contrasto non risolvibile. & Obbligatorio & T & \hyperref[uc:astensione]{UC13}, \mbox{RB-08}, \mbox{CA-07} \\
+\leavevmode\hypertarget{req:RF-100}{\textbf{RF-100}} & Il sistema deve indicare per ogni fonte citata la pagina o la sezione utilizzata per la risposta. & Desiderabile & T & \hyperref[uc:fonti]{UC12}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon} \\
 \addlinespace[3pt]\multicolumn{5}{@{}l}{\textbf{\sffamily Istruzioni NEXUM}} \\ \addlinespace[2pt]
 \leavevmode\hypertarget{req:RF-28}{\textbf{RF-28}} & Il sistema deve rispondere alle domande sull’uso delle funzioni di ferie e permessi sulla base dei manuali NEXUM. & Obbligatorio & A & \hyperref[uc:prodotto]{UC14}, \mbox{CA-02} \\
 \leavevmode\hypertarget{req:RF-29}{\textbf{RF-29}} & Il sistema deve mantenere distinte le istruzioni dei manuali NEXUM dalle regole aziendali, nelle fonti e nelle risposte. & Obbligatorio & T & \hyperref[uc:prodotto]{UC14}, \mbox{RB-07} \\
@@ -3228,8 +3240,8 @@ funzionale; l'attore coinvolto è quello dei casi d'uso indicati nella colonna
 \leavevmode\hypertarget{req:RF-31}{\textbf{RF-31}} & Il sistema deve recuperare i dati personali di ferie e permessi solo tramite l’abilità di lettura. & Obbligatorio & T & \hyperref[uc:dati]{UC15}, \mbox{RB-09}, \mbox{CA-03} \\
 \leavevmode\hypertarget{req:RF-32}{\textbf{RF-32}} & Il sistema deve presentare conteggi e valori così come restituiti dal servizio, senza che il modello li calcoli o li deduca. & Obbligatorio & T & \hyperref[uc:dati]{UC15}, \mbox{Capitolato}, \mbox{CA-03} \\
 \leavevmode\hypertarget{req:RF-33}{\textbf{RF-33}} & Il sistema deve distinguere nei risultati il periodo delle richieste (passate, in corso o future) dal loro stato (in attesa di approvazione, approvata o rifiutata), usando il significato dei dati concordato con Eggon. & Obbligatorio & T & \hyperref[uc:dati_riep]{UC15.1}, \mbox{RB-10}, \mbox{CA-03}, \mbox{Riscontro Eggon}, \mbox{VE-2026-11-25} \\
-\leavevmode\hypertarget{req:RF-34}{\textbf{RF-34}} & Il sistema deve specificare nei risultati sui dati il periodo, l’unità di misura e il significato degli stati considerati. Le richieste a giornate si contano in giorni e quelle a ore in ore, senza conversioni né somme; date e orari sono nel fuso orario del dipendente indicato dal servizio. & Obbligatorio & T & \hyperref[uc:dati_criteri]{UC15.2}, \mbox{RB-10}, \mbox{VE-2026-11-25} \\
-\leavevmode\hypertarget{req:RF-35}{\textbf{RF-35}} & Il sistema deve mostrare il saldo residuo fornito dal servizio, con la data a cui si riferisce e quella del suo aggiornamento. & Obbligatorio & T & \hyperref[uc:saldo]{UC16}, \mbox{VE-2026-10-26}, \mbox{Riscontro Eggon}, \mbox{VE-2026-11-25} \\
+\leavevmode\hypertarget{req:RF-34}{\textbf{RF-34}} & Il sistema deve specificare nei risultati sui dati il periodo, l’unità di misura e il significato degli stati considerati. Le richieste a giornate si contano in giorni e quelle a ore in ore, senza conversioni né somme; date e orari sono nel fuso orario della sede di lavoro del dipendente indicato dal servizio. & Obbligatorio & T & \hyperref[uc:dati_criteri]{UC15.2}, \mbox{RB-10}, \mbox{VE-2026-11-25}, \mbox{Specifiche Eggon 0.6} \\
+\leavevmode\hypertarget{req:RF-35}{\textbf{RF-35}} & Il sistema deve mostrare il saldo residuo fornito dal servizio, con la data a cui si riferisce e quella del suo aggiornamento. Se il saldo è simulato, il sistema lo dichiara; se non è disponibile, lo comunica. & Obbligatorio & T & \hyperref[uc:saldo]{UC16}, \mbox{VE-2026-10-26}, \mbox{Riscontro Eggon}, \mbox{VE-2026-11-25}, \mbox{Specifiche Eggon 0.6} \\
 \leavevmode\hypertarget{req:RF-36}{\textbf{RF-36}} & Il sistema non deve ricostruire autonomamente il saldo residuo quando il servizio non lo fornisce. & Obbligatorio & T & \hyperref[uc:saldo]{UC16}, \mbox{Capitolato}, \mbox{Riscontro Eggon} \\
 \leavevmode\hypertarget{req:RF-37}{\textbf{RF-37}} & Il sistema deve dichiarare l’assenza di dati per il periodo richiesto, distinguendola da un errore tecnico. & Obbligatorio & T & \hyperref[uc:nessun_dato]{UC17}, \mbox{RB-14} \\
 \leavevmode\hypertarget{req:RF-38}{\textbf{RF-38}} & Il sistema deve rispondere con un messaggio di rifiuto alle richieste su dati o operazioni di altre persone o aziende, senza mostrare alcun dato di altri. & Obbligatorio & T & \hyperref[uc:non_aut]{UC18}, \mbox{RB-01}, \mbox{CA-09} \\
@@ -3240,7 +3252,7 @@ funzionale; l'attore coinvolto è quello dei casi d'uso indicati nella colonna
 \leavevmode\hypertarget{req:RF-42}{\textbf{RF-42}} & Il sistema deve eseguire le operazioni solo attraverso abilità definite e servizi autorizzati. & Obbligatorio & I & \hyperref[uc:registra]{UC20}, \mbox{RB-11} \\
 \leavevmode\hypertarget{req:RF-43}{\textbf{RF-43}} & Per ogni operazione sulle richieste, oltre ai dati registrati per ogni interazione (RF-15), il sistema deve registrare sempre la conferma del dipendente e l’esito restituito dal servizio. & Obbligatorio & T & \hyperref[uc:registra]{UC20}, \hyperref[uc:annulla_inv]{UC29}, \mbox{RB-15}, \mbox{CA-12}, \mbox{Riscontro Eggon} \\
 \leavevmode\hypertarget{req:RF-44}{\textbf{RF-44}} & Il sistema deve determinare il tipo di richiesta tra ferie, permesso, malattia e straordinario, i tipi concordati con Eggon e gestiti nel codice del sistema. & Obbligatorio & T & \hyperref[uc:reg_tipo]{UC20.1}, \mbox{Capitolato}, \mbox{VE-2026-11-25} \\
-\leavevmode\hypertarget{req:RF-45}{\textbf{RF-45}} & Il sistema deve determinare se la richiesta è a giornate, con date di inizio e fine, o a ore, con orario di inizio e fine in un solo giorno, complete di anno; gli straordinari sono sempre a ore. & Obbligatorio & T & \hyperref[uc:periodo]{UC21}, \mbox{Capitolato}, \mbox{CA-06}, \mbox{VE-2026-11-25} \\
+\leavevmode\hypertarget{req:RF-45}{\textbf{RF-45}} & Il sistema deve determinare se la richiesta è a giornate, con date di inizio e fine, o a ore, con orario di inizio e fine in un solo giorno, complete di anno; gli straordinari sono sempre a ore e la malattia sempre a giornate. & Obbligatorio & T & \hyperref[uc:periodo]{UC21}, \mbox{Capitolato}, \mbox{CA-06}, \mbox{VE-2026-11-25}, \mbox{Specifiche Eggon 0.6} \\
 \leavevmode\hypertarget{req:RF-46}{\textbf{RF-46}} & Il sistema deve raccogliere tutte le informazioni obbligatorie previste dal servizio NEXUM prima del riepilogo. & Obbligatorio & T & \hyperref[uc:reg_campi]{UC20.2}, \mbox{Capitolato} \\
 \leavevmode\hypertarget{req:RF-47}{\textbf{RF-47}} & Il sistema deve mostrare prima di ogni invio un riepilogo completo, con date e orari per esteso. & Obbligatorio & T & \hyperref[uc:op_riep]{UC22}, \mbox{RB-12}, \mbox{CA-04} \\
 \leavevmode\hypertarget{req:RF-48}{\textbf{RF-48}} & Il sistema deve inviare un’operazione solo dopo una conferma esplicita del dipendente sul riepilogo corrente. & Obbligatorio & T & \hyperref[uc:op_conf]{UC23}, \mbox{RB-12}, \mbox{CA-04}, \mbox{Vincoli} \\
@@ -3248,9 +3260,12 @@ funzionale; l'attore coinvolto è quello dei casi d'uso indicati nella colonna
 \leavevmode\hypertarget{req:RF-50}{\textbf{RF-50}} & Il sistema deve richiedere un nuovo riepilogo e una nuova conferma quando cambiano i dati da inviare. & Obbligatorio & T & \hyperref[uc:op_modifica]{UC25}, \mbox{RB-12}, \mbox{CA-10} \\
 \leavevmode\hypertarget{req:RF-51}{\textbf{RF-51}} & Il sistema deve permettere di rinunciare a un’operazione prima della conferma, senza inviare nulla. & Obbligatorio & T & \hyperref[uc:op_rinuncia]{UC26}, \mbox{RB-12} \\
 \leavevmode\hypertarget{req:RF-52}{\textbf{RF-52}} & Il sistema deve comunicare il motivo delle validazioni negative restituite dal servizio NEXUM. & Obbligatorio & T & \hyperref[uc:op_rifiuto]{UC27}, \mbox{RB-14}, \mbox{CA-11}, \mbox{Vincoli} \\
-\leavevmode\hypertarget{req:RF-53}{\textbf{RF-53}} & Dopo un invio interrotto da un errore del servizio o di rete, il sistema deve ripetere in automatico la stessa operazione con la stessa chiave di idempotenza, senza chiedere una nuova conferma e rispettando i tempi indicati dal servizio. Se l’esito resta incerto, lo verifica sui dati e lo comunica al dipendente; l’operazione non viene mai duplicata. & Obbligatorio & T & \hyperref[uc:op_incerto]{UC28}, \mbox{Capitolato}, \mbox{CA-11}, \mbox{VE-2026-11-25} \\
-\leavevmode\hypertarget{req:RF-54}{\textbf{RF-54}} & Il sistema deve permettere al dipendente di cancellare una propria richiesta, con riepilogo e conferma. La correzione di una richiesta avviene tramite cancellazione e nuovo inserimento. Quali richieste si possono cancellare lo stabiliscono le regole aziendali (RF-103). & Obbligatorio & T & \hyperref[uc:annulla_inv]{UC29}, \mbox{VE-2026-10-26}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon}, \mbox{VE-2026-11-25} \\
-\leavevmode\hypertarget{req:RF-55}{\textbf{RF-55}} & Il sistema deve individuare in modo conversazionale la richiesta a cui si riferisce il messaggio, per esempio da date o tipo, chiedendo quale quando ve ne sono più. & Desiderabile & T & \hyperref[uc:sel_rich]{UC30}, \mbox{VE-2026-10-26}, \mbox{Riscontro Eggon} \\
+\leavevmode\hypertarget{req:RF-53}{\textbf{RF-53}} & Dopo un invio interrotto da un errore del servizio o di rete, il sistema deve ripetere in automatico la stessa operazione, senza chiedere una nuova conferma e rispettando i tempi indicati dal servizio. Un inserimento si ripete con la stessa chiave di idempotenza; una cancellazione si ripete senza chiave. Se l’esito resta incerto, lo verifica sui dati e lo comunica al dipendente; l’operazione non viene mai duplicata. & Obbligatorio & T & \hyperref[uc:op_incerto]{UC28}, \mbox{Capitolato}, \mbox{CA-11}, \mbox{VE-2026-11-25}, \mbox{Specifiche Eggon 0.6} \\
+\leavevmode\hypertarget{req:RF-54}{\textbf{RF-54}} & Il sistema deve permettere al dipendente di cancellare una propria richiesta non ancora iniziata, con riepilogo e conferma. La correzione di una richiesta avviene tramite cancellazione e nuovo inserimento. Se la richiesta è già iniziata o deriva da ferie collettive, il sistema lo comunica e invita a rivolgersi all’amministrazione. Le regole aziendali possono porre altri limiti (RF-103). & Obbligatorio & T & \hyperref[uc:annulla_inv]{UC29}, \mbox{VE-2026-10-26}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon}, \mbox{VE-2026-11-25}, \mbox{Specifiche Eggon 0.6} \\
+\leavevmode\hypertarget{req:RF-55}{\textbf{RF-55}} & Il sistema deve individuare in modo conversazionale la richiesta a cui si riferisce il messaggio, per esempio da date o tipo, chiedendo quale quando ve ne sono più. & Obbligatorio & T & \hyperref[uc:sel_rich]{UC30}, \mbox{VE-2026-10-26}, \mbox{Riscontro Eggon} \\
+\leavevmode\hypertarget{req:RF-102}{\textbf{RF-102}} & Il sistema non deve eseguire un’operazione su una richiesta non identificata in modo univoco: prima di cancellarla deve identificarla e ottenere la conferma del dipendente. & Obbligatorio & T & \hyperref[uc:annulla_inv]{UC29}, \hyperref[uc:sel_rich]{UC30}, \mbox{Riscontro Eggon} \\
+\leavevmode\hypertarget{req:RF-103}{\textbf{RF-103}} & Il sistema deve verificare, prima del riepilogo, le regole aziendali applicabili, come preavviso minimo e cancellabilità, sui documenti di regole dell’azienda; se una regola impedisce l’operazione, non deve inviarla e deve comunicarla al dipendente citandone la fonte. Se il saldo non è disponibile o è simulato, il sistema non deve affermare che la richiesta è coperta. & Obbligatorio & T & \hyperref[uc:registra]{UC20}, \hyperref[uc:annulla_inv]{UC29}, \mbox{VE-2026-11-25}, \mbox{Specifiche Eggon 0.6} \\
+\leavevmode\hypertarget{req:RF-104}{\textbf{RF-104}} & Il sistema deve segnalare nel riepilogo le sovrapposizioni con richieste in attesa o approvate indicate dal servizio. Una richiesta identica a una già presente non viene inviata. & Obbligatorio & T & \hyperref[uc:registra]{UC20}, \hyperref[uc:op_riep]{UC22}, \mbox{VE-2026-11-25}, \mbox{Specifiche Eggon 0.6} \\
 \addlinespace[3pt]\multicolumn{5}{@{}l}{\textbf{\sffamily Gestione dei bucket}} \\ \addlinespace[2pt]
 \leavevmode\hypertarget{req:RF-57}{\textbf{RF-57}} & Il sistema deve mostrare agli amministratori tutti i bucket dell’azienda. & Obbligatorio & T & \hyperref[uc:bk_elenco]{UC31}, \mbox{RB-05}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon} \\
 \leavevmode\hypertarget{req:RF-58}{\textbf{RF-58}} & Il sistema deve mostrare per ogni bucket nome, descrizione, categoria e numero di fonti per stato. & Obbligatorio & T & \hyperref[uc:bk_elem]{UC31.1}, \mbox{Capitolato}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon} \\
@@ -3261,6 +3276,7 @@ funzionale; l'attore coinvolto è quello dei casi d'uso indicati nella colonna
 \leavevmode\hypertarget{req:RF-65}{\textbf{RF-65}} & Il sistema deve impedire il salvataggio di un bucket senza nome o senza descrizione, evidenziando i campi mancanti. & Desiderabile & T & \hyperref[uc:bk_incompleto]{UC35}, \mbox{Interno}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon} \\
 \leavevmode\hypertarget{req:RF-66}{\textbf{RF-66}} & Il sistema deve permettere di modificare nome e descrizione di un bucket. & Desiderabile & T & \hyperref[uc:bk_modifica]{UC36}, \mbox{RB-05}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon} \\
 \leavevmode\hypertarget{req:RF-67}{\textbf{RF-67}} & Il sistema deve permettere di eliminare un bucket, previa conferma, ritirando tutte le fonti che contiene. & Obbligatorio & T & \hyperref[uc:bk_elimina]{UC37}, \mbox{RB-05} \\
+\leavevmode\hypertarget{req:RF-101}{\textbf{RF-101}} & Il sistema deve permettere di limitare la consultazione di un bucket a gruppi di dipendenti e di modificarli, applicando i nuovi destinatari al recupero successivo. & Desiderabile & T & \hyperref[uc:bk_dest]{UC33}, \hyperref[uc:bk_modifica]{UC36}, \mbox{Capitolato}, \mbox{CA-09}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon} \\
 \addlinespace[3pt]\multicolumn{5}{@{}l}{\textbf{\sffamily Gestione delle fonti}} \\ \addlinespace[2pt]
 \leavevmode\hypertarget{req:RF-68}{\textbf{RF-68}} & Il sistema deve mostrare le fonti contenute in un bucket. & Obbligatorio & T & \hyperref[uc:fn_elenco]{UC38}, \mbox{RB-05} \\
 \leavevmode\hypertarget{req:RF-69}{\textbf{RF-69}} & Il sistema deve mostrare per ogni fonte titolo, versione, data di caricamento, stato di elaborazione e disponibilità. & Obbligatorio & T & \hyperref[uc:fn_elem]{UC38.1}, \mbox{Capitolato} \\
@@ -3288,23 +3304,7 @@ funzionale; l'attore coinvolto è quello dei casi d'uso indicati nella colonna
 \leavevmode\hypertarget{req:RF-93}{\textbf{RF-93}} & Il sistema deve permettere di filtrare il registro per periodo. & Facoltativo & T & \hyperref[uc:tr_f_periodo]{UC49.2}, \mbox{Interno} \\
 \leavevmode\hypertarget{req:RF-94}{\textbf{RF-94}} & Il sistema deve permettere di filtrare il registro per capacità ed esito. & Facoltativo & T & \hyperref[uc:tr_f_capacita]{UC49.3}, \mbox{Interno} \\
 \leavevmode\hypertarget{req:RF-95}{\textbf{RF-95}} & Il sistema deve mostrare nel dettaglio di ogni interazione le fonti consultate con la versione, la capacità o abilità invocata e, quando applicabili, conferma ed esito. & Obbligatorio & T & \hyperref[uc:tr_dettaglio]{UC50}, \mbox{RB-15}, \mbox{CA-12}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon} \\
-\addlinespace[3pt]\multicolumn{5}{@{}l}{\textbf{\sffamily Accesso e profilo}} \\ \addlinespace[2pt]
-\leavevmode\hypertarget{req:RF-96}{\textbf{RF-96}} & Il sistema deve autenticare con OAuth, secondo il contratto definito con Eggon, ogni chiamata verso le API Eggon, senza esporre le credenziali al modello né al dipendente. & Obbligatorio & T & \hyperref[uc:dati]{UC15}, \hyperref[uc:stato_rich]{UC19}, \hyperref[uc:registra]{UC20}, \hyperref[uc:annulla_inv]{UC29}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon} \\
-\addlinespace[3pt]\multicolumn{5}{@{}l}{\textbf{\sffamily Conversazione}} \\ \addlinespace[2pt]
-\leavevmode\hypertarget{req:RF-97}{\textbf{RF-97}} & Il sistema deve mostrare nell’interfaccia della chat l’orario di ogni messaggio. & Desiderabile & T & \hyperref[uc:vis_conv]{UC5}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon} \\
-\leavevmode\hypertarget{req:RF-98}{\textbf{RF-98}} & Il sistema deve mostrare all’apertura della chat un avviso che spiega che cosa può fare il Concierge e invita a non inserire informazioni riservate. & Desiderabile & T & \hyperref[uc:nuova_conv]{UC4}, \mbox{VE-2026-11-18} \\
-\addlinespace[3pt]\multicolumn{5}{@{}l}{\textbf{\sffamily Tracciabilità}} \\ \addlinespace[2pt]
 \leavevmode\hypertarget{req:RF-99}{\textbf{RF-99}} & Il sistema deve conservare il contenuto delle conversazioni, separato dall’interfaccia del dipendente, per la verifica e il miglioramento della qualità delle risposte. & Desiderabile & T & \hyperref[uc:msg]{UC6}, \hyperref[uc:tr_dettaglio]{UC50}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon} \\
-\addlinespace[3pt]\multicolumn{5}{@{}l}{\textbf{\sffamily Conoscenza aziendale}} \\ \addlinespace[2pt]
-\leavevmode\hypertarget{req:RF-100}{\textbf{RF-100}} & Il sistema deve indicare per ogni fonte citata la pagina o la sezione utilizzata per la risposta. & Desiderabile & T & \hyperref[uc:fonti]{UC12}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon} \\
-\addlinespace[3pt]\multicolumn{5}{@{}l}{\textbf{\sffamily Gestione dei bucket}} \\ \addlinespace[2pt]
-\leavevmode\hypertarget{req:RF-101}{\textbf{RF-101}} & Il sistema deve permettere di limitare la consultazione di un bucket a gruppi di dipendenti e di modificarli, applicando i nuovi destinatari al recupero successivo. & Desiderabile & T & \hyperref[uc:bk_dest]{UC33}, \hyperref[uc:bk_modifica]{UC36}, \mbox{Capitolato}, \mbox{CA-09}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon} \\
-\addlinespace[3pt]\multicolumn{5}{@{}l}{\textbf{\sffamily Richieste di ferie e permessi}} \\ \addlinespace[2pt]
-\leavevmode\hypertarget{req:RF-102}{\textbf{RF-102}} & Il sistema non deve eseguire un’operazione su una richiesta non identificata in modo univoco: prima di cancellarla deve identificarla e ottenere la conferma del dipendente. & Obbligatorio & T & \hyperref[uc:annulla_inv]{UC29}, \hyperref[uc:sel_rich]{UC30}, \mbox{Riscontro Eggon} \\
-\leavevmode\hypertarget{req:RF-103}{\textbf{RF-103}} & Il sistema deve verificare, prima del riepilogo, le regole aziendali applicabili, come preavviso minimo, cancellabilità e saldo disponibile, sui documenti di regole dell’azienda; se una regola impedisce l’operazione, non deve inviarla e deve comunicarla al dipendente citandone la fonte. & Obbligatorio & T & \hyperref[uc:registra]{UC20}, \hyperref[uc:annulla_inv]{UC29}, \mbox{VE-2026-11-25} \\
-\leavevmode\hypertarget{req:RF-104}{\textbf{RF-104}} & Il sistema deve controllare, prima del riepilogo e con l’elenco delle richieste del dipendente, che una nuova richiesta non si sovrapponga a una richiesta in attesa o approvata, e in quel caso segnalarlo. & Obbligatorio & T & \hyperref[uc:registra]{UC20}, \mbox{VE-2026-11-25} \\
-\addlinespace[3pt]\multicolumn{5}{@{}l}{\textbf{\sffamily Accesso e profilo}} \\ \addlinespace[2pt]
-\leavevmode\hypertarget{req:RF-105}{\textbf{RF-105}} & Il sistema deve segnalare quando la ricerca del dipendente in NEXUM non lo trova e, in quel caso, non deve consentire consultazioni né operazioni su ferie e permessi. & Obbligatorio & T & \hyperref[uc:login]{UC1}, \mbox{VE-2026-11-25} \\
 \end{longtable}}
 
 \subsection{Requisiti di qualità}\label{sec:rq}
@@ -3336,7 +3336,7 @@ concordate con il proponente (Tabella~\ref{tab:rq}).
 \leavevmode\hypertarget{req:RQ-10}{\textbf{RQ-10}} & L’architettura deve permettere di aggiungere fonti e abilità senza riprogettare il Concierge, con interfacce delle abilità documentate. & Obbligatorio & I & \mbox{RB-16}, \mbox{Riscontro Eggon} \\
 \leavevmode\hypertarget{req:RQ-11}{\textbf{RQ-11}} & La documentazione e la dimostrazione devono identificare chiaramente le componenti reali e quelle simulate. & Obbligatorio & I & \mbox{Vincoli} \\
 \leavevmode\hypertarget{req:RQ-12}{\textbf{RQ-12}} & Devono essere consegnati codice sorgente versionato, istruzioni di installazione, Manuale Utente e documentazione tecnica. & Obbligatorio & I & \mbox{Deliverables} \\
-\leavevmode\hypertarget{req:RQ-13}{\textbf{RQ-13}} & Devono essere documentati i limiti noti e le indicazioni per le estensioni, tra cui la verifica delle regole aziendali svolta dal Concierge e non dal servizio: con l’approvazione automatica, un errore di questo controllo non viene intercettato da nessun responsabile. & Obbligatorio & I & \mbox{Deliverables}, \mbox{VE-2026-11-25} \\
+\leavevmode\hypertarget{req:RQ-13}{\textbf{RQ-13}} & Devono essere documentati i limiti noti e le indicazioni per le estensioni, tra cui la verifica delle regole aziendali svolta dal Concierge e non dal servizio: con l’approvazione automatica, un errore di questo controllo non viene intercettato da nessun responsabile. Tra i limiti va indicata anche l’indisponibilità in produzione di saldi e riepilogo. & Obbligatorio & I & \mbox{Deliverables}, \mbox{VE-2026-11-25}, \mbox{Specifiche Eggon 0.6} \\
 \leavevmode\hypertarget{req:RQ-15}{\textbf{RQ-15}} & Il codice deve essere sottoposto a revisione di sicurezza con riferimento alle linee guida OWASP. & Desiderabile & I & \mbox{VE-2026-10-26} \\
 \leavevmode\hypertarget{req:RQ-16}{\textbf{RQ-16}} & Le attività di sviluppo e documentazione devono rispettare le Norme di Progetto. & Obbligatorio & I & \mbox{Interno} \\
 \end{longtable}}
@@ -3392,7 +3392,7 @@ modelli è l'unico vincolo tecnologico tassativo emerso dall'incontro.
 \leavevmode\hypertarget{req:RV-10}{\textbf{RV-10}} & Le fonti accettate nell’MVP devono essere documenti PDF testuali. & Obbligatorio & T & \hyperref[uc:fn_carica]{UC39}, \hyperref[uc:fn_formato]{UC40}, \mbox{Capitolato}, \mbox{VE-2026-10-26} \\
 \leavevmode\hypertarget{req:RV-11}{\textbf{RV-11}} & Il Concierge deve operare in lingua italiana. & Obbligatorio & T & \mbox{VE-2026-10-26} \\
 \leavevmode\hypertarget{req:RV-12}{\textbf{RV-12}} & La soluzione deve essere indipendente dal fornitore dei modelli, che deve poter essere sostituito senza modificare il resto del sistema. & Obbligatorio & I & \mbox{VE-2026-10-26} \\
-\leavevmode\hypertarget{req:RV-13}{\textbf{RV-13}} & L’integrazione con NEXUM deve seguire il contratto API concordato con Eggon per identificazione del dipendente, lettura dei dati, consultazione dello stato, anteprima, inserimento e cancellazione delle richieste, con operazioni di scrittura idempotenti e chiamate autenticate tramite OAuth. L’applicativo è autonomo e non riproduce il sistema di accesso di NEXUM. & Obbligatorio & I & \hyperref[uc:dati]{UC15}, \hyperref[uc:stato_rich]{UC19}, \hyperref[uc:registra]{UC20}, \hyperref[uc:op_incerto]{UC28}, \hyperref[uc:annulla_inv]{UC29}, \mbox{Vincoli}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon}, \mbox{VE-2026-11-25} \\
+\leavevmode\hypertarget{req:RV-13}{\textbf{RV-13}} & L’integrazione con NEXUM deve seguire il contratto API concordato con Eggon per identificazione del dipendente, lettura dei dati, consultazione dello stato, anteprima, inserimento e cancellazione delle richieste, con inserimenti idempotenti tramite chiave, cancellazioni ripetibili in sicurezza e chiamate autenticate tramite OAuth. L’applicativo è autonomo e non riproduce il sistema di accesso di NEXUM. & Obbligatorio & I & \hyperref[uc:dati]{UC15}, \hyperref[uc:stato_rich]{UC19}, \hyperref[uc:registra]{UC20}, \hyperref[uc:op_incerto]{UC28}, \hyperref[uc:annulla_inv]{UC29}, \mbox{Vincoli}, \mbox{VE-2026-11-18}, \mbox{Riscontro Eggon}, \mbox{VE-2026-11-25}, \mbox{Specifiche Eggon 0.6} \\
 \leavevmode\hypertarget{req:RV-14}{\textbf{RV-14}} & Con servizi simulati il percorso deve restare eseguibile end to end, con registrazione persistente delle richieste e verifica dello stato. & Obbligatorio & D & \hyperref[uc:registra]{UC20}, \hyperref[uc:stato_rich]{UC19}, \mbox{Vincoli}, \mbox{CA-13} \\
 \leavevmode\hypertarget{req:RV-15}{\textbf{RV-15}} & Le abilità di lettura e di operazione devono essere esposte tramite il protocollo \glo{MCP}, con parametri d’ingresso e d’uscita definiti nel registro delle abilità. & Desiderabile & I & \mbox{VE-2026-10-26} \\
 \leavevmode\hypertarget{req:RV-16}{\textbf{RV-16}} & Il sistema dovrebbe adottare lo stack di Eggon: Ruby on Rails per il back-end, Angular per il front-end e RubyLLM come interfaccia ai modelli. & Desiderabile & I & \mbox{VE-2026-10-26} \\
@@ -3463,6 +3463,7 @@ riga è vuota: ogni fonte è coperta.
 \mbox{VE-2026-11-18} & Verbale esterno dell'incontro con Eggon del 2026-11-18. & \hyperlink{req:RF-01}{RF-01}, \hyperlink{req:RF-02}{RF-02}, \hyperlink{req:RF-09}{RF-09}, \hyperlink{req:RF-18}{RF-18}, \hyperlink{req:RF-20}{RF-20}, \hyperlink{req:RF-22}{RF-22}, \hyperlink{req:RF-39}{RF-39}, \hyperlink{req:RF-54}{RF-54}, \hyperlink{req:RF-57}{RF-57}, \hyperlink{req:RF-58}{RF-58}, \hyperlink{req:RF-59}{RF-59}, \hyperlink{req:RF-63}{RF-63}, \hyperlink{req:RF-65}{RF-65}, \hyperlink{req:RF-66}{RF-66}, \hyperlink{req:RF-83}{RF-83}, \hyperlink{req:RF-84}{RF-84}, \hyperlink{req:RF-85}{RF-85}, \hyperlink{req:RF-90}{RF-90}, \hyperlink{req:RF-95}{RF-95}, \hyperlink{req:RF-96}{RF-96}, \hyperlink{req:RF-97}{RF-97}, \hyperlink{req:RF-98}{RF-98}, \hyperlink{req:RF-99}{RF-99}, \hyperlink{req:RF-100}{RF-100}, \hyperlink{req:RF-101}{RF-101}, \hyperlink{req:RV-03}{RV-03}, \hyperlink{req:RV-13}{RV-13} \\
 \mbox{VE-2026-11-25} & Verbale esterno dell'incontro con Eggon del 2026-11-25. & \hyperlink{req:RF-33}{RF-33}, \hyperlink{req:RF-34}{RF-34}, \hyperlink{req:RF-35}{RF-35}, \hyperlink{req:RF-39}{RF-39}, \hyperlink{req:RF-40}{RF-40}, \hyperlink{req:RF-44}{RF-44}, \hyperlink{req:RF-45}{RF-45}, \hyperlink{req:RF-49}{RF-49}, \hyperlink{req:RF-53}{RF-53}, \hyperlink{req:RF-54}{RF-54}, \hyperlink{req:RF-103}{RF-103}, \hyperlink{req:RF-104}{RF-104}, \hyperlink{req:RF-105}{RF-105}, \hyperlink{req:RQ-13}{RQ-13}, \hyperlink{req:RV-01}{RV-01}, \hyperlink{req:RV-07}{RV-07}, \hyperlink{req:RV-09}{RV-09}, \hyperlink{req:RV-13}{RV-13} \\
 \mbox{Riscontro Eggon} & Osservazioni scritte di Eggon sulla bozza dei requisiti (novembre 2026). & \hyperlink{req:RF-01}{RF-01}, \hyperlink{req:RF-02}{RF-02}, \hyperlink{req:RF-09}{RF-09}, \hyperlink{req:RF-10}{RF-10}, \hyperlink{req:RF-15}{RF-15}, \hyperlink{req:RF-18}{RF-18}, \hyperlink{req:RF-24}{RF-24}, \hyperlink{req:RF-33}{RF-33}, \hyperlink{req:RF-35}{RF-35}, \hyperlink{req:RF-36}{RF-36}, \hyperlink{req:RF-39}{RF-39}, \hyperlink{req:RF-43}{RF-43}, \hyperlink{req:RF-54}{RF-54}, \hyperlink{req:RF-55}{RF-55}, \hyperlink{req:RF-57}{RF-57}, \hyperlink{req:RF-58}{RF-58}, \hyperlink{req:RF-59}{RF-59}, \hyperlink{req:RF-60}{RF-60}, \hyperlink{req:RF-63}{RF-63}, \hyperlink{req:RF-65}{RF-65}, \hyperlink{req:RF-66}{RF-66}, \hyperlink{req:RF-84}{RF-84}, \hyperlink{req:RF-85}{RF-85}, \hyperlink{req:RF-89}{RF-89}, \hyperlink{req:RF-90}{RF-90}, \hyperlink{req:RF-95}{RF-95}, \hyperlink{req:RF-96}{RF-96}, \hyperlink{req:RF-97}{RF-97}, \hyperlink{req:RF-99}{RF-99}, \hyperlink{req:RF-100}{RF-100}, \hyperlink{req:RF-101}{RF-101}, \hyperlink{req:RF-102}{RF-102}, \hyperlink{req:RQ-10}{RQ-10}, \hyperlink{req:RP-03}{RP-03}, \hyperlink{req:RV-03}{RV-03}, \hyperlink{req:RV-06}{RV-06}, \hyperlink{req:RV-09}{RV-09}, \hyperlink{req:RV-13}{RV-13} \\
+\mbox{Specifiche Eggon 0.6} & Specifiche delle API ferie e permessi di Eggon, versione 0.6. & \hyperlink{req:RF-34}{RF-34}, \hyperlink{req:RF-35}{RF-35}, \hyperlink{req:RF-45}{RF-45}, \hyperlink{req:RF-53}{RF-53}, \hyperlink{req:RF-54}{RF-54}, \hyperlink{req:RF-103}{RF-103}, \hyperlink{req:RF-104}{RF-104}, \hyperlink{req:RQ-13}{RQ-13}, \hyperlink{req:RV-13}{RV-13} \\
 \addlinespace
 \end{longtable}}
 
@@ -3502,9 +3503,9 @@ che ne derivano.
 \hyperref[uc:stato_rich]{UC19} & Consultazione dello stato di una richiesta & \hyperlink{req:RF-39}{RF-39}, \hyperlink{req:RF-96}{RF-96} \\
 \hyperref[uc:registra]{UC20} & Registrazione di una richiesta & \hyperlink{req:RF-40}{RF-40}, \hyperlink{req:RF-41}{RF-41}, \hyperlink{req:RF-42}{RF-42}, \hyperlink{req:RF-43}{RF-43}, \hyperlink{req:RF-96}{RF-96}, \hyperlink{req:RF-103}{RF-103}, \hyperlink{req:RF-104}{RF-104} \\
 \hyperref[uc:reg_tipo]{UC20.1} & Determinazione del tipo di richiesta & \hyperlink{req:RF-44}{RF-44} \\
-\hyperref[uc:periodo]{UC21} & Determinazione del periodo & \hyperlink{req:RF-45}{RF-45} \\
 \hyperref[uc:reg_campi]{UC20.2} & Raccolta degli altri dati richiesti & \hyperlink{req:RF-46}{RF-46} \\
-\hyperref[uc:op_riep]{UC22} & Visualizzazione del riepilogo dell'operazione & \hyperlink{req:RF-47}{RF-47} \\
+\hyperref[uc:periodo]{UC21} & Determinazione del periodo & \hyperlink{req:RF-45}{RF-45} \\
+\hyperref[uc:op_riep]{UC22} & Visualizzazione del riepilogo dell'operazione & \hyperlink{req:RF-47}{RF-47}, \hyperlink{req:RF-104}{RF-104} \\
 \hyperref[uc:op_conf]{UC23} & Conferma esplicita dell'operazione & \hyperlink{req:RF-48}{RF-48} \\
 \hyperref[uc:op_esito]{UC24} & Visualizzazione dell'esito dell'operazione & \hyperlink{req:RF-49}{RF-49} \\
 \hyperref[uc:op_modifica]{UC25} & Modifica dei dati prima della conferma & \hyperlink{req:RF-50}{RF-50} \\
@@ -3557,12 +3558,12 @@ Il documento individua 68 casi d'uso, di cui 50 principali e 18 sottocasi, e 132
 \toprule
 \intestazione{Tipo} & \intestazione{Obbligatori} & \intestazione{Desiderabili} & \intestazione{Facoltativi} & \intestazione{Totale} \\
 \midrule
-Funzionali & 76 & 15 & 4 & 95 \\
+Funzionali & 77 & 14 & 4 & 95 \\
 Di qualità & 14 & 1 & 0 & 15 \\
 Prestazionali & 4 & 0 & 0 & 4 \\
 Di vincolo & 14 & 4 & 0 & 18 \\
 \midrule
-\textbf{Totale} & 108 & 20 & 4 & \textbf{132} \\
+\textbf{Totale} & 109 & 19 & 4 & \textbf{132} \\
 \bottomrule
 \end{tabular}
 \end{table}
