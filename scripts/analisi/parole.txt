@@ -29,6 +29,7 @@ versionare versionato versionata versionati versionate versionamento
 proattivo proattiva proattivi proattive regolatorio regolatoria regolatorie
 ripianificare ripianificato ripianificazione rifattorizzazione perimetrazione
 riassegnabile riassegnabili riprendibile riprendibili elaborabile elaborabili
+idempotenza
 
 # Abbreviazioni nelle intestazioni delle tabelle dei ruoli
 Resp Amm Progett Verif
