@@ -87,6 +87,55 @@
 	\subsubsubsection{Lettera di candidatura}\label{sec:lettera_di_presentazione}
 	La Lettera di Candidatura rappresenta il documento formale con cui il gruppo GitPushTeam ufficializza la propria candidatura per l'appalto del \glo{capitolato} proposto dall'azienda Eggon. Al suo interno vengono esposte le motivazioni che hanno guidato la decisione del team, valorizzando in particolare l'interesse verso lo stack tecnologico e le opportunità di crescita formativa. Il documento richiama inoltre i principali vincoli operativi assunti dal gruppo tra cui la data di consegna stimata, il preventivo economico e la ripartizione del monte ore, fornendo il necessario raccordo formale con i documenti di Dichiarazione degli Impegni e Analisi dei Capitolati a supporto della proposta.
 	
+	\subsubsubsection{Analisi dei Requisiti}
+	L'\textit{Analisi dei Requisiti} formalizza le funzionalità attese e i vincoli del sistema concordati con la \glo{proponente}. Raccoglie la descrizione del prodotto, i casi d'uso con i relativi scenari e attori, l'elenco completo dei requisiti classificati per tipologia e priorità (obbligatori, desiderabili, facoltativi) e le tabelle di tracciamento tra fonti, casi d'uso e requisiti.
+	
+	\subsubsubsection{Piano di Progetto}
+	Il \textit{Piano di Progetto} definisce la pianificazione operativa ed economica del progetto. Comprende l'analisi e la gestione dei rischi, il modello di sviluppo adottato, la suddivisione temporale in \glo{sprint} con i diagrammi di Gantt, il preventivo di ore e costi, il consuntivo di ciascun periodo con il preventivo a finire e la retrospettiva delle criticità emerse.
+	
+	\subsubsubsection{Piano di Qualifica}
+	Il \textit{Piano di Qualifica} stabilisce gli obiettivi di qualità di processo e di prodotto secondo lo standard ISO/IEC 9126, definendo metriche, soglie accettabili e ottimali, metodologie e tracciamento dei test. Include il \textit{Cruscotto di valutazione della qualità}, aggiornato alla chiusura di ogni sprint per monitorare l'andamento delle misurazioni e guidare le azioni correttive.
+	
+	\subsection{Sviluppo}
+	Il processo di Sviluppo disciplina le attività tecniche di progettazione, codifica, verifica automatica e integrazione del software, a partire dal \glo{PoC} fino al rilascio dell'\glo{MVP}. In coerenza con lo standard ISO/IEC 12207, il gruppo si occupa dei soli processi primari di Fornitura e Sviluppo, definendo procedure operative concrete per garantire uniformità nel codice prodotto.
+	
+	\subsubsection{Attività previste}
+	Le attività operative che compongono il processo di Sviluppo sono:
+	\begin{itemize}
+		\item \textbf{Progettazione e gestione dei contratti:} definizione dell'architettura, dei confini tra moduli e del contratto delle interfacce verso i servizi esterni;
+		\item \textbf{Codifica e gestione delle dipendenze:} implementazione delle funzionalità secondo le convenzioni del framework adottato e fissaggio delle versioni delle librerie;
+		\item \textbf{Verifica automatica:} esecuzione sistematica dei test in locale e nell'integrazione continua;
+		\item \textbf{Integrazione sul repository:} consegna incrementale delle modifiche tramite \glo{branch} dedicati e \glo{pull request} verificate.
+	\end{itemize}
+	
+	\subsubsection{Progettazione, architettura e contratti}
+	Per lo sviluppo del \glo{PoC} il gruppo adotta le seguenti procedure architetturali, ratificate nel verbale interno del 2026-12-07:
+	\begin{itemize}
+		\item \textbf{Contratto \glo{API} di Eggon:} fa fede il contratto fornito dalla proponente. La \textit{collection} viene copiata identica nella cartella \texttt{contratto-api/eggon/} del repository di codice e i test utilizzano direttamente i suoi esempi e i suoi schemi per verificare la conformità;
+		\item \textbf{Isolamento verso NEXUM:} l'applicazione comunica con NEXUM esclusivamente attraverso la porta \texttt{Nexum::Gateway}, che dispone di due adattatori intercambiabili: un adattatore simulato basato su tabelle con prefisso \texttt{sim\_} (per sviluppo e test isolati) e un adattatore HTTP verso le API reali di Eggon;
+		\item \textbf{Iniezione delle dipendenze:} ogni classe riceve le proprie dipendenze nel costruttore, con valori predefiniti centralizzati nelle fabbriche in \texttt{config/initializers/}, unico punto dell'applicazione in cui compaiono gli adattatori concreti;
+		\item \textbf{Strategia \glo{RAG} e archiviazione vettoriale:} i vettori degli \textit{embedding} risiedono in PostgreSQL tramite l'estensione \texttt{pgvector}, interrogata da \glo{Ruby on Rails} mediante la gemma \texttt{neighbor};
+		\item \textbf{Server \glo{MCP}:} il server basato sulla gemma \texttt{mcp} non conserva sessioni (\textit{stateless}), viene invocato nello stesso processo dell'applicazione, ricava l'identità del dipendente esclusivamente da un token interno firmato di breve durata e non esegue operazioni di scrittura su NEXUM;
+		\item \textbf{Idempotenza delle operazioni:} per evitare duplicazioni negli inserimenti, la chiave di idempotenza viene generata alla conferma della richiesta da parte dell'utente, salvata nel database prima di invocare il servizio esterno e riutilizzata identica a ogni eventuale tentativo di ripetizione.
+	\end{itemize}
+	
+	\subsubsection{Codifica, verifica automatica e dipendenze}
+	Durante la scrittura del codice ogni programmatore segue queste procedure:
+	\begin{itemize}
+		\item \textbf{Sviluppo guidato dai test (TDD):} le funzionalità vengono sviluppate con approccio \textit{Test-Driven Development} utilizzando \texttt{Minitest}, scrivendo i test prima dell'implementazione;
+		\item \textbf{Prove di contratto e isolamento di rete:} ogni porta architetturale è coperta da prove di contratto; durante i test l'accesso alla rete esterna è bloccato tramite \texttt{WebMock}, i corpi JSON sono validati rispetto agli schemi con \texttt{json\_schemer} e la copertura del codice (\glo{Code Coverage}) è misurata con \texttt{SimpleCov};
+		\item \textbf{Gestione delle dipendenze:} le versioni delle librerie scaricate da RubyGems sono fissate nel file \texttt{Gemfile.lock} e tenute sotto controllo tramite Dependabot, così che tutti gli ambienti di sviluppo e di integrazione continua eseguano esattamente gli stessi pacchetti.
+	\end{itemize}
+	
+	\subsubsection{Integrazione sul repository di codice}
+	Ogni attività di sviluppo sul repository \texttt{poc} segue il medesimo flusso controllato adottato per la documentazione:
+	\begin{enumerate}
+		\item ogni attività corrisponde a una \glo{issue} tracciata nel GitHub Project e collegata alla milestone di riferimento;
+		\item lo sviluppatore apre un \glo{branch} dedicato a partire dal ramo principale e sviluppa all'interno dell'ambiente containerizzato Docker;
+		\item al termine apre una \glo{pull request} collegata alla issue: la pipeline di integrazione continua esegue automaticamente la suite di test e i controlli di qualità;
+		\item l'unione nel ramo principale avviene solo a pipeline verde e dopo l'approvazione esplicita del Verificatore.
+	\end{enumerate}
+	Gli strumenti a supporto del processo di Sviluppo sono descritti in \autoref{sec:strumenti-poc}.
 	
 	
 	\section{Processi di Supporto}
@@ -444,6 +493,15 @@
 		come svolgere ogni attività sul repository.
 	\end{itemize}
 	
+	\paragraph{Repository del PoC}
+	Il repository \texttt{poc} (\url{https://github.com/Git-Push-Team/poc}) ospita il codice sorgente, gli esperimenti e le configurazioni del \glo{PoC}:
+	\begin{itemize}
+		\item \textbf{Ambiente containerizzato:} file Docker e configurazione per avviare applicazione e database in modo uniforme su tutte le macchine, con inizializzazione automatica del database all'avvio del container;
+		\item \texttt{contratto-api/eggon/}: copia integrale della \textit{collection} \glo{API} fornita da Eggon, con esempi e schemi usati dalle prove di contratto;
+		\item \texttt{config/initializers/}: fabbriche centralizzate per l'iniezione delle dipendenze e la selezione degli adattatori concreti;
+		\item \texttt{.github/}: modelli per \glo{issue} e \glo{pull request}, workflow di integrazione continua (esecuzione automatica dei test e controlli) e configurazione di Dependabot per gli aggiornamenti delle dipendenze.
+	\end{itemize}
+	
 	\paragraph{Integrazione continua}
 	Il repository usa GitHub Actions per le seguenti automazioni:
 	\begin{itemize}
@@ -661,6 +719,24 @@
 		Linguaggio degli script che compilano i documenti, eseguono i
 		controlli automatici, aggiornano il cruscotto di monitoraggio e
 		generano il sito.
+	\end{description}
+	
+	\paragraph{Sviluppo e testing del PoC}\label{sec:strumenti-poc}
+	\begin{description}
+		\item[Docker] (\url{https://www.docker.com/}) \hfill \\
+		Piattaforma di containerizzazione usata per rendere identico l'ambiente di esecuzione del \glo{PoC} (applicazione e database) su tutte le macchine del gruppo e nella CI.
+		\item[\glo{Ruby on Rails}] (\url{https://rubyonrails.org/}) \hfill \\
+		Framework applicativo \textit{back-end} adottato per il \glo{PoC}, con dipendenze gestite tramite RubyGems e fissate in \texttt{Gemfile.lock}.
+		\item[RubyLLM e \glo{AWS} Bedrock] (\url{https://rubyllm.com/}) \hfill \\
+		Libreria Ruby per integrare i modelli linguistici e di \textit{embedding} ospitati su Amazon Bedrock, inclusa la raccolta delle misure di consumo (token e costi).
+		\item[PostgreSQL, \texttt{pgvector} e \texttt{neighbor}] (\url{https://www.postgresql.org/}) \hfill \\
+		Database relazionale esteso con \texttt{pgvector} per l'archiviazione dei vettori della strategia \glo{RAG}, interrogati da Rails tramite la gemma \texttt{neighbor}.
+		\item[\glo{Bruno}] (\url{https://www.usebruno.com/}) \hfill \\
+		Strumento per descrivere, versionare e verificare la \textit{collection} delle \glo{API} di Eggon e il relativo simulatore.
+		\item[\texttt{Minitest}, \texttt{WebMock}, \texttt{json\_schemer} e \texttt{SimpleCov}] \hfill \\
+		Suite di verifica automatica del codice: \texttt{Minitest} per i test in approccio TDD e le prove di contratto, \texttt{WebMock} per bloccare la rete esterna durante i test, \texttt{json\_schemer} per validare i corpi JSON sugli schemi del contratto e \texttt{SimpleCov} per misurare la copertura del codice.
+		\item[Gemma \texttt{mcp}] \hfill \\
+		Libreria impiegata per esporre il server \glo{MCP} \textit{stateless} nello stesso processo applicativo.
 	\end{description}
 	
 	\paragraph{Comunicazione}
