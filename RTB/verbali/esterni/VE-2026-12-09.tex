@@ -1,0 +1,132 @@
+\documentclass[verbale=esterno]{gpt}
+
+\titolo{Metriche di qualifica e architettura del PoC}
+\data{2026-12-09}
+\orario{17:00}{17:30}
+\luogo{Google Meet}
+\redattore{biasini}
+\verificatore{mazzurana}
+
+\componenti{biasini,cescobolla,corro,guglielmo,mazzurana,spagnoli}
+\assenti{}
+
+\esterno{Gianpaolo Ferrarin}{Founder \& CEO, Eggon}
+\esterno{Luca Iuzzolino}{Referente tecnico, Eggon}
+
+\firma{Gianpaolo Ferrarin}{Eggon}
+
+\destinatari{Prof.~Tullio Vardanega\newline Prof.~Riccardo Cardin\newline Eggon}
+
+\capitolato{C2 -- NEXUM AI Concierge (Eggon)}
+
+% Registro delle modifiche: le righe sono nel file
+%     VE-2026-12-09.registro.tex
+% accanto a questo, e le aggiunge il bot dopo il merge in base
+% all'etichetta della pull request (GUIDA.md, sezione 5).
+% Qui non si scrive nulla.
+
+\begin{document}
+
+\section{Ordine del giorno}
+\begin{enumerate}
+  \item Piano di Qualifica: fasce di accettazione delle metriche.
+  \item Presentazione della proposta di architettura del PoC.
+  \item Chiarimenti sulle regole operative delle richieste.
+  \item Ambiente di test, aziende di prova e regolamento.
+\end{enumerate}
+
+\section{Svolgimento}
+Il gruppo ha presentato le fasce di accettazione proposte per le metriche del Piano di Qualifica, che il proponente ha confermato, e la proposta di architettura del PoC, costruita sul capitolato, sull'Analisi dei Requisiti, sui verbali e sulle API ricevute. Il proponente ha giudicato l'architettura logica e coerente con i requisiti e con il funzionamento delle API, senza chiedere modifiche strutturali. Sono stati poi chiariti alcuni aspetti operativi (note della malattia, calendario lavorativo, cancellazione delle richieste e preavvisi) e i tempi dell'ambiente di test. Il proponente non ha segnalato incongruenze rilevanti sui requisiti presentati.
+
+\section{Domande e risposte}
+
+\subsection{Qualità e metriche}
+
+\domanda{Le fasce di accettazione proposte per le metriche sono adeguate?}{%
+  Sì. Per recupero delle regole aziendali, correttezza delle risposte e mantenimento del contesto valgono 80\% come valore accettabile e 90\% come ottimale, perché linguaggio naturale e comportamento del modello introducono variabilità. Per elaborazione dei PDF, citazione delle fonti e scelta della capacità valgono 90\% come accettabile e 100\% come ottimale: il controllo è affidato soprattutto al codice e il margine copre i PDF formattati male. Per autorizzazioni degli utenti, conferma prima dell'invio e gestione degli errori sui dati NEXUM è richiesto il 100\%, senza tolleranza.}
+
+\domanda{Quali valori valgono per aggiornamento dei dati e costi?}{%
+  Un aggiornamento entro 24 ore è considerato una soglia accettabile. Il costo medio dei servizi verrà valutato durante il PoC.}
+
+\subsection{Architettura del PoC}
+
+\domanda{La proposta di architettura è adeguata?}{%
+  Sì. La proposta prevede due ingressi, la chat e le API, e un orchestratore che coordina agenti, conoscenza e strumenti MCP: in base alla richiesta sceglie la conoscenza e lo strumento da usare. I documenti sono disponibili come file intero caricato nella conversazione oppure tramite RAG, e la risposta è restituita in JSON con testo, esito e stato della richiesta. Il proponente l'ha giudicata logica e coerente con i requisiti e con il funzionamento delle API; il gruppo può iterare su questa base senza ripartire dall'architettura.}
+
+\domanda{L'orchestratore è un punto critico?}{%
+  Sì: quasi tutte le operazioni passano dall'orchestratore, che può diventare un \textit{single point of failure}. Durante l'incontro non sono emerse alternative concrete e l'indicazione è di proseguire con l'impostazione attuale.}
+
+\domanda{Come sarà realizzata tecnicamente l'architettura?}{%
+  Il dettaglio tecnico è in definizione: il flusso parte dal browser del dipendente, con utenti simulati e richieste HTTP verso un'applicazione Rails con controller ed endpoint per gli MCP esterni; l'ambiente si avvia con Docker Compose. Il gruppo presenterà una versione tecnica del diagramma architetturale.}
+
+\domanda{Conviene usare il documento intero o la strategia RAG?}{%
+  Nelle prime prove la RAG è risultata più efficace sui documenti corti. Entrambe le strategie resteranno disponibili e servono prove più estese per scegliere caso per caso.}
+
+\domanda{Come saranno gestiti archiviazione e modelli?}{%
+  Il bucket S3 è da configurare e provare; per ogni documento è prevista una sola versione, la più recente. Tra i modelli, Haiku si è dimostrato affidabile e a basso costo nelle prime prove; seguiranno altri confronti tra i modelli disponibili su Amazon Bedrock.}
+
+\domanda{Come procederà lo sviluppo del prototipo?}{%
+  Il primo obiettivo è un prototipo funzionante, che serve a capire il comportamento complessivo del sistema. Sono previste mappe per ridurre il contesto perso e il riempimento della cache; i pattern architetturali e le rifiniture saranno applicati in modo più rigoroso dopo la prima iterazione. Gli strumenti necessari sono già disponibili nell'MCP: le richieste informative sono già in prova e il prossimo ambito di prova è la registrazione delle richieste.}
+
+\domanda{Dove va conservata la traccia delle interazioni?}{%
+  Lato amministratore, per qualità, analisi e iterazione del sistema. Nel PoC conta conservare la traccia amministrativa più che mostrare all'utente l'intera cronologia tecnica; un'eventuale visualizzazione per l'utente è rimandata a una fase successiva.}
+
+\subsection{Regole operative}
+
+\domanda{Che cosa va inserito nel campo note di una richiesta di malattia?}{%
+  Il numero di protocollo del certificato medico. L'ipotesi è confermata come riferimento per il PoC; non è previsto l'inserimento di contenuti completamente liberi.}
+
+\domanda{Chi gestisce il calendario lavorativo del dipendente?}{%
+  Le API: dovrebbero restituire i giorni lavorativi secondo il contratto del dipendente, compresi i part-time e le diverse distribuzioni settimanali. Il calcolo delle ferie si basa sul calendario reale restituito dalle API.}
+
+\domanda{Un amministratore può cancellare le richieste tramite le API?}{%
+  Attualmente sì. Il proponente valuterà se bloccare la cancellazione lato API: la decisione è ancora da definire.}
+
+\domanda{Si può registrare una richiesta a ore in un giorno non lavorativo?}{%
+  Non c'è ancora una risposta definitiva: il proponente verificherà come si comporta oggi l'applicazione.}
+
+\domanda{Il regolamento prevede preavvisi diversi per ferie brevi e lunghe?}{%
+  No: il regolamento non distingue ferie brevi e lunghe né preavvisi diversi. Le urgenze nella stessa giornata si gestiscono, in linea generale, come permessi.}
+
+\subsection{Ambiente e dati di test}
+
+\domanda{Quando sarà disponibile l'ambiente di test?}{%
+  Entro la settimana o nei primi giorni della settimana successiva.}
+
+\domanda{Come saranno predisposte le aziende di prova?}{%
+  Il proponente creerà le aziende usando gli indirizzi email del gruppo, anche più di una per coprire casi diversi. Gli utenti potranno essere configurati come dipendenti o come amministratori.}
+
+\domanda{Il regolamento di prova si può pubblicare nel repository?}{%
+  Non ancora: la pubblicazione su un repository pubblico va valutata con il consulente del lavoro. Per ora il materiale resta fuori dal repository.}
+
+\section{Decisioni}
+\begin{decisioni}
+  \decisione{Fasce di accettazione delle metriche: 80\% accettabile e 90\% ottimale per recupero delle regole, correttezza delle risposte e mantenimento del contesto; 90\% e 100\% per elaborazione dei PDF, citazioni e scelta della capacità; 100\% per autorizzazioni, conferma prima dell'invio e gestione degli errori sui dati NEXUM.}
+  \decisione{Aggiornamento dei dati entro 24 ore come soglia accettabile.}
+  \decisione{Architettura del PoC confermata, con l'orchestratore come punto centrale e nessuna modifica strutturale.}
+  \decisione{Documento intero e RAG restano entrambe disponibili, con la scelta rimandata a prove più estese.}
+  \decisione{Nel campo note della malattia si inserisce il numero di protocollo del certificato medico.}
+  \decisione{Il calendario lavorativo del dipendente è fornito dalle API.}
+  \decisione{Il regolamento di prova resta fuori dal repository fino alla valutazione con il consulente del lavoro.}
+\end{decisioni}
+
+\section{Azioni da intraprendere}
+\begin{azioni}
+  \azione{Presentare la versione tecnica del diagramma architetturale.}{cescobolla}{--}
+  \azione{Confrontare la strategia RAG e il documento intero con prove più estese.}{tutti}{--}
+  \azione{Configurare e provare il bucket S3.}{tutti}{--}
+  \azione{Confrontare i modelli disponibili su Amazon Bedrock.}{tutti}{--}
+  \azione{Verificare gli strumenti MCP, a partire dalla registrazione delle richieste.}{tutti}{--}
+  \azione{Sviluppare il prototipo del PoC.}{tutti}{--}
+  \azione{Valutare la pubblicazione del regolamento.}{tutti}{--}
+  \azione{Valutare il blocco lato API delle cancellazioni da parte dell'amministratore.}{Gianpaolo Ferrarin}{--}
+  \azione{Verificare la gestione delle richieste a ore nei giorni non lavorativi.}{Gianpaolo Ferrarin}{--}
+  \azione{Consultare il consulente del lavoro sulla pubblicazione del regolamento.}{Gianpaolo Ferrarin}{--}
+  \azione{Rendere disponibile l'ambiente di test e comunicarne gli aggiornamenti.}{Gianpaolo Ferrarin}{--}
+  \azione{Creare le aziende di prova con gli indirizzi email del gruppo.}{Gianpaolo Ferrarin}{--}
+\end{azioni}
+
+\section{Prossimo incontro}
+Il prossimo incontro con il proponente è previsto per mercoledì 16 dicembre 2026 alle 17:00, secondo la cadenza settimanale concordata.
+
+\end{document}
