@@ -36,7 +36,7 @@
 \end{enumerate}
 
 \section{Svolgimento}
-Il gruppo ha presentato le fasce di accettazione proposte per le metriche del Piano di Qualifica, che il proponente ha confermato, e la proposta di architettura del PoC, costruita sul capitolato, sull'Analisi dei Requisiti, sui verbali e sulle API ricevute. Il proponente ha giudicato l'architettura logica e coerente con i requisiti e con il funzionamento delle API, senza chiedere modifiche strutturali. Sono stati poi chiariti alcuni aspetti operativi (note della malattia, calendario lavorativo, cancellazione delle richieste e preavvisi) e i tempi dell'ambiente di test. Il proponente non ha segnalato incongruenze rilevanti sui requisiti presentati.
+Il gruppo ha presentato le fasce di accettazione proposte per le metriche del Piano di Qualifica, che il proponente ha confermato, e la proposta di architettura del PoC, costruita sul capitolato, sull'Analisi dei Requisiti, sui verbali e sulle API ricevute. Secondo il proponente l'architettura è logica e coerente con i requisiti e con il funzionamento delle API; non sono state chieste modifiche strutturali. Sono stati poi chiariti alcuni aspetti operativi (note della malattia, calendario lavorativo, cancellazione delle richieste e preavvisi) e i tempi dell'ambiente di test. Il proponente non ha segnalato incongruenze rilevanti sui requisiti presentati.
 
 \section{Domande e risposte}
 
@@ -60,7 +60,7 @@ Il gruppo ha presentato le fasce di accettazione proposte per le metriche del Pi
   Il dettaglio tecnico è in definizione: il flusso parte dal browser del dipendente, con utenti simulati e richieste HTTP verso un'applicazione Rails con controller ed endpoint per gli MCP esterni; l'ambiente si avvia con Docker Compose. Il gruppo presenterà una versione tecnica del diagramma architetturale.}
 
 \domanda{Conviene usare il documento intero o la strategia RAG?}{%
-  Nelle prime prove la RAG è risultata più efficace sui documenti corti. Entrambe le strategie resteranno disponibili e servono prove più estese per scegliere caso per caso.}
+  Nelle prime prove la RAG è risultata più efficace sui documenti lunghi, mentre sui documenti corti il risultato dipende dal caso. Entrambe le strategie resteranno disponibili e servono prove più estese per scegliere caso per caso.}
 
 \domanda{Come saranno gestiti archiviazione e modelli?}{%
   Il bucket S3 è da configurare e provare; per ogni documento è prevista una sola versione, la più recente. Tra i modelli, Haiku si è dimostrato affidabile e a basso costo nelle prime prove; seguiranno altri confronti tra i modelli disponibili su Amazon Bedrock.}
@@ -79,8 +79,8 @@ Il gruppo ha presentato le fasce di accettazione proposte per le metriche del Pi
 \domanda{Chi gestisce il calendario lavorativo del dipendente?}{%
   Le API: dovrebbero restituire i giorni lavorativi secondo il contratto del dipendente, compresi i part-time e le diverse distribuzioni settimanali. Il calcolo delle ferie si basa sul calendario reale restituito dalle API.}
 
-\domanda{Un amministratore può cancellare le richieste tramite le API?}{%
-  Attualmente sì. Il proponente valuterà se bloccare la cancellazione lato API: la decisione è ancora da definire.}
+\domanda{Tramite le API si possono cancellare le richieste già fruite?}{%
+  Attualmente sì: le API consentono di cancellare anche le richieste già fruite, un'operazione che spetterebbe all'amministratore. Il proponente valuterà se bloccarla lato API: la decisione è ancora da definire.}
 
 \domanda{Si può registrare una richiesta a ore in un giorno non lavorativo?}{%
   Non c'è ancora una risposta definitiva: il proponente verificherà come si comporta oggi l'applicazione.}
@@ -119,7 +119,7 @@ Il gruppo ha presentato le fasce di accettazione proposte per le metriche del Pi
   \azione{Verificare gli strumenti MCP, a partire dalla registrazione delle richieste.}{tutti}{--}
   \azione{Sviluppare il prototipo del PoC.}{tutti}{--}
   \azione{Valutare la pubblicazione del regolamento.}{tutti}{--}
-  \azione{Valutare il blocco lato API delle cancellazioni da parte dell'amministratore.}{Gianpaolo Ferrarin}{--}
+  \azione{Valutare il blocco lato API della cancellazione delle richieste già fruite.}{Gianpaolo Ferrarin}{--}
   \azione{Verificare la gestione delle richieste a ore nei giorni non lavorativi.}{Gianpaolo Ferrarin}{--}
   \azione{Consultare il consulente del lavoro sulla pubblicazione del regolamento.}{Gianpaolo Ferrarin}{--}
   \azione{Rendere disponibile l'ambiente di test e comunicarne gli aggiornamenti.}{Gianpaolo Ferrarin}{--}
