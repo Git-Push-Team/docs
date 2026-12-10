@@ -25,6 +25,7 @@ backend frontend endpoint chatbot multicanale prompt prompting embedding
 retrieval tokenizzazione deployment deploy onboarding js
 microservizio microservizi multipiattaforma videochiamata videochiamate
 conversazionale conversazionali domotico domotici domotiche
+idempotenza idempotenti idempotente
 versionare versionato versionata versionati versionate versionamento
 proattivo proattiva proattivi proattive regolatorio regolatoria regolatorie
 ripianificare ripianificato ripianificazione rifattorizzazione perimetrazione
