@@ -1639,12 +1639,414 @@ riassume per ruolo con il relativo costo.
 \end{figure}
 
 \subsubsubsection{Consuntivo}
+
+% ---------------------------------------------------------------------
+% Tabelle copiate dal cruscotto (repository .github-private), generate
+% il 2026-12-14:
+%   tabelle/consuntivo-sprint-3.tex             ore per membro e ruolo
+%   tabelle/consuntivo-economico-sprint-3.tex   ore e costi per ruolo
+% ---------------------------------------------------------------------
+\begin{table}[H]
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \caption{Consuntivo dello Sprint 3 (2026-11-30 -- 2026-12-13): ore effettive per membro e ruolo, tra parentesi lo scarto dal preventivo\label{tab:consuntivo-sprint-3}}
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    \intestazione{Membro} & \intestazione{Re} & \intestazione{Am} & \intestazione{An} & \intestazione{Pt} & \intestazione{Pr} & \intestazione{Ve} & \intestazione{Totale} \\
+    \midrule
+    \nome{biasini} & -- & -- & 5,5 \scriptsize($-$0,5) & 6 \scriptsize($-$1) & -- & -- & 11,5 \scriptsize($-$1,5) \\
+    \nome{cescobolla} & -- & -- & 12 \scriptsize($-$1) & -- & -- & -- & 12 \scriptsize($-$1) \\
+    \nome{corro} & 4,5 & -- & -- & -- & -- & -- & 4,5 \\
+    \nome{guglielmo} & -- & -- & -- & -- & 14,5 \scriptsize(+1) & -- & 14,5 \scriptsize(+1) \\
+    \nome{mazzurana} & -- & -- & -- & -- & -- & 13,38 \scriptsize(+0,38) & 13,38 \scriptsize(+0,38) \\
+    \nome{spagnoli} & -- & 11,24 \scriptsize($-$0,76) & -- & -- & -- & -- & 11,24 \scriptsize($-$0,76) \\
+    \midrule
+    \textbf{Totale ore} & 4,5 & 11,24 & 17,5 & 6 & 14,5 & 13,38 & 67,12 \\
+    \textbf{Costo (\texteuro)} & 135,00 & 224,80 & 437,50 & 150,00 & 217,50 & 200,70 & 1.365,50 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 3 -- Consuntivo economico per ruolo\label{tab:consuntivo-economico-sprint-3}}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \intestazione{Ruolo} & \intestazione{Ore} & \intestazione{Scarto ore} &
+      \intestazione{Costo} & \intestazione{Scarto costo} \\
+    \midrule
+    Responsabile   & 4,5   & 0       & 135,00\,\texteuro & 0 \\
+    Amministratore & 11,24 & $-$0,76 & 224,80\,\texteuro & $-$15,20\,\texteuro \\
+    Analista       & 17,5  & $-$1,5  & 437,50\,\texteuro & $-$37,50\,\texteuro \\
+    Progettista    & 6     & $-$1    & 150,00\,\texteuro & $-$25,00\,\texteuro \\
+    Programmatore  & 14,5  & $+$1    & 217,50\,\texteuro & $+$15,00\,\texteuro \\
+    Verificatore   & 13,38 & $+$0,38 & 200,70\,\texteuro & $+$5,70\,\texteuro \\
+    \midrule
+    \textbf{Totale} & \textbf{67,12} & \textbf{$-$1,88} & \textbf{1.365,50\,\texteuro} & \textbf{$-$57,00\,\texteuro} \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  {\footnotesize Scarto = consuntivo $-$ preventivo: un valore positivo
+   indica più ore o più spesa del previsto.}
+\end{table}
+
+\subsubsubsection{Risorse rimanenti}
+
+% ---------------------------------------------------------------------
+% Tabella copiata dal cruscotto: tabelle/rimanenti-sprint-3.tex
+% (ore consumate dall'inizio del progetto fino allo sprint 3).
+% ---------------------------------------------------------------------
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 3 -- Ore e budget rimanenti per ruolo\label{tab:rimanenti-sprint-3}}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \intestazione{Ruolo} & \intestazione{Ore consumate} & \intestazione{Ore rimanenti} &
+      \intestazione{Costo consumato} & \intestazione{Budget rimanente} \\
+    \midrule
+    Responsabile   & 13,5  & 40,5  & 405,00\,\texteuro   & 1.215,00\,\texteuro \\
+    Amministratore & 27,74 & 44,26 & 554,80\,\texteuro   & 885,20\,\texteuro \\
+    Analista       & 60,83 & 17,17 & 1.520,75\,\texteuro & 429,25\,\texteuro \\
+    Progettista    & 21,5  & 80,5  & 537,50\,\texteuro   & 2.012,50\,\texteuro \\
+    Programmatore  & 14,5  & 117,5 & 217,50\,\texteuro   & 1.762,50\,\texteuro \\
+    Verificatore   & 31,89 & 82,11 & 478,35\,\texteuro   & 1.231,65\,\texteuro \\
+    \midrule
+    \textbf{Totale} & \textbf{169,96} & \textbf{382,04} & \textbf{3.713,90\,\texteuro} & \textbf{7.536,10\,\texteuro} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsubsection{Retrospettiva}
+La retrospettiva dello \glo[Sprint]{\textit{sprint}} si è svolta il
+2026-12-14, all'apertura dello \glo[Sprint]{\textit{sprint}} 4, ed è
+riassunta nel Diario di Bordo dello stesso giorno. Nel periodo sono state
+chiuse tutte le 26 attività aperte.
+
+\textbf{Obiettivi.} La Tabella~\ref{tab:obiettivi-sprint-3} riporta l'esito
+degli obiettivi fissati in apertura dello \glo[Sprint]{\textit{sprint}}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 3 -- Esito degli obiettivi\label{tab:obiettivi-sprint-3}}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \intestazione{Obiettivo} & \intestazione{Esito} \\
+    \midrule
+    Studio delle tecnologie & raggiunto: completato lo studio comune di
+      \glo{Ruby on Rails}, \glo{Bruno}, \glo{RubyLLM}, servizi \glo{AWS},
+      \glo{PostgreSQL} con \glo[pgvector]{\texttt{pgvector}} e \glo{MCP};
+      avviato il \glo{repository} dei \glo{PoC} con \glo{Docker}, \glo{CI},
+      \glo{Dependabot}, fondamenta Rails e contratto \glo{API} di Eggon per
+      le prove automatiche \\
+    \addlinespace
+    Definizione del \glo{PoC} & raggiunto: definita
+      l'\glo[Architettura a porte e adattatori]{architettura a porte e adattatori}
+      del \glo{PoC} (\glo[Orchestratore]{orchestratore} centrale, porta
+      \texttt{Nexum::Gateway}, adattatore simulato e server \glo{MCP} in
+      lettura), ratificata il 2026-12-07 e confermata da Eggon il
+      2026-12-09 senza modifiche strutturali \\
+    \addlinespace
+    Piano di Progetto & raggiunto: aggiunti consuntivo e retrospettiva
+      dello \glo[Sprint]{\textit{sprint}} 2 e pianificazione dello
+      \glo[Sprint]{\textit{sprint}} 3; allineate le ore e i costi per fase
+      al file di pianificazione del gruppo \\
+    \addlinespace
+    Piano di Qualifica & raggiunto: concluso l'aggiornamento dopo
+      l'incontro del 2026-11-25 (versione 0.2.0 del 2026-11-30) e aggiunte
+      le metriche dello \glo[Sprint]{\textit{sprint}} 2 (versione 0.3.0 del
+      2026-12-08). Il 2026-12-09 Eggon ha confermato le soglie di
+      accuratezza, efficienza e sicurezza \\
+    \addlinespace
+    Analisi dei Requisiti & raggiunto: allineati casi d'uso e
+      \glo[Requisito]{requisiti} alle \glo{API} e ai riscontri del
+      proponente (versione 0.3.0 del 2026-12-09); i nuovi chiarimenti
+      operativi emersi il 2026-12-09 verranno integrati nello
+      \glo[Sprint]{\textit{sprint}} 4 \\
+    \addlinespace
+    Norme di Progetto & raggiunto: aggiornati i ruoli di Responsabile e
+      Amministratore (versione 0.5.0 del 2026-12-01). Aggiunta inoltre la
+      sezione Sviluppo con il \glo[Way of Working]{\textit{Way of Working}}
+      del \glo{PoC} e l'infrastruttura del \glo{repository} \texttt{poc}
+      (versione 0.6.0 del 2026-12-10) \\
+    \addlinespace
+    Verifica & raggiunto: documenti, verbali e contributi sul
+      \glo{repository} dei \glo{PoC} sono stati verificati prima
+      dell'unione \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Nell'incontro del 2026-12-09 Eggon ha confermato le scelte architetturali
+del \glo{PoC} e le fasce di accettazione delle metriche del Piano di
+Qualifica; il gruppo ha inoltre ricevuto l'accesso all'ambiente di test
+NEXUM Dev.
+
+\textbf{Rischi incontrati.} Dei rischi attesi:
+\begin{itemize}
+  \item \textbf{RT1 -- Inesperienza con le tecnologie del capitolato}:
+        mitigato in parte. Lo studio comune del 2026-12-07 e la messa a
+        punto dell'ambiente con \glo{Docker} e test automatici hanno permesso
+        di avviare il codice del \glo{PoC}; le prove estese su
+        \glo{Amazon Bedrock}, \glo{RAG} e \glo{MCP} proseguono nello
+        \glo[Sprint]{\textit{sprint}} 4;
+  \item \textbf{RT4 -- Scelta tecnologica inadeguata}: mitigato.
+        L'\glo[Architettura a porte e adattatori]{architettura a porte e adattatori}
+        è stata validata da Eggon il
+        2026-12-09; è emersa però la necessità di mantenere il \glo{PoC}
+        leggero e mirato alla verifica tecnica, evitando di appesantirlo con
+        strutture da prodotto finale;
+  \item \textbf{RT3 -- Integrazione con i servizi di NEXUM}: ridimensionato.
+        Il contratto \glo{API} di Eggon è stato integrato nei test
+        automatici del \glo{PoC} con adattatore simulato ed è arrivato
+        l'accesso a NEXUM Dev. Restano in attesa di definizione da parte
+        del proponente alcuni dettagli operativi (cancellazione di
+        richieste già fruite e richieste a ore in giorni non lavorativi);
+  \item \textbf{RR1 -- Ampliamento del perimetro}: non si è verificato. Il
+        perimetro del \glo{PoC} è rimasto stabile;
+  \item \textbf{RO2 -- Sottostima delle attività e ritardi}: non si è
+        verificato. Tutte le 26 attività aperte sono state chiuse entro la
+        fine del periodo, con un consumo di 67,12 ore sulle 69 pianificate
+        (scarto di $-$1,88 ore).
+\end{itemize}
+Oltre ai rischi attesi, il gruppo ha riscontrato una difficoltà di
+coordinamento nell'allineamento dei documenti RTB (Analisi dei Requisiti,
+Piano di Qualifica, Norme di Progetto e Piano di Progetto) mentre
+l'architettura del \glo{PoC} e le specifiche \glo{API} evolvevano.
+
+\textbf{Cosa ha funzionato.}
+\begin{itemize}
+  \item Tutte le 26 attività dello \glo[Sprint]{\textit{sprint}} sono state
+        chiuse e le ore effettive (67,12 su 69, pari al 97\,\%) hanno
+        rispettato il preventivo con uno scarto minimo.
+  \item Lo studio comune delle tecnologie e la rapida definizione
+        dell'\glo[Architettura a porte e adattatori]{architettura a porte e adattatori}
+        hanno portato alla conferma di Eggon il 2026-12-09 senza modifiche
+        strutturali.
+  \item La predisposizione completa del \glo{repository} del \glo{PoC}
+        (\glo{Docker}, \glo{CI}, \glo{Dependabot}, fondamenta Rails e
+        verifica del contratto \glo{API}) permette di avviare subito lo
+        sviluppo delle funzionalità nello \glo[Sprint]{\textit{sprint}} 4.
+  \item Il confronto continuo con Eggon ha permesso di fissare le soglie
+        del Piano di Qualifica e ottenere l'accesso a NEXUM Dev.
+\end{itemize}
+
+\textbf{Cosa migliorare.}
+\begin{itemize}
+  \item Tenere il \glo{PoC} leggero e mirato alla verifica delle scelte
+        tecnologiche, evitando di introdurre complessità tipiche del
+        prodotto finale.
+  \item Curare l'allineamento costante tra Analisi dei Requisiti, Piano di
+        Qualifica, Norme di Progetto e Piano di Progetto quando evolvono
+        architettura del \glo{PoC} e specifiche \glo{API}.
+  \item Controllare con maggiore attenzione le segnalazioni del cruscotto
+        prima della chiusura dello \glo[Sprint]{\textit{sprint}} (alcune
+        \glo[Issue]{\textit{issue}} del \glo{PoC} sono state chiuse senza
+        ore registrate ed è comparsa una breve sovrapposizione oraria il
+        2026-12-09).
+\end{itemize}
+
+\textbf{Aggiornamento della pianificazione.} Tutti gli obiettivi dello
+\glo[Sprint]{\textit{sprint}} 3 sono stati raggiunti; nello
+\glo[Sprint]{\textit{sprint}} 4 il lavoro si concentra sullo sviluppo del
+prototipo interattivo del \glo{PoC} (tappe T3, T4 e T5) e sull'aggiornamento
+dei documenti RTB. Per tenere conto delle festività natalizie il carico
+dello \glo[Sprint]{\textit{sprint}} 4 scende a 43,5 ore complessive, con la
+verifica divisa equamente tra due membri (3,5 ore ciascuno). Le 1,88 ore
+non consumate non vengono recuperate: restano nel budget dei ruoli
+corrispondenti (Tabella~\ref{tab:rimanenti-sprint-3}). Dall'inizio del
+progetto il gruppo ha consumato 169,96 ore delle 191 pianificate per i primi
+tre \glo[Sprint]{\textit{sprint}}, pari al 30,8\,\% del preventivo totale
+(552 ore), con un costo maturato di 3.713,90\,\texteuro{} (33,0\,\% del
+budget complessivo).
+
+% ---------------------------------------------------------------------
+\subsubsection{Sprint 4: dal 2026-12-14 al 2026-12-27}\label{sec:sprint-4}
+% ---------------------------------------------------------------------
+
+\subsubsubsection{Panoramica e obiettivi}
+Il quarto \glo[Sprint]{\textit{sprint}} segna il passaggio dallo scheletro
+applicativo al primo prototipo interattivo del \glo{PoC}, sviluppando le
+tappe T3, T5 e T4 definite sul \glo{repository} del \glo{PoC} e
+proseguendo l'aggiornamento dei documenti RTB. Il periodo comprende le
+festività natalizie, quindi il monte ore previsto è ridotto a 43,5 ore, come
+stabilito nel calendario di massima (Sezione~\ref{sec:calendario}). Lo
+\glo[Sprint]{\textit{sprint}} si apre con la riunione interna e il Diario di
+Bordo del 2026-12-14. Gli obiettivi fissati sono:
+\begin{itemize}
+  \item \textbf{\glo{PoC} T3 -- Modello ed \glo{Embedding}}: definizione
+        delle porte verso il modello con implementazioni fittizie per i test
+        e adattatori \glo{RubyLLM} con modello ed \glo{Embedding} scelti
+        dalla configurazione;
+  \item \textbf{\glo{PoC} T5 -- Server \glo{MCP} in lettura}: gestione di
+        aziende, utenti e traccia delle chiamate, \glo[Token]{token} interno
+        firmato ed \glo[Endpoint]{endpoint} \texttt{/mcp}, strumenti di
+        lettura delle richieste collegati al modello e verifica tramite
+        comando dedicato;
+  \item \textbf{\glo{PoC} T4 -- Conoscenza documentale}: gestione di fonti,
+        versioni e porzioni citabili, lettura dei PDF e importazione in
+        sottofondo, ricerca nelle fonti con confronto tra strategia
+        documento intero e \glo{RAG};
+  \item \textbf{Piano di Progetto}: consuntivo e retrospettiva dello
+        \glo[Sprint]{\textit{sprint}} 3 e pianificazione dello
+        \glo[Sprint]{\textit{sprint}} 4;
+  \item \textbf{Piano di Qualifica}: calcolo e inserimento delle metriche
+        dello \glo[Sprint]{\textit{sprint}} 3;
+  \item \textbf{Analisi dei Requisiti}: aggiornamento del documento con i
+        chiarimenti operativi emersi nell'incontro con Eggon del 2026-12-09;
+  \item \textbf{Gestione e pianificazione}: stesura del verbale interno del
+        2026-12-14, aggiornamento del file di pianificazione con obiettivi e
+        scadenze, e pianificazione degli \glo[Sprint]{\textit{sprint}}
+        successivi e della presentazione del \glo{PoC};
+  \item \textbf{Verifica}: revisione dei documenti, dei verbali e delle
+        \glo[Pull request]{\textit{pull request}} del \glo{PoC} prima
+        dell'unione.
+\end{itemize}
+
+La Figura~\ref{fig:gantt-sprint-4} mostra come le principali attività del
+periodo, tracciate nel GitHub Project, sono distribuite nei giorni dello
+\glo[Sprint]{\textit{sprint}}, insieme agli incontri settimanali con Eggon.
+
+\input{tabelle/gantt-sprint-4}
+
+\subsubsubsection{Rischi attesi}
+Per il quarto \glo[Sprint]{\textit{sprint}} il gruppo prevede i seguenti rischi:
+\begin{itemize}
+  \item \textbf{RO1 -- Sovrapposizione con lezioni, esami e festività}
+        (sezione~\ref{rischio:RO1}): il periodo comprende le festività
+        natalizie. Il carico è stato ridotto in anticipo a 43,5 ore e le
+        attività documentali e di avvio del \glo{PoC} sono concentrate nella
+        prima settimana;
+  \item \textbf{RT1 -- Inesperienza con le tecnologie del capitolato}
+        (sezione~\ref{rischio:RT1}): i Programmatori realizzano per la prima
+        volta gli adattatori \glo{RubyLLM}, il server \glo{MCP} e la ricerca
+        vettoriale per la strategia \glo{RAG}. Ogni tappa è divisa in
+        \glo[Issue]{\textit{issue}} piccole con test automatici;
+  \item \textbf{RT2 -- Qualità e affidabilità delle risposte del modello}
+        (sezione~\ref{rischio:RT2}): nella tappa T4 iniziano le prove di
+        recupero delle fonti e il confronto tra documento intero e
+        \glo{RAG}. Le verifiche usano criteri misurabili coerenti con le
+        soglie confermate da Eggon;
+  \item \textbf{RT4 -- Scelta tecnologica inadeguata}
+        (sezione~\ref{rischio:RT4}): nello sviluppo delle prime tappe del
+        \glo{PoC} va evitato l'eccesso di complessità architetturale; il
+        lavoro resta mirato alla verifica delle tecnologie scelte;
+  \item \textbf{RO2 -- Sottostima delle attività e ritardi}
+        (sezione~\ref{rischio:RO2}): le attività tecniche del \glo{PoC} sono
+        numerose rispetto al monte ore ridotto. Le tappe seguono un ordine
+        di priorità esplicito (T3, T5, T4) e l'avanzamento è monitorato sul
+        cruscotto.
+\end{itemize}
+
+\subsubsubsection{Ruoli assegnati}
+I ruoli del quarto \glo[Sprint]{\textit{sprint}} sono riportati nella
+Tabella~\ref{tab:ruoli-sprint-4}. \nome{corro} ricopre i ruoli di
+Progettista e Verificatore, mentre \nome{spagnoli} ricopre i ruoli di
+Programmatore e Verificatore.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 4 -- Ruoli assegnati\label{tab:ruoli-sprint-4}}
+  \begin{tabular}{@{}llr@{}}
+    \toprule
+    \intestazione{Ruolo} & \intestazione{Membro} & \intestazione{Ore pianificate} \\
+    \midrule
+    Responsabile   & \nome{guglielmo}  & 9 \\
+    Amministratore & --                & -- \\
+    Analista       & \nome{mazzurana}  & 7 \\
+    Progettista    & \nome{cescobolla} & 5 \\
+                   & \nome{corro}      & 4 \\
+    Programmatore  & \nome{biasini}    & 6,5 \\
+                   & \nome{spagnoli}   & 5 \\
+    Verificatore   & \nome{corro}      & 3,5 \\
+                   & \nome{spagnoli}   & 3,5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+In questo periodo non è previsto un Amministratore perché l'infrastruttura
+dei \glo{repository} è già operativa. I Verificatori sono due, con 3,5 ore
+ciascuno, per assicurare la revisione incrociata di documenti e codice anche
+durante le festività. Il peso maggiore è sulla programmazione (11,5 ore),
+coerente con lo sviluppo delle tappe del \glo{PoC}.
+
+\subsubsubsection{Preventivo}
+La Tabella~\ref{tab:preventivo-sprint-4} riporta le ore pianificate per
+membro e ruolo; la Tabella~\ref{tab:preventivo-economico-sprint-4} le
+riassume per ruolo con il relativo costo.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 4 -- Preventivo orario per membro e ruolo\label{tab:preventivo-sprint-4}}
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    \intestazione{Membro} & \intestazione{Re} & \intestazione{Am} & \intestazione{An} &
+      \intestazione{Pt} & \intestazione{Pr} & \intestazione{Ve} & \intestazione{Totale} \\
+    \midrule
+    \nome{biasini}    & -- & -- & -- & -- & 6,5 & --  & 6,5 \\
+    \nome{cescobolla} & -- & -- & -- & 5  & --  & --  & 5 \\
+    \nome{corro}      & -- & -- & -- & 4  & --  & 3,5 & 7,5 \\
+    \nome{guglielmo}  & 9  & -- & -- & -- & --  & --  & 9 \\
+    \nome{mazzurana}  & -- & -- & 7  & -- & --  & --  & 7 \\
+    \nome{spagnoli}   & -- & -- & -- & -- & 5   & 3,5 & 8,5 \\
+    \midrule
+    \textbf{Totale ore}         & 9      & -- & 7      & 9      & 11,5   & 7      & 43,5 \\
+    \textbf{Costo (\texteuro)}  & 270,00 & -- & 175,00 & 225,00 & 172,50 & 105,00 & 947,50 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 4 -- Preventivo economico per ruolo\label{tab:preventivo-economico-sprint-4}}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    \intestazione{Ruolo} & \intestazione{Ore} & \intestazione{Quota ore} & \intestazione{Costo} \\
+    \midrule
+    Responsabile   & 9    & 20,7\,\% & 270,00\,\texteuro \\
+    Amministratore & --   & --       & -- \\
+    Analista       & 7    & 16,1\,\% & 175,00\,\texteuro \\
+    Progettista    & 9    & 20,7\,\% & 225,00\,\texteuro \\
+    Programmatore  & 11,5 & 26,4\,\% & 172,50\,\texteuro \\
+    Verificatore   & 7    & 16,1\,\% & 105,00\,\texteuro \\
+    \midrule
+    \textbf{Totale} & \textbf{43,5} & 100\,\% & \textbf{947,50\,\texteuro} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[x=0.32cm, y=0.62cm, font=\small]
+    % una barra per ruolo, lunga quanto le ore preventivate
+    \foreach \ruolo/\ore/\testo [count=\i] in
+      {Responsabile/9/9, Amministratore/0/0, Analista/7/7,
+       Progettista/9/9, Programmatore/11.5/11{,}5, Verificatore/7/7} {
+      \node[anchor=east] at (-0.4, -\i) {\ruolo};
+      \ifdim \ore pt > 0pt
+        \fill[gptaccento] (0, -\i-0.32) rectangle (\ore, -\i+0.32);
+      \fi
+      \node[anchor=west, text=gptinchiostro] at (\ore+0.3, -\i) {\testo\ h};
+    }
+    \draw[gptgrigio] (0, -0.4) -- (0, -6.6);
+  \end{tikzpicture}
+  \caption{Sprint 4 -- Ore preventivate per ruolo\label{fig:preventivo-sprint-4}}
+\end{figure}
+
+\subsubsubsection{Consuntivo}
 \textit{Da compilare alla chiusura dello \glo[Sprint]{\textit{sprint}}.}
 
 % ---------------------------------------------------------------------
 % Le tabelle si trovano nel cruscotto (repository .github-private):
-%   tabelle/consuntivo-sprint-3.tex             ore per membro e ruolo
-%   tabelle/consuntivo-economico-sprint-3.tex   ore e costi per ruolo
+%   tabelle/consuntivo-sprint-4.tex             ore per membro e ruolo
+%   tabelle/consuntivo-economico-sprint-4.tex   ore e costi per ruolo
 % Incollatele qui al posto della riga "Da compilare...".
 % ---------------------------------------------------------------------
 
@@ -1652,7 +2054,7 @@ riassume per ruolo con il relativo costo.
 \textit{Da compilare alla chiusura dello \glo[Sprint]{\textit{sprint}}.}
 
 % ---------------------------------------------------------------------
-% Tabella nel cruscotto: tabelle/rimanenti-sprint-3.tex
+% Tabella nel cruscotto: tabelle/rimanenti-sprint-4.tex
 % ---------------------------------------------------------------------
 
 \subsubsubsection{Retrospettiva}
