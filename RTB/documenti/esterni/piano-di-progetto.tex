@@ -649,8 +649,8 @@ documenti e si sceglie lo \glo{Stack tecnologico}.
       \intestazione{Pt} & \intestazione{Pr} & \intestazione{Ve} &
       \intestazione{Ore} & \intestazione{Costo} \\
     \midrule
-    RTB (\textit{sprint} 1--6)  & 36 & 42 & 78 & 47 & 49,5 & 59 & 311,5 & 6.672,50\,\texteuro \\
-    PB (\textit{sprint} 7--10)  & 18 & 30 & 0  & 55 & 82,5 & 55 & 240,5 & 4.577,50\,\texteuro \\
+    RTB (\textit{sprint} 1--6)  & 31,5 & 48 & 78 & 50 & 38,5 & 65,5 & 311,5 & 6.665,00\,\texteuro \\
+    PB (\textit{sprint} 7--10)  & 22,5 & 24 & 0  & 52 & 93,5 & 48,5 & 240,5 & 4.585,00\,\texteuro \\
     \midrule
     \textbf{Totale} & 54 & 72 & 78 & 102 & 132 & 114 & 552 & 11.250,00\,\texteuro \\
     \bottomrule
@@ -1855,8 +1855,9 @@ l'architettura del \glo{PoC} e le specifiche \glo{API} evolvevano.
 \glo[Sprint]{\textit{sprint}} 4 il lavoro si concentra sullo sviluppo del
 prototipo interattivo del \glo{PoC} (tappe T3, T4 e T5) e sull'aggiornamento
 dei documenti RTB. Per tenere conto delle festività natalizie il carico
-dello \glo[Sprint]{\textit{sprint}} 4 scende a 43,5 ore complessive, con la
-verifica divisa equamente tra due membri (3,5 ore ciascuno). Le 1,88 ore
+dello \glo[Sprint]{\textit{sprint}} 4 scende a 43,5 ore complessive, e da
+questo periodo in avanti a ciascun membro è assegnato un solo ruolo per
+\glo[Sprint]{\textit{sprint}}. Le 1,88 ore
 non consumate non vengono recuperate: restano nel budget dei ruoli
 corrispondenti (Tabella~\ref{tab:rimanenti-sprint-3}). Dall'inizio del
 progetto il gruppo ha consumato 169,96 ore delle 191 pianificate per i primi
@@ -1922,7 +1923,7 @@ Per il quarto \glo[Sprint]{\textit{sprint}} il gruppo prevede i seguenti rischi:
         attività documentali e di avvio del \glo{PoC} sono concentrate nella
         prima settimana;
   \item \textbf{RT1 -- Inesperienza con le tecnologie del capitolato}
-        (sezione~\ref{rischio:RT1}): i Programmatori realizzano per la prima
+        (sezione~\ref{rischio:RT1}): il Programmatore realizza per la prima
         volta gli adattatori \glo{RubyLLM}, il server \glo{MCP} e la ricerca
         vettoriale per la strategia \glo{RAG}. Ogni tappa è divisa in
         \glo[Issue]{\textit{issue}} piccole con test automatici;
@@ -1944,9 +1945,8 @@ Per il quarto \glo[Sprint]{\textit{sprint}} il gruppo prevede i seguenti rischi:
 
 \subsubsubsection{Ruoli assegnati}
 I ruoli del quarto \glo[Sprint]{\textit{sprint}} sono riportati nella
-Tabella~\ref{tab:ruoli-sprint-4}. \nome{corro} ricopre i ruoli di
-Progettista e Verificatore, mentre \nome{spagnoli} ricopre i ruoli di
-Programmatore e Verificatore.
+Tabella~\ref{tab:ruoli-sprint-4}. A partire da questo periodo ciascun membro
+ricopre un solo ruolo per \glo[Sprint]{\textit{sprint}}.
 
 \begin{table}[H]
   \centering
@@ -1961,19 +1961,17 @@ Programmatore e Verificatore.
     Analista       & \nome{mazzurana}  & 7 \\
     Progettista    & \nome{cescobolla} & 5 \\
                    & \nome{corro}      & 4 \\
-    Programmatore  & \nome{biasini}    & 6,5 \\
-                   & \nome{spagnoli}   & 5 \\
-    Verificatore   & \nome{corro}      & 3,5 \\
-                   & \nome{spagnoli}   & 3,5 \\
+    Programmatore  & \nome{biasini}    & 11,5 \\
+    Verificatore   & \nome{spagnoli}   & 7 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 In questo periodo non è previsto un Amministratore perché l'infrastruttura
-dei \glo{repository} è già operativa. I Verificatori sono due, con 3,5 ore
-ciascuno, per assicurare la revisione incrociata di documenti e codice anche
-durante le festività. Il peso maggiore è sulla programmazione (11,5 ore),
-coerente con lo sviluppo delle tappe del \glo{PoC}.
+dei \glo{repository} è già operativa. Ogni membro si concentra su un unico
+ruolo per l'intero \glo[Sprint]{\textit{sprint}}, con un solo Programmatore
+(11,5 ore) e un solo Verificatore (7 ore). Il peso maggiore è sulla
+programmazione, coerente con lo sviluppo delle tappe del \glo{PoC}.
 
 \subsubsubsection{Preventivo}
 La Tabella~\ref{tab:preventivo-sprint-4} riporta le ore pianificate per
@@ -1989,12 +1987,12 @@ riassume per ruolo con il relativo costo.
     \intestazione{Membro} & \intestazione{Re} & \intestazione{Am} & \intestazione{An} &
       \intestazione{Pt} & \intestazione{Pr} & \intestazione{Ve} & \intestazione{Totale} \\
     \midrule
-    \nome{biasini}    & -- & -- & -- & -- & 6,5 & --  & 6,5 \\
-    \nome{cescobolla} & -- & -- & -- & 5  & --  & --  & 5 \\
-    \nome{corro}      & -- & -- & -- & 4  & --  & 3,5 & 7,5 \\
-    \nome{guglielmo}  & 9  & -- & -- & -- & --  & --  & 9 \\
-    \nome{mazzurana}  & -- & -- & 7  & -- & --  & --  & 7 \\
-    \nome{spagnoli}   & -- & -- & -- & -- & 5   & 3,5 & 8,5 \\
+    \nome{biasini}    & -- & -- & -- & -- & 11,5 & -- & 11,5 \\
+    \nome{cescobolla} & -- & -- & -- & 5  & --   & -- & 5 \\
+    \nome{corro}      & -- & -- & -- & 4  & --   & -- & 4 \\
+    \nome{guglielmo}  & 9  & -- & -- & -- & --   & -- & 9 \\
+    \nome{mazzurana}  & -- & -- & 7  & -- & --   & -- & 7 \\
+    \nome{spagnoli}   & -- & -- & -- & -- & --   & 7  & 7 \\
     \midrule
     \textbf{Totale ore}         & 9      & -- & 7      & 9      & 11,5   & 7      & 43,5 \\
     \textbf{Costo (\texteuro)}  & 270,00 & -- & 175,00 & 225,00 & 172,50 & 105,00 & 947,50 \\
