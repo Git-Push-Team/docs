@@ -451,6 +451,22 @@ ruolo, obiettivi raggiunti e scostamento delle stime.
  se serve, ridistribuzione delle ore tra i ruoli negli
  \glo[Sprint]{\textit{sprint}} seguenti nel rispetto del totale.}
 
+\rischio{RO8}{Disallineamento tra documenti e artefatti di progetto}{Media}{Alto}{Alto}
+{L'architettura del \glo{PoC}, le specifiche \glo{API} e la pianificazione
+ evolvono in parallelo. I documenti del gruppo (\textit{Analisi dei
+ Requisiti}, \textit{Piano di Qualifica}, \textit{Norme di Progetto},
+ \textit{Piano di Progetto} e verbali) possono quindi riportare dati, esiti
+ o scelte non coerenti tra loro.}
+{Contraddizioni tra documenti o con \texttt{pianificazione.toml} rilevate in
+ verifica, nelle retrospettive o nei controlli di conformità pre-revisione.}
+{Unica fonte di verità per obiettivi e ruoli (\texttt{pianificazione.toml});
+ controllo incrociato in sede di verifica delle
+ \glo[Pull request]{\textit{pull request}}; aggiornamento tempestivo dei
+ documenti impattati dopo ogni decisione architetturale o di processo.}
+{Apertura di una \glo[Issue]{\textit{issue}} dedicata di riallineamento
+ documentale (es.\ \texttt{docs\#200}) prima della chiusura dello
+ \glo[Sprint]{\textit{sprint}} o del rilascio di una baseline.}
+
 % ---------------------------------------------------------------------
 \subsection{Rischi personali e interpersonali}
 
@@ -512,6 +528,7 @@ gli altri a ogni cambio di fase (RTB, PB).
     RR1 & Ampliamento del perimetro                      & Media & Alto  & Alto \\
     RR2 & Requisiti incompresi o incompleti              & Media & Alto  & Alto \\
     RO4 & Superamento del preventivo                     & Media & Alto  & Alto \\
+    RO8 & Disallineamento tra documenti e artefatti di progetto & Media & Alto & Alto \\
     \midrule
     RT4 & Scelta tecnologica inadeguata                  & Media & Medio & Medio \\
     RO3 & Rotazione dei ruoli e passaggio di consegne    & Media & Medio & Medio \\
@@ -584,10 +601,9 @@ due parti sequenziali. La \textit{Requirements and Technology Baseline}
 (RTB) fissa i requisiti e le tecnologie dimostrandole con un \glo{PoC}; la
 \textit{Product Baseline} (PB) presenta l'\glo{MVP} completo. La
 seconda parte di ciascuna revisione si svolge solo dopo il via libera della
-prima. Per garantire margine per eventuali correzioni prima del termine
-finale assunto nella Dichiarazione di Impegni (2027-03-23), la candidatura
-alla prima parte della PB è anticipata di circa una settimana
-(Tabella~\ref{tab:revisioni}).
+prima. Entrambe le parti della RTB sono pianificate entro il 2027-01-25,
+mentre quelle della PB si concludono entro il termine finale assunto nella
+Dichiarazione di Impegni (2027-03-23, Tabella~\ref{tab:revisioni}).
 
 \begin{table}[H]
   \centering
@@ -597,9 +613,9 @@ alla prima parte della PB è anticipata di circa una settimana
     \toprule
     \intestazione{Revisione} & \intestazione{Contenuto} & \intestazione{Data prevista} \\
     \midrule
-    RTB -- Parte 1 & requisiti, tecnologie scelte e \glo{PoC} (Prof.~Cardin) & 2027-01-25 -- 2027-01-27 \\
-    RTB -- Parte 2 & processi, consuntivi e avanzamento (Prof.~Vardanega)    & entro 2027-02-01 \\
-    PB -- Parte 1  & collaudo \glo{MVP} e architettura (Prof.~Cardin)        & 2027-03-15 \\
+    RTB -- Parte 1 & requisiti, tecnologie scelte e \glo{PoC} (Prof.~Cardin) & entro 2027-01-25  \\
+    RTB -- Parte 2 & processi, consuntivi e avanzamento (Prof.~Vardanega)    & entro 2027-01-25 \\
+    PB -- Parte 1  & collaudo \glo{MVP} e architettura (Prof.~Cardin)        & entro 2027-03-23 \\
     PB -- Parte 2  & chiusura progetto e valutazione finale (Prof.~Vardanega) & entro 2027-03-23 \\
     \bottomrule
   \end{tabularx}
@@ -1995,13 +2011,15 @@ NEXUM Dev.
         fine del periodo, con un consumo di 67,12 ore sulle 69 pianificate
         (scarto di $-$1,88 ore).
 \end{itemize}
-Si è inoltre manifestato un rischio non atteso per questo periodo:
+Si è inoltre presentato un rischio non previsto, ora aggiunto alla
+sezione~\ref{sec:rischi}:
 \begin{itemize}
-  \item \textbf{RP3 -- Comunicazione interna insufficiente}
-        (sezione~\ref{rischio:RP3}): il gruppo ha incontrato difficoltà nel
-        mantenere allineati i documenti RTB (Analisi dei Requisiti, Piano di
-        Qualifica, Norme di Progetto e Piano di Progetto) mentre
-        l'architettura del \glo{PoC} e le specifiche \glo{API} evolvevano.
+  \item \textbf{RO8 -- Disallineamento tra documenti e artefatti di progetto}
+        (sezione~\ref{rischio:RO8}): il gruppo ha incontrato difficoltà nel
+        mantenere coerenti \textit{Analisi dei Requisiti}, \textit{Piano di
+        Qualifica}, \textit{Norme di Progetto} e \textit{Piano di Progetto}
+        mentre l'architettura del \glo{PoC} e le specifiche \glo{API}
+        evolvevano.
 \end{itemize}
 
 \textbf{Non conformità rilevata (assegnazione dei ruoli).} Durante la
@@ -2032,24 +2050,41 @@ membro ricopra un solo ruolo per periodo.
         del Piano di Qualifica e ottenere l'accesso a NEXUM Dev.
 \end{itemize}
 
-\textbf{Cosa migliorare.}
-\begin{itemize}
-  \item Tenere il \glo{PoC} leggero e mirato alla verifica delle scelte
-        tecnologiche, evitando di introdurre complessità tipiche del
-        prodotto finale.
-  \item Curare l'allineamento costante tra Analisi dei Requisiti, Piano di
-        Qualifica, Norme di Progetto e Piano di Progetto quando evolvono
-        architettura del \glo{PoC} e specifiche \glo{API}.
-  \item Controllare con maggiore attenzione le segnalazioni del cruscotto
-        prima della chiusura dello \glo[Sprint]{\textit{sprint}} (alcune
-        \glo[Issue]{\textit{issue}} del \glo{PoC} sono state chiuse senza
-        ore registrate ed è comparsa una breve sovrapposizione oraria il
-        2026-12-09).
-\end{itemize}
-Per assicurare il completamento delle azioni correttive, ogni voce di
-miglioramento viene tracciata con incaricato, scadenza e
-\glo[Issue]{\textit{issue}} nella tabella delle azioni del \textit{Piano di
-Qualifica}.
+\textbf{Cosa migliorare.} La Tabella~\ref{tab:azioni-sprint-3} raccoglie le
+azioni di miglioramento emerse dalla retrospettiva, ciascuna con incaricato,
+scadenza e \glo[Issue]{\textit{issue}} di riferimento, includendo
+l'aggiornamento incrementale delle \textit{Norme di Progetto} rimandato
+dagli \glo[Sprint]{\textit{sprint}} 1 e 2. Le stesse azioni vengono
+monitorate nella tabella delle azioni del \textit{Piano di Qualifica}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 3 -- Azioni di miglioramento con incaricato, scadenza e \textit{issue}\label{tab:azioni-sprint-3}}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xllc@{}}
+    \toprule
+    \intestazione{Azione di miglioramento} & \intestazione{Incaricato} &
+      \intestazione{Scadenza} & \intestazione{Issue} \\
+    \midrule
+    Tenere il \glo{PoC} leggero e mirato alla verifica tecnica, evitando
+    complessità da prodotto finale & \nome{biasini}, \nome{cescobolla} &
+      2026-12-27 & \texttt{poc\#23}--\texttt{32} \\
+    \addlinespace
+    Riallineare i documenti RTB rispetto a \glo{PoC}, \glo{API} e
+    \texttt{pianificazione.toml} (rischio RO8) & \nome{guglielmo},
+      \nome{mazzurana} & 2026-12-27 & \texttt{docs\#200} \\
+    \addlinespace
+    Completare e aggiornare le \textit{Norme di Progetto} con piccole
+    \glo[Pull request]{\textit{pull request}} mirate (rimandato dagli
+    \glo[Sprint]{\textit{sprint}} 1--2) & Amministratore (sprint 5) &
+      2027-01-10 & \texttt{docs\#200} \\
+    \addlinespace
+    Sanare le anomalie del cruscotto (ore mancanti e intervalli sovrapposti)
+    prima della chiusura dello \glo[Sprint]{\textit{sprint}} &
+      \nome{guglielmo} & 2026-12-27 & \texttt{docs\#200} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \textbf{Aggiornamento della pianificazione.} Gli obiettivi dello
 \glo[Sprint]{\textit{sprint}} 3 sono stati chiusi quasi integralmente, con
@@ -2157,7 +2192,12 @@ Per il quarto \glo[Sprint]{\textit{sprint}} il gruppo prevede i seguenti rischi:
   \item \textbf{RT6 -- Uso di agenti e strumenti di generazione del codice}
         (sezione~\ref{rischio:RT6}): nello sviluppo delle tappe del
         \glo{PoC} il codice prodotto con il supporto di agenti viene sempre
-        letto, compreso e verificato in modo indipendente prima dell'unione.
+        letto, compreso e verificato in modo indipendente prima dell'unione;
+  \item \textbf{RO8 -- Disallineamento tra documenti e artefatti di progetto}
+        (sezione~\ref{rischio:RO8}): gli aggiornamenti paralleli di
+        \textit{Analisi dei Requisiti}, \textit{Piano di Qualifica},
+        \textit{Piano di Progetto} e \glo{PoC} vengono coordinati tramite
+        \texttt{docs\#200} e verificati rispetto a \texttt{pianificazione.toml}.
 \end{itemize}
 
 \subsubsubsection{Ruoli assegnati}
