@@ -79,19 +79,21 @@ Al fine di evitare ambiguità e incomprensioni, e per massimizzare la chiarezza 
 
 
 \subsection{Riferimenti}
-% \subsubsection{Riferimenti normativi}
-% \begin{itemize}
-% \item \textbf{Capitolato d'appalto C2}: \textit{[NEXUM] BRD-AI-CONCIERGE-2026 - Business Requirements Document};
-% \item \textbf{Norme di Progetto}: documento interno per la definizione delle regole e delle linee guida di gruppo.
-% \end{itemize}
+\subsubsection{Riferimenti normativi}
+\begin{itemize}
+  \item \textbf{Capitolato d'appalto C2}: \textit{[NEXUM] BRD-AI-CONCIERGE-2026 -- Business Requirements Document} (Eggon S.r.l.);
+  \item \textbf{Regolamento del progetto didattico}: corso di \textit{Ingegneria del Software}, Università degli Studi di Padova, a.a.~2026/2027;
+  \item \textbf{Dichiarazione di Impegni}: documento esterno di candidatura del gruppo (versione 1.0.0);
+  \item \textbf{Norme di Progetto}: documento interno che definisce processi, strumenti e convenzioni adottati dal gruppo.
+\end{itemize}
 
-% \subsubsection{Riferimenti informativi}
-% \begin{itemize}
-% \item \textbf{Analisi dei Requisiti}: documento esterno \textit{Analisi dei Requisiti};
-% \item Slide del corso di \textit{Ingegneria del Software} - Processi di ciclo di vita del Software;
-% \item Slide del corso di \textit{Ingegneria del Software} - Modelli di sviluppo del Software;
-% \item Slide del corso di \textit{Ingegneria del Software} - Gestione di Progetto.
-% \end{itemize}
+\subsubsection{Riferimenti informativi}
+\begin{itemize}
+  \item \textbf{Analisi dei Requisiti}: documento esterno \textit{Analisi dei Requisiti};
+  \item \textbf{Piano di Qualifica}: documento esterno \textit{Piano di Qualifica};
+  \item \textbf{Glossario}: documento interno \textit{Glossario};
+  \item Slide del corso di \textit{Ingegneria del Software} -- \textit{Processi di ciclo di vita del software}, \textit{Modelli di sviluppo del software} e \textit{Gestione di progetto} (Prof.~Tullio Vardanega, Prof.~Riccardo Cardin, a.a.~2026/2027).
+\end{itemize}
 
 % =====================================================================
 \section{Rischi attesi e mitigazione}\label{sec:rischi}
@@ -262,6 +264,24 @@ ruolo, obiettivi raggiunti e scostamento delle stime.
 {Rilancio delle esecuzioni automatiche; compilazione locale; uso
  temporaneo di un altro computer o di un editor online.}
 
+\rischio{RT6}{Uso di agenti e strumenti di generazione del codice}{Alta}{Medio}{Alto}
+{Il gruppo impiega strumenti di generazione assistita del codice (come agenti
+ basati su \glo{LLM}) nello sviluppo del \glo{PoC}. Poiché un agente produce
+ codice più velocemente di quanto una persona riesca a leggerlo, il carico
+ si sposta sulla verifica: codice poco compreso può introdurre difetti,
+ scostamenti architetturali o rendicontazioni orarie non rappresentative.}
+{Tempi di verifica superiori alle stime; difetti rilevati solo dopo l'unione;
+ codice di cui l'autore non sa motivare le scelte; segnalazioni degli
+ analizzatori statici o scostamenti anomali sulle ore del Programmatore.}
+{Regole d'uso documentate nelle \textit{Norme di Progetto} (strumenti
+ ammessi, compiti affidabili, dichiarazione d'uso, divieto di alterare test
+ approvati o soglie e criteri per \texttt{/ore}). Comprensione integrale e
+ revisione umana obbligatoria prima di ogni \glo[Pull request]{\textit{pull request}},
+ con chiarimento preventivo con i docenti prima della RTB.}
+{Sospensione dell'uso dell'agente sull'attività interessata, riscrittura
+ manuale delle parti critiche e verifica estesa da parte di un membro
+ diverso dall'autore.}
+
 % ---------------------------------------------------------------------
 \subsection{Rischi legati ai requisiti e al prodotto}
 
@@ -431,6 +451,22 @@ ruolo, obiettivi raggiunti e scostamento delle stime.
  se serve, ridistribuzione delle ore tra i ruoli negli
  \glo[Sprint]{\textit{sprint}} seguenti nel rispetto del totale.}
 
+\rischio{RO8}{Disallineamento tra documenti e artefatti di progetto}{Media}{Alto}{Alto}
+{L'architettura del \glo{PoC}, le specifiche \glo{API} e la pianificazione
+ evolvono in parallelo. I documenti del gruppo (\textit{Analisi dei
+ Requisiti}, \textit{Piano di Qualifica}, \textit{Norme di Progetto},
+ \textit{Piano di Progetto} e verbali) possono quindi riportare dati, esiti
+ o scelte non coerenti tra loro.}
+{Contraddizioni tra documenti o con \texttt{pianificazione.toml} rilevate in
+ verifica, nelle retrospettive o nei controlli di conformità pre-revisione.}
+{Unica fonte di verità per obiettivi e ruoli (\texttt{pianificazione.toml});
+ controllo incrociato in sede di verifica delle
+ \glo[Pull request]{\textit{pull request}}; aggiornamento tempestivo dei
+ documenti impattati dopo ogni decisione architetturale o di processo.}
+{Apertura di una \glo[Issue]{\textit{issue}} dedicata di riallineamento
+ documentale (es.\ \texttt{docs\#200}) prima della chiusura dello
+ \glo[Sprint]{\textit{sprint}} o del rilascio di una baseline.}
+
 % ---------------------------------------------------------------------
 \subsection{Rischi personali e interpersonali}
 
@@ -487,10 +523,12 @@ gli altri a ogni cambio di fase (RTB, PB).
     RO2 & Sottostima delle attività e ritardi            & Alta  & Alto  & Alto \\
     RO1 & Sovrapposizione con lezioni, esami e festività  & Alta  & Medio & Alto \\
     RO7 & Stime orarie inaffidabili                      & Alta  & Medio & Alto \\
+    RT6 & Uso di agenti e strumenti di generazione del codice & Alta & Medio & Alto \\
     RT3 & Integrazione con i servizi di NEXUM            & Media & Alto  & Alto \\
     RR1 & Ampliamento del perimetro                      & Media & Alto  & Alto \\
     RR2 & Requisiti incompresi o incompleti              & Media & Alto  & Alto \\
     RO4 & Superamento del preventivo                     & Media & Alto  & Alto \\
+    RO8 & Disallineamento tra documenti e artefatti di progetto & Media & Alto & Alto \\
     \midrule
     RT4 & Scelta tecnologica inadeguata                  & Media & Medio & Medio \\
     RO3 & Rotazione dei ruoli e passaggio di consegne    & Media & Medio & Medio \\
@@ -508,43 +546,105 @@ gli altri a ogni cambio di fase (RTB, PB).
 \end{table}
 
 % =====================================================================
-% Qui andrà la sezione "Modello di sviluppo", come previsto
-% dall'introduzione:
-% \section{Modello di sviluppo}
+\section{Modello di sviluppo}\label{sec:modello-sviluppo}
 % =====================================================================
+
+Per la realizzazione di \textit{NEXUM Concierge} il gruppo adotta un
+\textbf{modello di sviluppo iterativo e incrementale}, organizzato in dieci
+\glo[Sprint]{\textit{sprint}} di durata fissa di due settimane (da lunedì a
+domenica). La scelta è motivata da tre caratteristiche del progetto:
+\begin{itemize}
+  \item \textbf{requisiti in evoluzione}: i bisogni di business del
+        \glo{capitolato} vanno tradotti e validati progressivamente insieme
+        alla proponente Eggon;
+  \item \textbf{rischio tecnologico iniziale}: l'integrazione di \glo{LLM},
+        \glo{RAG} e \glo{MCP} richiede esperimenti mirati e un \glo{PoC}
+        verificabile prima di avviare lo sviluppo dell'\glo{MVP};
+  \item \textbf{controllo continuo e rotazione dei ruoli}: iterazioni brevi
+        e regolari permettono di misurare scostamenti di ore, costi e
+        qualità a ogni periodo e di far ruotare i sei ruoli di progetto in
+        modo uniforme tra tutti i membri.
+\end{itemize}
+
+Ogni \glo[Sprint]{\textit{sprint}} segue una cadenza fissa di quattro eventi:
+\begin{enumerate}
+  \item \textbf{pianificazione di apertura}: il gruppo fissa gli obiettivi
+        nel file \texttt{pianificazione.toml}, assegna le
+        \glo[Issue]{\textit{issue}} sul GitHub Project e conferma la
+        rotazione dei ruoli (un solo ruolo per persona per periodo);
+  \item \textbf{incontro settimanale con la proponente}: momento di
+        confronto fisso (di norma il mercoledì) per chiarire dubbi,
+        validare casi d'uso, architettura e avanzamento del \glo{PoC},
+        documentato da un verbale esterno;
+  \item \textbf{sviluppo e verifica continua}: ogni contributo (documento o
+        codice) passa attraverso una \glo[Pull request]{\textit{pull request}}
+        sottoposta a controlli automatici di \glo{CI} e alla revisione
+        indipendente del Verificatore, con registrazione giornaliera delle
+        ore tramite il comando \texttt{/ore};
+  \item \textbf{chiusura e retrospettiva}: al termine delle due settimane il
+        gruppo redige il consuntivo orario ed economico, aggiorna il
+        preventivo a finire, riesamina i rischi, aggiorna il Diario di Bordo
+        e registra le azioni di miglioramento nel \textit{Piano di Qualifica}.
+\end{enumerate}
+
+L'avanzamento complessivo è scandito dalle due revisioni di progetto: la
+\textit{Requirements and Technology Baseline} (RTB), raggiunta al termine
+dei primi sei \glo[Sprint]{\textit{sprint}}, e la \textit{Product Baseline}
+(PB), raggiunta al termine dei successivi quattro.
 
 % =====================================================================
 \section{Calendario di massima}\label{sec:calendario}
 % =====================================================================
 
-Il progetto si articola in due revisioni di avanzamento: la
-\textit{Requirements and Technology Baseline} (RTB), che fissa i requisiti
-e le tecnologie dimostrandole con un \glo{PoC}, e la \textit{Product
-Baseline} (PB), che presenta l'\glo{MVP} completo. La data della PB
-coincide con l'impegno assunto nella Dichiarazione di Impegni
-(Tabella~\ref{tab:revisioni}).
+Il progetto si articola in due revisioni di avanzamento, ciascuna divisa in
+due parti sequenziali. La \textit{Requirements and Technology Baseline}
+(RTB) fissa i requisiti e le tecnologie dimostrandole con un \glo{PoC}; la
+\textit{Product Baseline} (PB) presenta l'\glo{MVP} completo. La
+seconda parte di ciascuna revisione si svolge solo dopo il via libera della
+prima. Entrambe le parti della RTB sono pianificate entro il 2027-01-25,
+mentre quelle della PB si concludono entro il termine finale assunto nella
+Dichiarazione di Impegni (2027-03-23, Tabella~\ref{tab:revisioni}).
 
 \begin{table}[H]
   \centering
   \small
-  \caption{Date previste per le revisioni\label{tab:revisioni}}
-  \begin{tabular}{@{}llc@{}}
+  \caption{Date previste per le revisioni (divise nelle due parti)\label{tab:revisioni}}
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xc@{}}
     \toprule
-    \intestazione{Revisione} & \intestazione{Contenuto} & \intestazione{Candidatura prevista} \\
+    \intestazione{Revisione} & \intestazione{Contenuto} & \intestazione{Data prevista} \\
     \midrule
-    RTB & requisiti, tecnologie scelte e \glo{PoC} & 2027-01-25 \\
-    PB  & \glo{MVP} completo e verificato          & 2027-03-23 \\
+    RTB -- Parte 1 & requisiti, tecnologie scelte e \glo{PoC} (Prof.~Cardin) & entro 2027-01-25  \\
+    RTB -- Parte 2 & processi, consuntivi e avanzamento (Prof.~Vardanega)    & entro 2027-01-25 \\
+    PB -- Parte 1  & collaudo \glo{MVP} e architettura (Prof.~Cardin)        & entro 2027-03-23 \\
+    PB -- Parte 2  & chiusura progetto e valutazione finale (Prof.~Vardanega) & entro 2027-03-23 \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
 \end{table}
 
 Il lavoro è diviso in dieci \glo[Sprint]{\textit{sprint}} di due settimane, da lunedì a
 domenica, allineati alla rotazione dei ruoli
-(Tabella~\ref{tab:calendario}). I primi sei portano alla RTB, gli ultimi
-quattro alla PB. Gli \glo[Sprint]{\textit{sprint}} 4 e 5 comprendono le festività
-natalizie e prevedono circa un quarto di ore in meno degli altri; la RTB
-cade all'inizio della sessione d'esami invernale, che il calendario tiene
-in conto (rischio RO1, sezione~\ref{rischio:RO1}).
+(Tabella~\ref{tab:calendario} e Figura~\ref{fig:gantt-progetto}). I primi
+sei portano alla RTB, gli ultimi quattro alla PB. Gli
+\glo[Sprint]{\textit{sprint}} 4 e 5 comprendono le festività natalizie e
+prevedono circa un quarto di ore in meno degli altri; la RTB cade all'inizio
+della sessione d'esami invernale, che il calendario tiene in conto (rischio
+RO1, sezione~\ref{rischio:RO1}).
+
+\input{tabelle/gantt-progetto}
+
+Il \textbf{cammino critico fino alla RTB} lega in sequenza quattro attività
+che non ammettono ritardi:
+\begin{enumerate}
+  \item completamento dell'Analisi dei Requisiti e validazione con Eggon
+        (\glo[Sprint]{\textit{sprint}} 4);
+  \item sviluppo delle tappe del \glo{PoC} e prove comparative tra documento
+        intero e \glo{RAG} (\glo[Sprint]{\textit{sprint}} 4--5);
+  \item completamento delle \textit{Norme di Progetto} e specifica dei test
+        nel \textit{Piano di Qualifica} (\glo[Sprint]{\textit{sprint}} 5);
+  \item verifica finale, approvazione (\texttt{1.0.0}) e rilascio con tag
+        di tutti i documenti di baseline prima della candidatura alla Parte~1
+        della RTB (\glo[Sprint]{\textit{sprint}} 6).
+\end{enumerate}
 
 \begin{table}[H]
   \centering
@@ -649,8 +749,8 @@ documenti e si sceglie lo \glo{Stack tecnologico}.
       \intestazione{Pt} & \intestazione{Pr} & \intestazione{Ve} &
       \intestazione{Ore} & \intestazione{Costo} \\
     \midrule
-    RTB (\textit{sprint} 1--6)  & 36 & 42 & 78 & 47 & 49,5 & 59 & 311,5 & 6.672,50\,\texteuro \\
-    PB (\textit{sprint} 7--10)  & 18 & 30 & 0  & 55 & 82,5 & 55 & 240,5 & 4.577,50\,\texteuro \\
+    RTB (\textit{sprint} 1--6)  & 31,5 & 48 & 78 & 50 & 38,5 & 65,5 & 311,5 & 6.665,00\,\texteuro \\
+    PB (\textit{sprint} 7--10)  & 22,5 & 24 & 0  & 52 & 93,5 & 48,5 & 240,5 & 4.585,00\,\texteuro \\
     \midrule
     \textbf{Totale} & 54 & 72 & 78 & 102 & 132 & 114 & 552 & 11.250,00\,\texteuro \\
     \bottomrule
@@ -680,10 +780,13 @@ Ogni \glo[Sprint]{\textit{sprint}} è descritto con la stessa struttura:
   \item \textbf{Preventivo}: ore e costi pianificati per membro e per ruolo;
   \item \textbf{Consuntivo}: ore e costi effettivi, con lo scarto rispetto
         al preventivo;
-  \item \textbf{Risorse rimanenti}: ore e budget ancora disponibili dopo
-        lo \glo[Sprint]{\textit{sprint}};
+  \item \textbf{Risorse rimanenti e preventivo a finire}: ore e budget
+        ancora disponibili dopo lo \glo[Sprint]{\textit{sprint}}, insieme
+        alla stima a finire per ruolo;
   \item \textbf{Retrospettiva}: rischi incontrati, cosa ha funzionato,
-        cosa migliorare e come cambia la pianificazione successiva.
+        cosa migliorare (tracciato poi nella tabella delle azioni del
+        \textit{Piano di Qualifica}) e come cambia la pianificazione
+        successiva.
 \end{itemize}
 
 Le ore del consuntivo non sono stimate a posteriori: ogni membro le
@@ -691,9 +794,13 @@ registra durante il lavoro sulla \glo[Issue]{\textit{issue}} dell'attività svol
 il comando \texttt{/ore} descritto nelle \textit{Norme di Progetto}. Le
 registrazioni vengono sommate automaticamente per persona, ruolo e
 \glo[Sprint]{\textit{sprint}}, e da queste derivano le tabelle di consuntivo. Ruoli,
-ore pianificate e obiettivi di ogni \glo[Sprint]{\textit{sprint}} sono gli stessi
-riportati nel file di pianificazione del gruppo, da cui il cruscotto
-confronta ogni giorno ore pianificate ed effettive.
+ore pianificate e obiettivi di ogni \glo[Sprint]{\textit{sprint}} derivano
+dal file di pianificazione del gruppo (\texttt{pianificazione.toml}), da cui
+il cruscotto confronta ogni giorno ore pianificate ed effettive. A partire dallo \glo[Sprint]{\textit{sprint}} 4 l'elenco degli obiettivi nel
+documento coincide puntualmente con quello di \texttt{pianificazione.toml}.
+Negli \glo[Sprint]{\textit{sprint}} 1--3 il documento ha invece adottato una
+scomposizione narrativa più analitica (8, 6 e 7 voci rispetto ai 4, 3 e 9
+obiettivi operativi del file di pianificazione).
 
 Nelle tabelle i ruoli sono abbreviati come segue: Re = Responsabile,
 Am = Amministratore, An = Analista, Pt = Progettista, Pr = Programmatore,
@@ -925,7 +1032,7 @@ riassume per ruolo con il relativo costo.
    indica più ore o più spesa del previsto.}
 \end{table}
 
-\subsubsubsection{Risorse rimanenti}
+\subsubsubsection{Risorse rimanenti e preventivo a finire}
 
 
 % ---------------------------------------------------------------------
@@ -951,6 +1058,35 @@ riassume per ruolo con il relativo costo.
     Verificatore   & 3,25  & 110,75 & 48,75\,\texteuro  & 1.661,25\,\texteuro \\
     \midrule
     \textbf{Totale} & \textbf{38,25} & \textbf{513,75} & \textbf{921,25\,\texteuro} & \textbf{10.328,75\,\texteuro} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La Tabella~\ref{tab:eac-sprint-1} riporta il preventivo a finire calcolato
+sommando le ore già consuntivate alle ore ancora pianificate negli
+\glo[Sprint]{\textit{sprint}} 2--10. Con questa proiezione il costo finale
+atteso è di 10.978,75\,\texteuro{} ($-$271,25\,\texteuro{} rispetto al tetto
+di 11.250,00\,\texteuro{}). Il piccolo sforamento sul ruolo di Responsabile
+($+$0,5 ore) rientra nei margini degli altri ruoli e verrà compensato negli
+\glo[Sprint]{\textit{sprint}} successivi.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 1 -- Preventivo a finire per ruolo\label{tab:eac-sprint-1}}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \intestazione{Ruolo} & \intestazione{Ore residue} & \intestazione{Ore a finire} &
+      \intestazione{Costo a finire} & \intestazione{Scarto} \\
+    \midrule
+    Responsabile   & 49,5  & 54,5   & 1.635,00\,\texteuro & $+$15,00\,\texteuro \\
+    Amministratore & 60    & 65,5   & 1.310,00\,\texteuro & $-$130,00\,\texteuro \\
+    Analista       & 59    & 77,5   & 1.937,50\,\texteuro & $-$12,50\,\texteuro \\
+    Progettista    & 94    & 100    & 2.500,00\,\texteuro & $-$50,00\,\texteuro \\
+    Programmatore  & 132   & 132    & 1.980,00\,\texteuro & 0 \\
+    Verificatore   & 104,5 & 107,75 & 1.616,25\,\texteuro & $-$93,75\,\texteuro \\
+    \midrule
+    \textbf{Totale} & \textbf{499} & \textbf{537,25} & \textbf{10.978,75\,\texteuro} & \textbf{$-$271,25\,\texteuro} \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -1295,7 +1431,7 @@ riassume per ruolo con il relativo costo.
    indica più ore o più spesa del previsto.}
 \end{table}
 
-\subsubsubsection{Risorse rimanenti}
+\subsubsubsection{Risorse rimanenti e preventivo a finire}
 
 % ---------------------------------------------------------------------
 % Tabella copiata dal cruscotto: tabelle/rimanenti-sprint-2.tex
@@ -1318,6 +1454,34 @@ riassume per ruolo con il relativo costo.
     Verificatore   & 18,51 & 95,49  & 277,65\,\texteuro   & 1.432,35\,\texteuro \\
     \midrule
     \textbf{Totale} & \textbf{102,84} & \textbf{449,16} & \textbf{2.348,40\,\texteuro} & \textbf{8.901,60\,\texteuro} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La Tabella~\ref{tab:eac-sprint-2} aggiorna il preventivo a finire sommando
+il consuntivo cumulato alle 430 ore ancora pianificate negli
+\glo[Sprint]{\textit{sprint}} 3--10. Lo sforamento sul Responsabile dello
+\glo[Sprint]{\textit{sprint}} 1 è rientrato integralmente; il costo finale
+atteso scende a 10.863,40\,\texteuro{} ($-$386,60\,\texteuro{} sotto il
+preventivo iniziale), senza alcun ruolo sopra soglia.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 2 -- Preventivo a finire per ruolo\label{tab:eac-sprint-2}}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \intestazione{Ruolo} & \intestazione{Ore residue} & \intestazione{Ore a finire} &
+      \intestazione{Costo a finire} & \intestazione{Scarto} \\
+    \midrule
+    Responsabile   & 45  & 54     & 1.620,00\,\texteuro & 0 \\
+    Amministratore & 48  & 64,5   & 1.290,00\,\texteuro & $-$150,00\,\texteuro \\
+    Analista       & 33  & 76,33  & 1.908,25\,\texteuro & $-$41,75\,\texteuro \\
+    Progettista    & 82  & 97,5   & 2.437,50\,\texteuro & $-$112,50\,\texteuro \\
+    Programmatore  & 132 & 132    & 1.980,00\,\texteuro & 0 \\
+    Verificatore   & 90  & 108,51 & 1.627,65\,\texteuro & $-$82,35\,\texteuro \\
+    \midrule
+    \textbf{Totale} & \textbf{430} & \textbf{532,84} & \textbf{10.863,40\,\texteuro} & \textbf{$-$386,60\,\texteuro} \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -1490,8 +1654,7 @@ nello \glo[Sprint]{\textit{sprint}} 2. Gli obiettivi fissati sono:
         Occupa quasi tutto lo \glo[Sprint]{\textit{sprint}};
   \item \textbf{Definizione del \glo{PoC}}: obiettivi, criteri di
         successo e scelte tecnologiche, a partire dal perimetro concordato
-        con Eggon e dalle indicazioni dell'incontro del 2026-12-02. È
-        l'obiettivo principale;
+        con Eggon nell'incontro del 2026-11-25. È l'obiettivo principale;
   \item \textbf{Piano di Progetto}: consuntivo e retrospettiva dello
         \glo[Sprint]{\textit{sprint}} 2 e pianificazione dello
         \glo[Sprint]{\textit{sprint}} 3, a inizio periodo;
@@ -1693,7 +1856,7 @@ riassume per ruolo con il relativo costo.
    indica più ore o più spesa del previsto.}
 \end{table}
 
-\subsubsubsection{Risorse rimanenti}
+\subsubsubsection{Risorse rimanenti e preventivo a finire}
 
 % ---------------------------------------------------------------------
 % Tabella copiata dal cruscotto: tabelle/rimanenti-sprint-3.tex
@@ -1716,6 +1879,40 @@ riassume per ruolo con il relativo costo.
     Verificatore   & 31,89 & 82,11 & 478,35\,\texteuro   & 1.231,65\,\texteuro \\
     \midrule
     \textbf{Totale} & \textbf{169,96} & \textbf{382,04} & \textbf{3.713,90\,\texteuro} & \textbf{7.536,10\,\texteuro} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La Tabella~\ref{tab:eac-sprint-3} riporta il preventivo a finire a chiusura
+dello \glo[Sprint]{\textit{sprint}} 3, sommando il costo maturato alle 361
+ore ancora pianificate negli \glo[Sprint]{\textit{sprint}} 4--10. Il costo
+finale atteso è di 10.806,40\,\texteuro{} ($-$443,60\,\texteuro{} sotto il
+tetto invalicabile di 11.250,00\,\texteuro{}). L'unico lieve scostamento
+positivo riguarda il ruolo di Programmatore ($+$1 ora, pari a
+$+$15,00\,\texteuro{}), che verrà riassorbito nei periodi successivi. Nel
+\textit{Piano di Qualifica} la stessa proiezione viene affiancata dagli
+indici \glo[Earned Value Management (EVM)]{EVM}: accreditando gli obiettivi
+parziali completati negli \glo[Sprint]{\textit{sprint}} successivi, la stima
+a finire si attesta a 10.049,64\,\texteuro{} ($\mathrm{CPI} = 1{,}12$,
+$\mathrm{SPI} = 1{,}00$).
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 3 -- Preventivo a finire per ruolo\label{tab:eac-sprint-3}}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \intestazione{Ruolo} & \intestazione{Ore residue} & \intestazione{Ore a finire} &
+      \intestazione{Costo a finire} & \intestazione{Scarto} \\
+    \midrule
+    Responsabile   & 40,5  & 54     & 1.620,00\,\texteuro & 0 \\
+    Amministratore & 36    & 63,74  & 1.274,80\,\texteuro & $-$165,20\,\texteuro \\
+    Analista       & 14    & 74,83  & 1.870,75\,\texteuro & $-$79,25\,\texteuro \\
+    Progettista    & 75    & 96,5   & 2.412,50\,\texteuro & $-$137,50\,\texteuro \\
+    Programmatore  & 118,5 & 133    & 1.995,00\,\texteuro & $+$15,00\,\texteuro \\
+    Verificatore   & 77    & 108,89 & 1.633,35\,\texteuro & $-$76,65\,\texteuro \\
+    \midrule
+    \textbf{Totale} & \textbf{361} & \textbf{530,96} & \textbf{10.806,40\,\texteuro} & \textbf{$-$443,60\,\texteuro} \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -1762,11 +1959,12 @@ degli obiettivi fissati in apertura dello \glo[Sprint]{\textit{sprint}}.
       2026-12-08). Il 2026-12-09 Eggon ha confermato le soglie di
       accuratezza, efficienza e sicurezza \\
     \addlinespace
-    Analisi dei Requisiti & raggiunto: allineati casi d'uso e
+    Analisi dei Requisiti & raggiunto in parte: allineati casi d'uso e
       \glo[Requisito]{requisiti} alle \glo{API} e ai riscontri del
-      proponente (versione 0.3.0 del 2026-12-09); i nuovi chiarimenti
-      operativi emersi il 2026-12-09 verranno integrati nello
-      \glo[Sprint]{\textit{sprint}} 4 \\
+      proponente (versione 0.3.0 del 2026-12-09). I nuovi chiarimenti
+      operativi emersi il 2026-12-09 e la revisione secondo lo standard
+      ISO/IEC/IEEE 29148:2018 sono rimandati allo
+      \glo[Sprint]{\textit{sprint}} 4 (\texttt{docs\#193}) \\
     \addlinespace
     Norme di Progetto & raggiunto: aggiornati i ruoli di Responsabile e
       Amministratore (versione 0.5.0 del 2026-12-01). Aggiunta inoltre la
@@ -1813,10 +2011,27 @@ NEXUM Dev.
         fine del periodo, con un consumo di 67,12 ore sulle 69 pianificate
         (scarto di $-$1,88 ore).
 \end{itemize}
-Oltre ai rischi attesi, il gruppo ha riscontrato una difficoltà di
-coordinamento nell'allineamento dei documenti RTB (Analisi dei Requisiti,
-Piano di Qualifica, Norme di Progetto e Piano di Progetto) mentre
-l'architettura del \glo{PoC} e le specifiche \glo{API} evolvevano.
+Si è inoltre presentato un rischio non previsto, ora aggiunto alla
+sezione~\ref{sec:rischi}:
+\begin{itemize}
+  \item \textbf{RO8 -- Disallineamento tra documenti e artefatti di progetto}
+        (sezione~\ref{rischio:RO8}): il gruppo ha incontrato difficoltà nel
+        mantenere coerenti \textit{Analisi dei Requisiti}, \textit{Piano di
+        Qualifica}, \textit{Norme di Progetto} e \textit{Piano di Progetto}
+        mentre l'architettura del \glo{PoC} e le specifiche \glo{API}
+        evolvevano.
+\end{itemize}
+
+\textbf{Non conformità rilevata (assegnazione dei ruoli).} Durante la
+verifica interna di conformità pre-RTB è emersa una violazione del
+regolamento didattico e della \textit{Dichiarazione di Impegni}. Negli
+\glo[Sprint]{\textit{sprint}} 2 e 3 un membro (\nome{biasini}) ha infatti
+ricoperto due ruoli nello stesso periodo (Responsabile e Verificatore nello
+\glo[Sprint]{\textit{sprint}} 2; Analista e Progettista nello
+\glo[Sprint]{\textit{sprint}} 3). I consuntivi già chiusi non vengono
+alterati; come azione correttiva, il 2026-12-16 il gruppo ha aggiornato la
+pianificazione degli \glo[Sprint]{\textit{sprint}} 4--10 affinché ogni
+membro ricopra un solo ruolo per periodo.
 
 \textbf{Cosa ha funzionato.}
 \begin{itemize}
@@ -1835,28 +2050,52 @@ l'architettura del \glo{PoC} e le specifiche \glo{API} evolvevano.
         del Piano di Qualifica e ottenere l'accesso a NEXUM Dev.
 \end{itemize}
 
-\textbf{Cosa migliorare.}
-\begin{itemize}
-  \item Tenere il \glo{PoC} leggero e mirato alla verifica delle scelte
-        tecnologiche, evitando di introdurre complessità tipiche del
-        prodotto finale.
-  \item Curare l'allineamento costante tra Analisi dei Requisiti, Piano di
-        Qualifica, Norme di Progetto e Piano di Progetto quando evolvono
-        architettura del \glo{PoC} e specifiche \glo{API}.
-  \item Controllare con maggiore attenzione le segnalazioni del cruscotto
-        prima della chiusura dello \glo[Sprint]{\textit{sprint}} (alcune
-        \glo[Issue]{\textit{issue}} del \glo{PoC} sono state chiuse senza
-        ore registrate ed è comparsa una breve sovrapposizione oraria il
-        2026-12-09).
-\end{itemize}
+\textbf{Cosa migliorare.} La Tabella~\ref{tab:azioni-sprint-3} raccoglie le
+azioni di miglioramento emerse dalla retrospettiva, ciascuna con incaricato,
+scadenza e \glo[Issue]{\textit{issue}} di riferimento, includendo
+l'aggiornamento incrementale delle \textit{Norme di Progetto} rimandato
+dagli \glo[Sprint]{\textit{sprint}} 1 e 2. Le stesse azioni vengono
+monitorate nella tabella delle azioni del \textit{Piano di Qualifica}.
 
-\textbf{Aggiornamento della pianificazione.} Tutti gli obiettivi dello
-\glo[Sprint]{\textit{sprint}} 3 sono stati raggiunti; nello
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 3 -- Azioni di miglioramento con incaricato, scadenza e \textit{issue}\label{tab:azioni-sprint-3}}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xllc@{}}
+    \toprule
+    \intestazione{Azione di miglioramento} & \intestazione{Incaricato} &
+      \intestazione{Scadenza} & \intestazione{Issue} \\
+    \midrule
+    Tenere il \glo{PoC} leggero e mirato alla verifica tecnica, evitando
+    complessità da prodotto finale & \nome{biasini}, \nome{cescobolla} &
+      2026-12-27 & \texttt{poc\#23}--\texttt{32} \\
+    \addlinespace
+    Riallineare i documenti RTB rispetto a \glo{PoC}, \glo{API} e
+    \texttt{pianificazione.toml} (rischio RO8) & \nome{guglielmo},
+      \nome{mazzurana} & 2026-12-27 & \texttt{docs\#200} \\
+    \addlinespace
+    Completare e aggiornare le \textit{Norme di Progetto} con piccole
+    \glo[Pull request]{\textit{pull request}} mirate (rimandato dagli
+    \glo[Sprint]{\textit{sprint}} 1--2) & Amministratore (sprint 5) &
+      2027-01-10 & \texttt{docs\#200} \\
+    \addlinespace
+    Sanare le anomalie del cruscotto (ore mancanti e intervalli sovrapposti)
+    prima della chiusura dello \glo[Sprint]{\textit{sprint}} &
+      \nome{guglielmo} & 2026-12-27 & \texttt{docs\#200} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Aggiornamento della pianificazione.} Gli obiettivi dello
+\glo[Sprint]{\textit{sprint}} 3 sono stati chiusi quasi integralmente, con
+la sola revisione ISO/IEC/IEEE 29148:2018 dell'Analisi dei Requisiti
+rinviata allo \glo[Sprint]{\textit{sprint}} 4. Nello
 \glo[Sprint]{\textit{sprint}} 4 il lavoro si concentra sullo sviluppo del
 prototipo interattivo del \glo{PoC} (tappe T3, T4 e T5) e sull'aggiornamento
 dei documenti RTB. Per tenere conto delle festività natalizie il carico
-dello \glo[Sprint]{\textit{sprint}} 4 scende a 43,5 ore complessive, con la
-verifica divisa equamente tra due membri (3,5 ore ciascuno). Le 1,88 ore
+dello \glo[Sprint]{\textit{sprint}} 4 scende a 43,5 ore complessive, e da
+questo periodo in avanti a ciascun membro è assegnato un solo ruolo per
+\glo[Sprint]{\textit{sprint}}. Le 1,88 ore
 non consumate non vengono recuperate: restano nel budget dei ruoli
 corrispondenti (Tabella~\ref{tab:rimanenti-sprint-3}). Dall'inizio del
 progetto il gruppo ha consumato 169,96 ore delle 191 pianificate per i primi
@@ -1876,35 +2115,45 @@ proseguendo l'aggiornamento dei documenti RTB. Il periodo comprende le
 festività natalizie, quindi il monte ore previsto è ridotto a 43,5 ore, come
 stabilito nel calendario di massima (Sezione~\ref{sec:calendario}). Lo
 \glo[Sprint]{\textit{sprint}} si apre con la riunione interna e il Diario di
-Bordo del 2026-12-14. Gli obiettivi fissati sono:
+Bordo del 2026-12-14. Gli obiettivi fissati, allineati puntualmente al file
+\texttt{pianificazione.toml}, sono:
 \begin{itemize}
-  \item \textbf{\glo{PoC} T3 -- Modello ed \glo{Embedding}}: definizione
-        delle porte verso il modello con implementazioni fittizie per i test
-        e adattatori \glo{RubyLLM} con modello ed \glo{Embedding} scelti
-        dalla configurazione;
-  \item \textbf{\glo{PoC} T5 -- Server \glo{MCP} in lettura}: gestione di
-        aziende, utenti e traccia delle chiamate, \glo[Token]{token} interno
-        firmato ed \glo[Endpoint]{endpoint} \texttt{/mcp}, strumenti di
-        lettura delle richieste collegati al modello e verifica tramite
-        comando dedicato;
-  \item \textbf{\glo{PoC} T4 -- Conoscenza documentale}: gestione di fonti,
-        versioni e porzioni citabili, lettura dei PDF e importazione in
-        sottofondo, ricerca nelle fonti con confronto tra strategia
-        documento intero e \glo{RAG};
-  \item \textbf{Piano di Progetto}: consuntivo e retrospettiva dello
-        \glo[Sprint]{\textit{sprint}} 3 e pianificazione dello
-        \glo[Sprint]{\textit{sprint}} 4;
-  \item \textbf{Piano di Qualifica}: calcolo e inserimento delle metriche
-        dello \glo[Sprint]{\textit{sprint}} 3;
-  \item \textbf{Analisi dei Requisiti}: aggiornamento del documento con i
-        chiarimenti operativi emersi nell'incontro con Eggon del 2026-12-09;
-  \item \textbf{Gestione e pianificazione}: stesura del verbale interno del
-        2026-12-14, aggiornamento del file di pianificazione con obiettivi e
-        scadenze, e pianificazione degli \glo[Sprint]{\textit{sprint}}
-        successivi e della presentazione del \glo{PoC};
-  \item \textbf{Verifica}: revisione dei documenti, dei verbali e delle
-        \glo[Pull request]{\textit{pull request}} del \glo{PoC} prima
-        dell'unione.
+  \item \textbf{Verbale interno del 14 dicembre} (\texttt{docs\#192}):
+        stesura, verifica e approvazione del verbale della riunione di
+        apertura dello \glo[Sprint]{\textit{sprint}};
+  \item \textbf{Aggiornamento di \texttt{pianificazione.toml} con obiettivi
+        e scadenze} (\texttt{.github\#10}): aggiornamento del file di
+        pianificazione con obiettivi, ruoli singoli e scadenze;
+  \item \textbf{Piano di Progetto: consuntivo dello sprint 3 e
+        pianificazione sprint 4} (\texttt{docs\#189}): aggiornamento del
+        documento con consuntivo, preventivo a finire, retrospettiva e
+        pianificazione;
+  \item \textbf{Piano di Qualifica: metriche dello sprint 3}
+        (\texttt{docs\#191}): calcolo e inserimento delle metriche dello
+        \glo[Sprint]{\textit{sprint}} 3 e aggiornamento del cruscotto;
+  \item \textbf{Aggiornamento dell'Analisi dei Requisiti}
+        (\texttt{docs\#193}): integrazione dei chiarimenti operativi emersi
+        nell'incontro con Eggon del 2026-12-09 e completamento della
+        revisione secondo lo standard ISO/IEC/IEEE 29148:2018 rimandata
+        dallo \glo[Sprint]{\textit{sprint}} 3;
+  \item \textbf{\glo{PoC} T3: modello ed \glo{Embedding} scelti dalla
+        configurazione} (\texttt{poc\#23}, \texttt{poc\#24}): porte verso il
+        modello con implementazioni fittizie per i test e adattatori
+        \glo{RubyLLM} configurabili;
+  \item \textbf{\glo{PoC} T5: server \glo{MCP} in lettura con identità
+        sicura} (\texttt{poc\#25}--\texttt{poc\#28}): gestione di aziende,
+        utenti e traccia delle chiamate, \glo[Token]{token} interno firmato
+        ed \glo[Endpoint]{endpoint} \texttt{/mcp}, strumenti di lettura
+        collegati al modello e verifica tramite comando dedicato;
+  \item \textbf{\glo{PoC} T4: conoscenza, porzioni citabili e strategie full
+        e \glo{RAG}} (\texttt{poc\#29}--\texttt{poc\#32}): gestione di
+        fonti, versioni e porzioni citabili, lettura dei PDF, importazione
+        in sottofondo e ricerca con confronto tra documento intero e
+        \glo{RAG};
+  \item \textbf{Pianificazione degli sprint successivi e presentazione del
+        \glo{PoC}} (\texttt{poc\#33}): definizione del piano degli
+        \glo[Sprint]{\textit{sprint}} successivi e preparazione della
+        presentazione dell'applicazione.
 \end{itemize}
 
 La Figura~\ref{fig:gantt-sprint-4} mostra come le principali attività del
@@ -1922,7 +2171,7 @@ Per il quarto \glo[Sprint]{\textit{sprint}} il gruppo prevede i seguenti rischi:
         attività documentali e di avvio del \glo{PoC} sono concentrate nella
         prima settimana;
   \item \textbf{RT1 -- Inesperienza con le tecnologie del capitolato}
-        (sezione~\ref{rischio:RT1}): i Programmatori realizzano per la prima
+        (sezione~\ref{rischio:RT1}): il Programmatore realizza per la prima
         volta gli adattatori \glo{RubyLLM}, il server \glo{MCP} e la ricerca
         vettoriale per la strategia \glo{RAG}. Ogni tappa è divisa in
         \glo[Issue]{\textit{issue}} piccole con test automatici;
@@ -1939,14 +2188,22 @@ Per il quarto \glo[Sprint]{\textit{sprint}} il gruppo prevede i seguenti rischi:
         (sezione~\ref{rischio:RO2}): le attività tecniche del \glo{PoC} sono
         numerose rispetto al monte ore ridotto. Le tappe seguono un ordine
         di priorità esplicito (T3, T5, T4) e l'avanzamento è monitorato sul
-        cruscotto.
+        cruscotto;
+  \item \textbf{RT6 -- Uso di agenti e strumenti di generazione del codice}
+        (sezione~\ref{rischio:RT6}): nello sviluppo delle tappe del
+        \glo{PoC} il codice prodotto con il supporto di agenti viene sempre
+        letto, compreso e verificato in modo indipendente prima dell'unione;
+  \item \textbf{RO8 -- Disallineamento tra documenti e artefatti di progetto}
+        (sezione~\ref{rischio:RO8}): gli aggiornamenti paralleli di
+        \textit{Analisi dei Requisiti}, \textit{Piano di Qualifica},
+        \textit{Piano di Progetto} e \glo{PoC} vengono coordinati tramite
+        \texttt{docs\#200} e verificati rispetto a \texttt{pianificazione.toml}.
 \end{itemize}
 
 \subsubsubsection{Ruoli assegnati}
 I ruoli del quarto \glo[Sprint]{\textit{sprint}} sono riportati nella
-Tabella~\ref{tab:ruoli-sprint-4}. \nome{corro} ricopre i ruoli di
-Progettista e Verificatore, mentre \nome{spagnoli} ricopre i ruoli di
-Programmatore e Verificatore.
+Tabella~\ref{tab:ruoli-sprint-4}. A partire da questo periodo ciascun membro
+ricopre un solo ruolo per \glo[Sprint]{\textit{sprint}}.
 
 \begin{table}[H]
   \centering
@@ -1961,19 +2218,17 @@ Programmatore e Verificatore.
     Analista       & \nome{mazzurana}  & 7 \\
     Progettista    & \nome{cescobolla} & 5 \\
                    & \nome{corro}      & 4 \\
-    Programmatore  & \nome{biasini}    & 6,5 \\
-                   & \nome{spagnoli}   & 5 \\
-    Verificatore   & \nome{corro}      & 3,5 \\
-                   & \nome{spagnoli}   & 3,5 \\
+    Programmatore  & \nome{biasini}    & 11,5 \\
+    Verificatore   & \nome{spagnoli}   & 7 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 In questo periodo non è previsto un Amministratore perché l'infrastruttura
-dei \glo{repository} è già operativa. I Verificatori sono due, con 3,5 ore
-ciascuno, per assicurare la revisione incrociata di documenti e codice anche
-durante le festività. Il peso maggiore è sulla programmazione (11,5 ore),
-coerente con lo sviluppo delle tappe del \glo{PoC}.
+dei \glo{repository} è già operativa. Ogni membro si concentra su un unico
+ruolo per l'intero \glo[Sprint]{\textit{sprint}}, con un solo Programmatore
+(11,5 ore) e un solo Verificatore (7 ore). Il peso maggiore è sulla
+programmazione, coerente con lo sviluppo delle tappe del \glo{PoC}.
 
 \subsubsubsection{Preventivo}
 La Tabella~\ref{tab:preventivo-sprint-4} riporta le ore pianificate per
@@ -1989,12 +2244,12 @@ riassume per ruolo con il relativo costo.
     \intestazione{Membro} & \intestazione{Re} & \intestazione{Am} & \intestazione{An} &
       \intestazione{Pt} & \intestazione{Pr} & \intestazione{Ve} & \intestazione{Totale} \\
     \midrule
-    \nome{biasini}    & -- & -- & -- & -- & 6,5 & --  & 6,5 \\
-    \nome{cescobolla} & -- & -- & -- & 5  & --  & --  & 5 \\
-    \nome{corro}      & -- & -- & -- & 4  & --  & 3,5 & 7,5 \\
-    \nome{guglielmo}  & 9  & -- & -- & -- & --  & --  & 9 \\
-    \nome{mazzurana}  & -- & -- & 7  & -- & --  & --  & 7 \\
-    \nome{spagnoli}   & -- & -- & -- & -- & 5   & 3,5 & 8,5 \\
+    \nome{biasini}    & -- & -- & -- & -- & 11,5 & -- & 11,5 \\
+    \nome{cescobolla} & -- & -- & -- & 5  & --   & -- & 5 \\
+    \nome{corro}      & -- & -- & -- & 4  & --   & -- & 4 \\
+    \nome{guglielmo}  & 9  & -- & -- & -- & --   & -- & 9 \\
+    \nome{mazzurana}  & -- & -- & 7  & -- & --   & -- & 7 \\
+    \nome{spagnoli}   & -- & -- & -- & -- & --   & 7  & 7 \\
     \midrule
     \textbf{Totale ore}         & 9      & -- & 7      & 9      & 11,5   & 7      & 43,5 \\
     \textbf{Costo (\texteuro)}  & 270,00 & -- & 175,00 & 225,00 & 172,50 & 105,00 & 947,50 \\
@@ -2050,7 +2305,7 @@ riassume per ruolo con il relativo costo.
 % Incollatele qui al posto della riga "Da compilare...".
 % ---------------------------------------------------------------------
 
-\subsubsubsection{Risorse rimanenti}
+\subsubsubsection{Risorse rimanenti e preventivo a finire}
 \textit{Da compilare alla chiusura dello \glo[Sprint]{\textit{sprint}}.}
 
 % ---------------------------------------------------------------------
