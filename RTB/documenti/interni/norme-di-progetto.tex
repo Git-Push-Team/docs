@@ -94,37 +94,49 @@
 	Il \textit{Piano di Progetto} definisce la pianificazione operativa ed economica del progetto. Comprende l'analisi e la gestione dei rischi, il modello di sviluppo adottato, la suddivisione temporale in \glo{sprint} con i diagrammi di Gantt, il preventivo di ore e costi, il consuntivo di ciascun periodo con il preventivo a finire e la retrospettiva delle criticità emerse.
 	
 	\subsubsubsection{Piano di Qualifica}
-	Il \textit{Piano di Qualifica} stabilisce gli obiettivi di qualità di processo e di prodotto secondo lo standard ISO/IEC 9126, definendo metriche, soglie accettabili e ottimali, metodologie e tracciamento dei test. Include il \textit{Cruscotto di valutazione della qualità}, aggiornato alla chiusura di ogni sprint per monitorare l'andamento delle misurazioni e guidare le azioni correttive.
+	Il \textit{Piano di Qualifica} stabilisce gli obiettivi di qualità di processo e di prodotto secondo gli \glo[Standard]{standard} \glo{ISO/IEC 12207} e ISO/IEC 25010, definendo metriche, soglie accettabili e ottimali, metodologie e tracciamento dei \glo{test}. Include il \textit{Cruscotto di valutazione della qualità}, aggiornato alla chiusura di ogni sprint per monitorare l'andamento delle misurazioni e guidare le azioni correttive.
 	
 	\subsection{Sviluppo}
-	Il processo di Sviluppo disciplina le attività tecniche di progettazione, codifica, verifica automatica e integrazione del software, a partire dal \glo{PoC} fino al rilascio dell'\glo{MVP}. In coerenza con lo standard ISO/IEC 12207, il gruppo si occupa dei soli processi primari di Fornitura e Sviluppo, definendo procedure operative concrete per garantire uniformità nel codice prodotto.
+	Il processo di Sviluppo disciplina le attività tecniche di analisi dei requisiti, progettazione, codifica, verifica automatica e integrazione del \glo{software}, a partire dal \glo{PoC} fino al rilascio dell'\glo{MVP}. In coerenza con lo standard ISO/IEC 12207, il gruppo si occupa dei soli processi primari di Fornitura e Sviluppo, definendo procedure operative concrete per garantire uniformità nella specifica e nel codice prodotto.
 	
 	\subsubsection{Attività previste}
 	Le attività operative che compongono il processo di Sviluppo sono:
 	\begin{itemize}
+		\item \textbf{Analisi dei requisiti:} raccolta, formalizzazione, codifica e tracciamento dei casi d'uso e dei requisiti concordati con la \glo{proponente};
 		\item \textbf{Progettazione e gestione dei contratti:} definizione dell'architettura, dei confini tra moduli e del contratto delle interfacce verso i servizi esterni;
-		\item \textbf{Codifica e gestione delle dipendenze:} implementazione delle funzionalità secondo le convenzioni del framework adottato e fissaggio delle versioni delle librerie;
-		\item \textbf{Verifica automatica:} esecuzione sistematica dei test in locale e nell'integrazione continua;
+		\item \textbf{Codifica, stile e gestione delle dipendenze:} implementazione delle funzionalità secondo le convenzioni del linguaggio, controllo statico con \texttt{RuboCop} e fissaggio delle versioni delle librerie;
+		\item \textbf{Verifica automatica:} esecuzione sistematica dei test in locale e nell'\glo{integrazione continua};
 		\item \textbf{Integrazione sul repository:} consegna incrementale delle modifiche tramite \glo{branch} dedicati e \glo{pull request} verificate.
+	\end{itemize}
+	
+	\subsubsection{Analisi dei Requisiti}
+	L'\textbf{Analista} redige e aggiorna l'\textit{Analisi dei Requisiti} in modo incrementale, recependo i chiarimenti emersi negli incontri con la proponente. L'attività segue queste procedure operative:
+	\begin{itemize}
+		\item \textbf{Codifica e struttura dei casi d'uso:} ogni \glo{caso d'uso} rappresenta un obiettivo dell'\glo{attore} ed è identificato dal codice \texttt{UCn} (numerazione progressiva nel documento). I sottocasi \texttt{UCn.m} si introducono solo per azioni o gruppi di informazioni distinti che originano propri requisiti. Ogni caso d'uso è descritto da una scheda standard (descrizione, attore principale e secondari, precondizioni, postcondizioni, scenario principale, scenari alternativi numerati dal passo di origine come \texttt{3a}, relazioni \textit{include}, \textit{extend} con condizione e generalizzazione, requisiti derivati) e da un diagramma \glo{UML}~2;
+		\item \textbf{Codifica e classificazione dei requisiti:} ogni \glo{requisito} ha un codice univoco con prefisso \texttt{RF}, \texttt{RQ}, \texttt{RP} o \texttt{RV} seguito da un numero progressivo stabile (\texttt{RF-nn}, \texttt{RQ-nn}, \texttt{RP-nn}, \texttt{RV-nn}). Il numero \textbf{non viene mai riassegnato}: in caso di eliminazione, il codice resta ritirato ed è riportato in un elenco dei requisiti eliminati con la motivazione. I quattro prefissi indicano la tipologia: \textbf{RF} (funzionale), \textbf{RQ} (di qualità), \textbf{RP} (prestazionale) e \textbf{RV} (di vincolo). La priorità (\textit{obbligatorio}, \textit{desiderabile}, \textit{facoltativo}) è separata dal codice così da poter evolvere senza alterarlo. Per ogni requisito è inoltre indicato il metodo di verifica previsto: \textbf{T} (test), \textbf{A} (analisi), \textbf{I} (ispezione) o \textbf{D} (dimostrazione);
+		\item \textbf{Regole di scrittura:} ogni requisito deve essere atomico (esprimere una sola proprietà verificabile), non ambiguo, misurabile (con limiti numerici espliciti quando applicabile) e privo di vincoli implementativi non richiesti dal capitolato o dalla proponente. Se un requisito racchiude più comportamenti distinti, va scomposto in codici separati;
+		\item \textbf{Tracciamento:} ogni requisito è collegato alle proprie fonti di origine: requisiti di business del capitolato (\texttt{RB-nn}), criteri di accettazione (\texttt{CA-nn}), verbali esterni, riscontri scritti della proponente o proposte interne. Le tabelle di tracciamento bidirezionale (fonti, casi d'uso e requisiti) sono aggiornate a ogni revisione per accertare che ogni fonte sia coperta e che nessun requisito sia privo di origine.
 	\end{itemize}
 	
 	\subsubsection{Progettazione, architettura e contratti}
 	Per lo sviluppo del \glo{PoC} il gruppo adotta le seguenti procedure architetturali, ratificate nel verbale interno del 2026-12-07:
 	\begin{itemize}
 		\item \textbf{Contratto \glo{API} di Eggon:} fa fede il contratto fornito dalla proponente. La \textit{collection} viene copiata identica nella cartella \texttt{contratto-api/eggon/} del repository di codice e i test utilizzano direttamente i suoi esempi e i suoi schemi per verificare la conformità;
-		\item \textbf{Isolamento verso NEXUM:} l'applicazione comunica con NEXUM esclusivamente attraverso la porta \texttt{Nexum::Gateway}, che dispone di due adattatori intercambiabili: un adattatore simulato basato su tabelle con prefisso \texttt{sim\_} (per sviluppo e test isolati) e un adattatore HTTP verso le API reali di Eggon;
+		\item \textbf{Isolamento verso NEXUM:} l'applicazione comunica con NEXUM esclusivamente attraverso la porta \texttt{Nexum::Gateway}, secondo l'\glo{architettura a porte e adattatori}. La porta dispone di due adattatori intercambiabili: un adattatore simulato basato su tabelle con prefisso \texttt{sim\_} (per sviluppo e test isolati) e un adattatore HTTP verso le API reali di Eggon;
 		\item \textbf{Iniezione delle dipendenze:} ogni classe riceve le proprie dipendenze nel costruttore, con valori predefiniti centralizzati nelle fabbriche in \texttt{config/initializers/}, unico punto dell'applicazione in cui compaiono gli adattatori concreti;
-		\item \textbf{Strategia \glo{RAG} e archiviazione vettoriale:} i vettori degli \textit{embedding} risiedono in PostgreSQL tramite l'estensione \texttt{pgvector}, interrogata da \glo{Ruby on Rails} mediante la gemma \texttt{neighbor};
-		\item \textbf{Server \glo{MCP}:} il server basato sulla gemma \texttt{mcp} non conserva sessioni (\textit{stateless}), viene invocato nello stesso processo dell'applicazione, ricava l'identità del dipendente esclusivamente da un token interno firmato di breve durata e non esegue operazioni di scrittura su NEXUM;
+		\item \textbf{Strategia \glo{RAG} e archiviazione vettoriale:} i vettori degli \textit{embedding} risiedono in \glo{PostgreSQL} tramite l'estensione \glo{pgvector}, interrogata da \glo{Ruby on Rails} mediante la gemma \texttt{neighbor};
+		\item \textbf{Server \glo{MCP}:} il server basato sulla gemma \texttt{mcp} non conserva sessioni (\textit{stateless}), viene invocato nello stesso processo dell'applicazione, ricava l'identità del dipendente esclusivamente da un \glo{token} interno firmato di breve durata e non esegue operazioni di scrittura su NEXUM;
 		\item \textbf{Idempotenza delle operazioni:} per evitare duplicazioni negli inserimenti, la chiave di idempotenza viene generata alla conferma della richiesta da parte dell'utente, salvata nel database prima di invocare il servizio esterno e riutilizzata identica a ogni eventuale tentativo di ripetizione.
 	\end{itemize}
 	
-	\subsubsection{Codifica, verifica automatica e dipendenze}
+	\subsubsection{Codifica, stile, verifica automatica e dipendenze}
 	Durante la scrittura del codice ogni programmatore segue queste procedure:
 	\begin{itemize}
-		\item \textbf{Sviluppo guidato dai test (TDD):} le funzionalità vengono sviluppate con approccio \textit{Test-Driven Development} utilizzando \texttt{Minitest}, scrivendo i test prima dell'implementazione;
-		\item \textbf{Prove di contratto e isolamento di rete:} ogni porta architetturale è coperta da prove di contratto; durante i test l'accesso alla rete esterna è bloccato tramite \texttt{WebMock}, i corpi JSON sono validati rispetto agli schemi con \texttt{json\_schemer} e la copertura del codice (\glo{Code Coverage}) è misurata con \texttt{SimpleCov};
-		\item \textbf{Gestione delle dipendenze:} le versioni delle librerie scaricate da RubyGems sono fissate nel file \texttt{Gemfile.lock} e tenute sotto controllo tramite Dependabot, così che tutti gli ambienti di sviluppo e di integrazione continua eseguano esattamente gli stessi pacchetti.
+		\item \textbf{Convenzioni di stile del linguaggio:} il codice Ruby e \glo{Ruby on Rails} segue la guida di stile della comunità Ruby e le convenzioni del framework (nomi di classi e moduli in \texttt{CamelCase}, metodi, variabili e file in \texttt{snake\_case}, costanti in \texttt{MAIUSCOLO\_CON\_UNDERSCORE}, metodi brevi e focalizzati, rispetto dei confini tra dominio e adattatori);
+		\item \textbf{Analisi statica con \texttt{RuboCop} e \texttt{zeitwerk:check}:} la conformità stilistica e la qualità sintattica del codice sono controllate automaticamente tramite \texttt{RuboCop} (profilo \textit{omakase}) e la coerenza del caricamento automatico delle classi tramite \texttt{zeitwerk:check}, già integrati nella pipeline di \glo{CI} del repository \texttt{poc}. Prima di aprire una pull request lo sviluppatore esegue i controlli in locale; le violazioni segnalate vanno risolte prima dell'unione e non possono essere soppresse con direttive inline se non con motivazione esplicita approvata in revisione;
+		\item \textbf{Sviluppo guidato dai test (\glo{TDD}):} le funzionalità vengono sviluppate con approccio \textit{Test-Driven Development} utilizzando \texttt{Minitest}, scrivendo i test prima dell'implementazione;
+		\item \textbf{Prove di contratto e isolamento di rete:} ogni porta architetturale è coperta da prove di contratto. Durante i test l'accesso alla rete esterna è bloccato tramite \texttt{WebMock}, i corpi JSON sono validati rispetto agli schemi con \texttt{json\_schemer} e la copertura del codice (\glo{Code Coverage}) è misurata con \texttt{SimpleCov};
+		\item \textbf{Gestione delle dipendenze:} le versioni delle librerie scaricate da RubyGems sono fissate nel file \texttt{Gemfile.lock} e tenute sotto controllo tramite \glo{Dependabot}, così che tutti gli ambienti di sviluppo e di integrazione continua eseguano esattamente gli stessi pacchetti.
 	\end{itemize}
 	
 	\subsubsection{Integrazione sul repository di codice}
@@ -223,9 +235,10 @@
 	
 	\paragraph{Regole operative}
 	\begin{itemize}
-		\item \textbf{Esecuzione delle modifiche:} chiunque nel gruppo può proporre una modifica tramite pull request, indicando l'etichetta di versione e la riga \texttt{Descrizione:};
-		\item \textbf{Verifica:} ogni modifica con etichetta deve essere approvata da un membro diverso dall'autore, che ne diventa il verificatore. Una versione esiste soltanto se è verificata: le righe prive di verificatore, tranne quelle di approvazione, vengono segnalate dai controlli automatici;
-		\item \textbf{Approvazione:} quando il documento raggiunge un punto di maturazione adatto (ad esempio prima di essere inviato alla \glo{proponente} o al \glo{committente}), il Responsabile lo approva formalmente con le etichette descritte sopra, incrementando la versione \textit{Major};
+		\item \textbf{Esecuzione delle modifiche:} chiunque nel gruppo può proporre una modifica tramite pull request, indicando l'etichetta di versione, la riga \texttt{Descrizione:} e spuntando per intero la \textit{Checklist dell'autore};
+		\item \textbf{Verifica indipendente:} ogni modifica con etichetta deve essere approvata da un verificatore diverso dall'autore e da chi ha redatto una delle ultime due versioni del documento (\autoref{sec:verifica}). Una versione esiste soltanto se è verificata: le righe prive di verificatore, tranne quelle di approvazione, vengono segnalate dai controlli automatici;
+		\item \textbf{Approvazione indipendente:} quando il documento raggiunge un punto di maturazione adatto (ad esempio prima di essere inviato alla \glo{proponente} o al \glo{committente}), il Responsabile lo approva formalmente con le etichette descritte sopra, incrementando la versione \textit{Major}. Il Responsabile non approva un documento di cui è l'unico autore, né può cumulare i ruoli di verificatore e approvatore sulla stessa revisione;
+		\item \textbf{Completezza delle checklist:} prima dell'unione nel ramo principale devono essere spuntate tutte le voci della checklist dell'autore e della checklist del verificatore; il Verificatore ne accerta la completezza prima di concedere l'approvazione e procedere al merge;
 		\item \textbf{Correzione del registro:} una riga già scritta può essere corretta modificando il file \texttt{.registro.tex} con una pull request priva di etichetta, che non genera una nuova versione.
 	\end{itemize}
 
@@ -247,9 +260,125 @@
 	\end{itemize}
 	
 	\subsection{Gestione della configurazione}
+	Il processo di Gestione della configurazione disciplina l'identificazione, il controllo delle modifiche e la tracciabilità di tutti gli \glo[Artefatto]{artefatti} prodotti dal gruppo nei repository GitHub, garantendo integrità e riproducibilità a ogni consegna.
+	
 	\subsubsection{Identificazione}
+	Sono sottoposti a controllo di configurazione tutti gli elementi che determinano il prodotto e il processo del gruppo:
+	\begin{itemize}
+		\item \textbf{Repository \texttt{docs}:} sorgenti \LaTeX{} di documenti e verbali, file di registro (\texttt{.registro.tex}), allegati grafici, classe \texttt{gpt.cls}, modelli in \texttt{template/}, script in \texttt{scripts/}, configurazioni \texttt{.github/} e manuale \texttt{GUIDA.md}. Sono esclusi dal tracciamento Git i file temporanei di compilazione (\texttt{build/}, \texttt{site/}), ignorati tramite \texttt{.gitignore};
+		\item \textbf{Repository \texttt{poc} (e codice prodotto):} codice sorgente Rails, migrazioni del database, suite di test, contratto API in \texttt{contratto-api/eggon/}, file \texttt{Gemfile} e \texttt{Gemfile.lock}, file Docker e configurazioni della pipeline CI. Sono esclusi chiavi segrete, file \texttt{.env} locali e dati riservati;
+		\item \textbf{Repository \texttt{.github}:} file di pianificazione \texttt{pianificazione.toml}, script di gestione e workflow condivisi.
+	\end{itemize}
+	Ogni elemento è identificato in modo univoco mediante convenzioni di nomenclatura e marcatura:
+	\begin{itemize}
+		\item \textbf{Nomi dei file documentali:} organizzati per milestone (\texttt{Candidatura/}, \texttt{RTB/}, \texttt{PB/}), categoria (\texttt{documenti/}, \texttt{verbali/}, \texttt{diapositive/}) e destinazione (\texttt{interni/}, \texttt{esterni/}). I documenti adottano nomi descrittivi in minuscolo separati da trattino (es. \texttt{norme-di-progetto.tex}), i verbali lo schema \texttt{VI-AAAA-MM-GG.tex} o \texttt{VE-AAAA-MM-GG.tex} (con suffisso \texttt{-firmato.pdf} tutto minuscolo per le copie controfirmate dalla proponente, coerente con \texttt{.gitignore}) e i diari di bordo lo schema \texttt{DDB-AAAA-MM-GG.pdf};
+		\item \textbf{Nomi dei \glo[Branch]{branch}:} ogni ramo operativo è creato a partire da \texttt{main} aggiornato e segue la convenzione \texttt{<prefisso>/<numero-issue>-<descrizione-breve>} in minuscolo e priva di spazi, usando il prefisso appropriato al repository e al tipo di lavoro (\texttt{doc/} per la documentazione, \texttt{poc/} per il prototipo, \texttt{feat/} e \texttt{fix/} per funzionalità e correzioni; ad esempio \texttt{doc/201-norme-di-progetto}, \texttt{poc/24-adattatore-bedrock}, \texttt{fix/18-validazione-token});
+		\item \textbf{\glo[Baseline]{Baseline} e \textit{tag}:} ogni consegna ufficiale del progetto corrisponde a una baseline congelata sul ramo \texttt{main} tramite un \textit{tag} Git con prefisso di milestone (\texttt{candidatura-v1}, \texttt{rtb-v1}, \texttt{pb-v1} ed eventuali iterazioni successive). La creazione del tag attiva automaticamente il workflow di rilascio che genera la \textit{GitHub Release} con i PDF della consegna.
+	\end{itemize}
+	
 	\subsubsection{Controllo}
+	Ogni cambiamento a un elemento sotto configurazione segue un flusso formale e controllato:
+	\begin{enumerate}
+		\item \textbf{Richiesta di modifica:} la necessità di creare o modificare un artefatto è aperta come \glo{issue} nel repository di pertinenza e inserita nel GitHub Project con ruolo, stima e sprint di riferimento;
+		\item \textbf{Isolamento sul ramo:} il ramo principale \texttt{main} è protetto da scritture dirette. L'incaricato lavora esclusivamente su un branch dedicato e salva progressivamente le modifiche con \textit{commit} atomici e descrittivi;
+		\item \textbf{Revisione e approvazione:} al termine apre una \glo{pull request} collegata alla issue (\texttt{Closes \#N}). L'unione in \texttt{main} è consentita solo quando la pipeline CI è verde, il Verificatore ha controllato che le checklist di autore e verificatore siano completamente spuntate e un Verificatore indipendente ha concesso l'approvazione esplicita (\textit{Approve});
+		\item \textbf{Variazione di una baseline:} un documento già approvato (\texttt{1.0.0}, \texttt{2.0.0}\dots) o una consegna già marcata da un tag non vengono mai sovrascritti. Ogni modifica successiva passa da una nuova issue e da una nuova pull request verificata; l'emissione di una nuova versione \textit{Major} richiede l'approvazione del Responsabile secondo le regole di indipendenza (\autoref{sec:versionamento});
+		\item \textbf{Pulizia dei rami:} i branch già uniti in \texttt{main} devono essere eliminati dopo il merge (attivando la cancellazione automatica nelle impostazioni del repository GitHub o rimuovendoli manualmente) per mantenere ordinato il repository.
+	\end{enumerate}
+	
 	\subsubsection{Registrazione}
+	Lo stato corrente e la storia di ogni elemento di configurazione sono registrati automaticamente su più livelli sincronizzati:
+	\begin{itemize}
+		\item la cronologia Git conserva autori, date, messaggi di commit, pull request e tag di baseline;
+		\item i file \texttt{.registro.tex} affiancati ai documenti riportano tutte le versioni verificate e approvate con collegamento alla relativa pull request (\texttt{\% PR \#N});
+		\item il GitHub Project e il cruscotto di monitoraggio tracciano lo stato delle issue e il collegamento tra attività e modifiche;
+		\item le \textit{GitHub Releases} e il sito della documentazione conservano l'archivio immutabile delle consegne ufficiali.
+	\end{itemize}
+	
+	\subsection{Accertamento della qualità}\label{sec:qualita}
+	Il processo di Accertamento della qualità garantisce in modo oggettivo che i prodotti e i processi del gruppo soddisfino gli standard e le soglie stabilite nel \textit{Piano di Qualifica}, in aderenza agli standard \glo{ISO/IEC 12207} (processi) e ISO/IEC 25010 (qualità di prodotto).
+	
+	\subsubsection{Responsabilità e frequenza di misurazione}
+	Le attività di misurazione sono ripartite secondo competenze precise:
+	\begin{itemize}
+		\item il \textbf{Verificatore} raccoglie e controlla le metriche di qualità della documentazione e del codice (leggibilità, copertura dei test, difetti, esiti delle verifiche);
+		\item il \textbf{Responsabile} elabora le metriche di processo e di fornitura (\glo[Earned Value Management (EVM)]{EVM}, avanzamento rispetto agli obiettivi, efficienza oraria e preventivo a finire) a partire dal cruscotto e dal \textit{Piano di Progetto};
+		\item l'\textbf{Amministratore} mantiene funzionanti gli strumenti di misura automatica integrati nella CI (\glo{LanguageTool}, \texttt{SimpleCov}, \texttt{RuboCop} e script del cruscotto).
+	\end{itemize}
+	Le misurazioni avvengono su tre cadenze:
+	\begin{enumerate}
+		\item \textbf{Continua (a ogni pull request):} compilazione \LaTeX{}, controlli formali e \glo{indice di Gulpease} sul repository \texttt{docs}; esecuzione della suite \texttt{Minitest}, copertura del codice con \texttt{SimpleCov} e analisi statica con \texttt{RuboCop} sul repository \texttt{poc};
+		\item \textbf{Giornaliera:} rigenerazione notturna del cruscotto di monitoraggio con aggiornamento degli indicatori operativi e delle anomalie di rendicontazione;
+		\item \textbf{Di chiusura sprint:} consolidamento di tutte le metriche nel \textit{Cruscotto di valutazione della qualità} del \textit{Piano di Qualifica}, corredate da grafici di andamento rispetto alle soglie e da commento critico.
+	\end{enumerate}
+	
+	\subsubsection{Gestione delle non conformità e valori sotto soglia}
+	Quando una metrica scende al di sotto della soglia di accettabilità definita nel \textit{Piano di Qualifica}, il gruppo applica questa procedura:
+	\begin{enumerate}
+		\item chi rileva lo scostamento (Verificatore o Responsabile) evidenzia la non conformità nel cruscotto del \textit{Piano di Qualifica} e la porta all'attenzione del gruppo nella riunione interna;
+		\item il gruppo individua la causa radice, definisce un'azione correttiva concreta e apre una \glo{issue} dedicata con un singolo incaricato e una scadenza;
+		\item l'azione viene registrata nella tabella delle azioni di miglioramento del \textit{Piano di Qualifica} (riportando problema, azione, incaricato, scadenza, numero di issue ed esito);
+		\item alla misurazione dello sprint successivo il Verificatore controlla l'efficacia dell'intervento: l'azione è chiusa solo quando la metrica rientra almeno nella soglia accettabile.
+	\end{enumerate}
+	
+	\subsection{Verifica}\label{sec:verifica}
+	Il processo di \glo{Verifica} accerta che ogni artefatto prodotto durante il ciclo di vita (documenti, codice, configurazioni) sia corretto, coerente e privo di difetti rispetto alle norme e alle specifiche di riferimento.
+	
+	\subsubsection{Tecniche di analisi statica: \textit{walkthrough} e \textit{inspection}}
+	Per l'\glo{analisi statica} di documenti e codice il gruppo impiega due tecniche complementari, scegliendole in base alla maturità dell'artefatto:
+	\begin{itemize}
+		\item \textbf{\textit{Walkthrough}:} lettura critica e non vincolata dell'intero artefatto, finalizzata a individuare lacune logiche, incongruenze strutturali o fraintendimenti. Si applica alle \textbf{prime stesure} di nuovi documenti, a sezioni architetturali o concettuali appena introdotte e a nuovi moduli di codice non ancora consolidati;
+		\item \textbf{\textit{Inspection}:} esame sistematico guidato da liste di controllo (\textit{checklist}) mirate a errori noti e requisiti di conformità. Si applica a tutte le \textbf{revisioni successive}, prima di ogni approvazione di baseline (\texttt{1.0.0}, \texttt{2.0.0}\dots), nelle revisioni pre-consegna (RTB e PB) e nelle \glo[Code review]{code review} affiancate ai controlli automatici di \texttt{RuboCop} e \glo{LanguageTool}.
+	\end{itemize}
+	
+	\subsubsection{Analisi dinamica}
+	Per il software l'\glo{analisi dinamica} consiste nell'esecuzione sistematica dei test automatici secondo il modello a V, come dettagliato nel \textit{Piano di Qualifica}:
+	\begin{itemize}
+		\item \textbf{\glo[Test di unità]{Test di unità}} e \textbf{prove di contratto} scritti in approccio \glo{TDD} con \texttt{Minitest}, con rete isolata tramite \texttt{WebMock} e validazione degli schemi tramite \texttt{json\_schemer};
+		\item \textbf{\glo[Test di integrazione]{Test di integrazione}} sulle interfacce e sugli adattatori definiti nell'architettura;
+		\item \textbf{\glo[Test di sistema]{Test di sistema}} tracciati sui requisiti dell'\textit{Analisi dei Requisiti} (a partire dai requisiti obbligatori) e \textbf{\glo[Test di accettazione]{test di accettazione}} derivati dai criteri del capitolato.
+	\end{itemize}
+	
+	\subsubsection{Liste di controllo per artefatto}
+	Ogni verifica in pull request segue la checklist integrata nel modello di PR, integrata dai seguenti controlli specifici per tipologia di artefatto:
+	\begin{itemize}
+		\item \textbf{Controlli comuni di documentazione:} percorso corretto, assenza di PDF caricati manualmente, compilazione CI verde, lettura integrale del PDF di anteprima, coerenza dei contenuti con gli altri documenti, esame delle segnalazioni di \textit{Analisi dei testi}, marcatura \texttt{\textbackslash glo\{\}} per i nuovi termini, correttezza di etichetta e \texttt{Descrizione:} nel commento del registro;
+		\item \textbf{Verbali:} presenza di data, orario, presenti e assenti, ordine del giorno, decisioni numerate e azioni con singolo incaricato (evitando assegnazioni generiche a «tutti»), scadenza esplicita e issue collegata;
+		\item \textbf{Analisi dei Requisiti:} stabilità e unicità dei codici \texttt{RF}, \texttt{RQ}, \texttt{RP} e \texttt{RV}, requisiti atomici e verificabili con valori numerici espliciti, coerenza dei diagrammi \glo{UML} e completezza delle tabelle di tracciamento;
+		\item \textbf{Piano di Progetto:} corrispondenza esatta di obiettivi, ruoli e ore con \texttt{pianificazione.toml}, rispetto della regola di un solo ruolo per persona per sprint, presenza del preventivo a finire (EAC/ETC) e collegamento tra criticità e rischi;
+		\item \textbf{Piano di Qualifica:} aggiornamento del cruscotto allo sprint concluso, grafici con soglie e commento, tabella delle azioni con incaricato, scadenza e issue, allineamento di soglie e strumenti a quelli effettivamente in uso;
+		\item \textbf{Norme di Progetto:} stile procedurale ed esecutivo, assenza di sezioni vuote e piena coerenza tra le norme scritte e le pratiche reali nei repository;
+		\item \textbf{Codice (\texttt{poc}):} esito verde di \texttt{Minitest} e \texttt{RuboCop} in CI, rispetto dell'iniezione delle dipendenze e delle porte architetturali, presenza di prove di contratto e assenza di alterazioni indebite a test approvati o soglie.
+	\end{itemize}
+	
+	\subsubsection{Procedura di correzione e indipendenza della verifica}
+	La verifica segue rigorose regole di separazione dei ruoli per prevenire conflitti di interesse:
+	\begin{itemize}
+		\item \textbf{Chi corregge:} il Verificatore non modifica direttamente il testo o il codice oggetto di revisione. Quando rileva difetti, li documenta con commenti puntuali nella pull request e imposta la revisione su \textit{Request changes}. Le correzioni sono eseguite esclusivamente dall'autore sullo stesso branch, che richiede poi una nuova verifica;
+		\item \textbf{Indipendenza del verificatore:} non può verificare una pull request chi ne è autore o co-autore, né chi ha redatto o co-redatto una delle ultime due versioni dello stesso documento o modulo;
+		\item \textbf{Indipendenza dell'approvazione:} il Responsabile non approva un documento di cui è l'unico autore e non può svolgere al tempo stesso il ruolo di verificatore e di approvatore sulla medesima revisione;
+		\item \textbf{Checklist bloccante:} tutte le voci della checklist dell'autore e della checklist del verificatore devono essere spuntate prima dell'unione. Poiché il controllo non è imposto automaticamente da GitHub, spetta al Verificatore accertarne la completezza prima di approvare e unire la pull request in \texttt{main}.
+	\end{itemize}
+	
+	\subsection{Validazione}\label{sec:validazione}
+	Il processo di \glo{Validazione} accerta che gli artefatti e il prodotto software soddisfino pienamente le aspettative della \glo{proponente} (Eggon S.r.l.) e i criteri di accettazione stabiliti dal capitolato C2.
+	
+	\subsubsection{Attori e prove di validazione}
+	La validazione coinvolge il gruppo (Responsabile, Analista e Verificatore) e i referenti aziendali di Eggon S.r.l., e si svolge progressivamente lungo le milestone del progetto:
+	\begin{itemize}
+		\item \textbf{Validazione dei requisiti e delle soglie (RTB):} esame congiunto con Eggon dell'\textit{Analisi dei Requisiti} (casi d'uso, perimetro dell'MVP, priorità) e delle soglie di accuratezza ed efficienza definite nel \textit{Piano di Qualifica};
+		\item \textbf{Validazione tecnologica (\glo{PoC} / RTB):} dimostrazione operativa del prototipo eseguibile sugli scenari e sugli esperimenti concordati (integrazione con le API di NEXUM, modelli su \glo{Amazon Bedrock}, recupero documentale e server \glo{MCP});
+		\item \textbf{Validazione del prodotto finale (\glo{MVP} / PB):} esecuzione dei \glo[Test di accettazione]{test di accettazione} derivati dai criteri del capitolato e dimostrazione end-to-end davanti alla proponente, a valle del superamento dei \glo[Test di sistema]{test di sistema} sui requisiti obbligatori.
+	\end{itemize}
+	
+	\subsubsection{Registrazione dell'accettazione}
+	Ogni attività di validazione con Eggon è formalizzata mediante questa procedura:
+	\begin{enumerate}
+		\item gli esiti della dimostrazione o del riesame, gli accordi raggiunti e le eventuali modifiche richieste sono trascritti nel verbale esterno dell'incontro (\texttt{VE-AAAA-MM-GG.tex});
+		\item dopo la verifica interna e l'approvazione (\texttt{1.0.0}), il PDF del verbale è inviato ai referenti di Eggon S.r.l.\ per la firma di accettazione;
+		\item la copia controfirmata viene archiviata nel repository accanto al sorgente con il suffisso \texttt{-firmato.pdf} (tutto minuscolo) e costituisce l'evidenza formale dell'accettazione da parte della proponente;
+		\item eventuali riserve o richieste di modifica emerse in sede di validazione vengono tradotte in issue tracciate nel GitHub Project con incaricato e scadenza.
+	\end{enumerate}
 	
 	% GESTIONE DEI PROCESSI (ALESSIO)
 	\section{Processi Organizzativi}
@@ -268,7 +397,12 @@
 	\end{itemize}
 	
 	\subsubsection{Ruoli di progetto}
-	Al fine di garantire una formazione trasversalmente completa e una distribuzione equa dei carichi, ogni componente del gruppo ricoprirà a rotazione i sei ruoli previsti dal \glo{Way of Working}. Ciascun ruolo è caratterizzato da precise responsabilità e mansioni operative, fondamentali per la buona riuscita del progetto. L'assegnazione avverrà all'inizio di ogni \glo{sprint} e rifletterà le esigenze specifiche di quella particolare fase di sviluppo.
+	Al fine di garantire una formazione trasversalmente completa e una distribuzione equa dei carichi, ogni componente del gruppo ricoprirà a rotazione i sei ruoli previsti dal \glo{Way of Working}. Ciascun ruolo è caratterizzato da precise responsabilità e mansioni operative, fondamentali per la buona riuscita del progetto. La rotazione segue tre regole vincolanti:
+	\begin{itemize}
+		\item \textbf{Un solo ruolo per sprint:} ciascun membro ricopre un solo ruolo all'interno dello stesso \glo{sprint} (di durata bisettimanale); non è ammesso l'accumulo di due ruoli contemporanei nello stesso periodo;
+		\item \textbf{Copertura completa:} sull'intero arco del progetto ogni componente ricopre tutti e sei i ruoli fino al raggiungimento delle ore individuali preventivate nella \textit{Dichiarazione di Impegni} (92 ore a testa);
+		\item \textbf{Tracciabilità della rotazione:} l'assegnazione dei ruoli per ogni sprint è definita in anticipo in \texttt{pianificazione.toml} e riportata identica nel \textit{Piano di Progetto}.
+	\end{itemize}
 	
 	\paragraph{Responsabile}
 	Questa figura detiene il coordinamento esecutivo del gruppo, assicurandosi che tutte le mansioni convergano verso gli obiettivi prefissati. Stabilisce le scadenze, orchestra le fasi di lavoro e funge da portavoce ufficiale nei confronti della \glo{proponente}. È suo onere, inoltre, anticipare e mitigare eventuali rischi che potrebbero compromettere il progetto.
@@ -278,7 +412,7 @@
 		\item Aggiornare costantemente il \textit{Piano di Progetto};
 		\item Garantire la redazione dei Verbali formali degli incontri interni ed esterni, scrivendoli personalmente o affidandoli a un altro membro del gruppo;
 		\item Distribuire il carico di lavoro tramite l'assegnazione delle \glo{issue};
-		\item Indire le riunioni, coordinare i lavori e gestire i diari di bordo.
+		\item Indire le riunioni, coordinare i lavori, gestire i diari di bordo e promuovere almeno una macrorevisione trasversale per sprint per verificare l'allineamento tra documenti, pianificazione e norme.
 	\end{itemize}
 	
 	\paragraph{Amministratore}
@@ -330,17 +464,17 @@
 	Il consumo delle ore e dei costi deve rimanere allineato al preventivo di 552 ore e 11.250,00\,\texteuro{} stabilito nel \textit{Piano di Progetto}. Per questo ogni attività svolta all'interno di uno \glo{sprint} è tracciata mediante una \glo{issue} sul GitHub Project del gruppo, e ogni ora di lavoro è registrata su quella issue. La rendicontazione è verificabile perché si registra l'intervallo di tempo in cui il lavoro è stato svolto, e non soltanto la sua durata.
 	
 	\paragraph{Pianificazione}
-	All'apertura di ciascuno sprint il Responsabile aggiorna il file \texttt{pianificazione.toml} nel repository \texttt{.github}. Nel file registra le date di inizio e fine, la fase di riferimento (\glo{RTB} o \glo{PB}), gli obiettivi (eventualmente collegati alle issue che li realizzano) e i ruoli assegnati con le ore preventivate. Per ciascun obiettivo è possibile indicare un intervallo interno allo sprint tramite i campi facoltativi \texttt{dal} e \texttt{al}; se omessi, l'obiettivo copre l'intera durata del periodo. Nel medesimo file sono inoltre definiti le principali scadenze di progetto (sezione \texttt{[scadenze]}) e l'incontro settimanale ricorrente con la proponente (sezione \texttt{[gantt]}). Sull'intero progetto, le ore di ogni membro per ruolo coincidono con il preventivo della \textit{Dichiarazione di Impegni}. Si tratta di 92 ore a testa: 9 da Responsabile, 12 da Amministratore, 13 da Analista, 17 da Progettista, 22 da Programmatore e 19 da Verificatore. Il file si modifica soltanto tramite \glo{pull request}, sottoposta alle prove automatiche che verificano anche la validità delle date e dell'incontro settimanale.
+	All'apertura di ciascuno sprint il Responsabile aggiorna il file \texttt{pianificazione.toml} nel repository \texttt{.github}. Nel file registra le date di inizio e fine, la fase di riferimento (\glo{RTB} o \glo{PB}), gli obiettivi (eventualmente collegati alle issue che li realizzano) e i ruoli assegnati con le ore preventivate. Tale elenco costituisce l'\textbf{unica lista ufficiale di obiettivi} dello sprint: viene copiato identico nel \textit{Piano di Progetto} e i suoi esiti sono utilizzati coerentemente dal \textit{Piano di Qualifica} e dai verbali interni. Per ciascun obiettivo è possibile indicare un intervallo interno allo sprint tramite i campi facoltativi \texttt{dal} e \texttt{al}; se omessi, l'obiettivo copre l'intera durata del periodo. Nel medesimo file sono inoltre definiti le principali scadenze di progetto (sezione \texttt{[scadenze]}) e l'incontro ricorrente con la proponente (sezione \texttt{[gantt]}). Sull'intero progetto, le ore di ogni membro per ruolo coincidono con il preventivo della \textit{Dichiarazione di Impegni}. Si tratta di 92 ore a testa: 9 da Responsabile, 12 da Amministratore, 13 da Analista, 17 da Progettista, 22 da Programmatore e 19 da Verificatore. Il file si modifica soltanto tramite \glo{pull request}, sottoposta alle prove automatiche che verificano anche la validità delle date e dell'incontro ricorrente.
 	
 	\paragraph{Registrazione delle ore}
-	Al termine di ogni blocco di lavoro, ciascun membro scrive un commento sulla issue su cui ha lavorato con il comando \texttt{/ore}, seguito dall'intervallo di inizio e fine; il sistema ne calcola la durata. La sintassi è la seguente:
+	Al termine di ogni blocco di lavoro, ciascun membro scrive un commento sulla issue su cui ha lavorato con il comando \texttt{/ore}, seguito obbligatoriamente dall'intervallo di inizio e fine; il sistema ne calcola la durata. La sintassi è la seguente:
 	\begin{itemize}
-		\item \texttt{/ore 14:00-16:30}: lavoro dalle 14:00 alle 16:30 (2,5 ore), attribuito al ruolo pianificato per il membro nello sprint in corso (se ne ha più d'uno, quello con più ore preventivate);
+		\item \texttt{/ore 14:00-16:30}: lavoro dalle 14:00 alle 16:30 (2,5 ore), attribuito al ruolo pianificato per il membro nello sprint in corso;
 		\item \texttt{/ore 9-11 verificatore}: il ruolo, se indicato, sostituisce quello predefinito;
 		\item \texttt{/ore 21:00-22:30 analista 2026-11-05}: la data, nel \glo{formato ISO}, si indica quando il lavoro è stato svolto in un giorno diverso da quello del commento;
 		\item \texttt{/ore 23:30-00:30}: un intervallo a cavallo della mezzanotte viene attribuito al giorno in cui è iniziato.
 	\end{itemize}
-	Un commento può contenere più righe \texttt{/ore}, una per ogni blocco di lavoro, e ogni comando ammette al massimo 12 ore. Per compatibilità con le registrazioni già effettuate resta valida la forma con la sola durata (ad esempio \texttt{/ore 1,5}), che però non permette alcun controllo sull'orario ed è quindi da evitare.
+	Un commento può contenere più righe \texttt{/ore}, una per ogni blocco di lavoro, e ogni comando ammette al massimo 12 ore. La sintassi con la sola durata (ad esempio \texttt{/ore 1,5}) è conservata unicamente per retrocompatibilità con le registrazioni storiche ed è \textbf{deprecata}: tutte le nuove registrazioni devono indicare l'intervallo orario completo, in modo uniforme in tutti i repository e nei rispettivi file di guida.
 	
 	Si applicano inoltre le seguenti regole:
 	\begin{itemize}
@@ -396,10 +530,10 @@
 	Come precedentemente descritto, le riunioni interne vengono svolte in remoto via Discord, preferito per la facilità di organizzazione e la maggiore integrazione con gli impegni e le necessità dei singoli membri del team, anche per la distanza geografica presente tra i componenti.
 	Vengono svolte:
 	\begin{itemize}
-		\item Una riunione \textbf{interna} a cadenza settimanale ogni mercoledì alle ore 18:00 (spostata dal lunedì inizialmente previsto in fase di avvio), subito a seguito dell'incontro settimanale esterno con l'azienda proponente.
-		\item Riunioni \textbf{straordinarie} qualora si ritenesse necessario un ulteriore incontro causato da difficoltà critiche o necessità di lavoro collaborativo per moli di lavoro straordinarie.
+		\item Una riunione \textbf{interna} ordinaria a cadenza settimanale, tenuta di norma il \textbf{lunedì} in fascia pomeridiana o serale (con orario confermato tramite WhatsApp in base agli impegni accademici dei membri), per coordinare l'avanzamento settimanale, riesaminare le attività aperte e gestire l'avvio o la chiusura dello sprint.
+		\item Riunioni \textbf{straordinarie} qualora si ritenesse necessario un ulteriore incontro causato da difficoltà critiche, allineamenti post-incontro con la proponente o necessità di lavoro collaborativo per moli di lavoro straordinarie.
 	\end{itemize}
-	Nel caso delle riunioni straordinarie, la data e l'ora vengono discusse su WhatsApp e adattate in base alle esigenze dei membri. Le riunioni settimanali non vedono rimodulazione di data se non in casi straordinari dati da impegni improrogabili di due o più membri del team.
+	Nel caso di variazioni di orario o di riunioni straordinarie, la data e l'ora vengono concordate su WhatsApp in base alla disponibilità dei membri.
 	\paragraph{Comunicazioni Esterne}
 	Per le comunicazioni asincrone con l'azienda proponente Eggon S.r.l.\ e con il committente, il gruppo adotta i seguenti canali:
 	\begin{itemize}
@@ -407,7 +541,7 @@
 		\item \textbf{Telegram}: è stato creato un gruppo Telegram condiviso con i referenti di Eggon S.r.l.\ dedicato alle comunicazioni veloci e al chiarimento di dubbi rapidi risolvibili in velocità senza attendere l'incontro periodico.
 	\end{itemize}
 	\paragraph{Riunioni Esterne con Proponente e Committente}
-	Gli incontri con l'azienda proponente Eggon S.r.l.\ si svolgono in forma telematica una volta a settimana, ogni mercoledì dalle ore 17:00 alle ore 18:00. Al termine dell'incontro esterno (ore 18:00), il gruppo prosegue direttamente con la propria riunione interna settimanale per fare il punto su quanto emerso e ripartire i compiti operativi.
+	Gli incontri con l'azienda proponente Eggon S.r.l.\ si svolgono in forma telematica, di norma il mercoledì alle ore 17:00. Dopo una fase iniziale di analisi a cadenza settimanale, gli incontri passano progressivamente a \textbf{cadenza bisettimanale} (una volta per sprint), salvo ulteriori appuntamenti straordinari concordati su Telegram o via e-mail in presenza di avanzamenti o quesiti tecnici che richiedano confronto diretto.
 	\paragraph{Pianificazione degli Impegni}
 	Per semplificare la pianificazione degli impegni dei singoli membri del team, per incontri straordinari e non, si utilizzano principalmente dei sondaggi su WhatsApp di volta in volta per definire orari consoni con gli impegni dei singoli membri. In fase di valutazione l'utilizzo di un calendario condiviso (Es. Google Calendar dell'account del team) ove esplicitare formalmente gli impegni settimanali dei vari membri.
 	
@@ -499,7 +633,7 @@
 		\item \textbf{Ambiente containerizzato:} file Docker e configurazione per avviare applicazione e database in modo uniforme su tutte le macchine, con inizializzazione automatica del database all'avvio del container;
 		\item \texttt{contratto-api/eggon/}: copia integrale della \textit{collection} \glo{API} fornita da Eggon, con esempi e schemi usati dalle prove di contratto;
 		\item \texttt{config/initializers/}: fabbriche centralizzate per l'iniezione delle dipendenze e la selezione degli adattatori concreti;
-		\item \texttt{.github/}: modelli per \glo{issue} e \glo{pull request}, workflow di integrazione continua (esecuzione automatica dei test e controlli) e configurazione di Dependabot per gli aggiornamenti delle dipendenze.
+		\item \texttt{.github/}: modelli per \glo{issue} e \glo{pull request}, workflow di integrazione continua (esecuzione automatica di \texttt{RuboCop}, \texttt{zeitwerk:check} e della suite \texttt{Minitest} con soglie \texttt{SimpleCov}) e configurazione di \glo{Dependabot} per gli aggiornamenti delle dipendenze.
 	\end{itemize}
 	
 	\paragraph{Integrazione continua}
@@ -733,6 +867,8 @@
 		Database relazionale esteso con \texttt{pgvector} per l'archiviazione dei vettori della strategia \glo{RAG}, interrogati da Rails tramite la gemma \texttt{neighbor}.
 		\item[\glo{Bruno}] (\url{https://www.usebruno.com/}) \hfill \\
 		Strumento per descrivere, versionare e verificare la \textit{collection} delle \glo{API} di Eggon e il relativo simulatore.
+		\item[\texttt{RuboCop} e \texttt{zeitwerk:check}] (\url{https://rubocop.org/}) \hfill \\
+		Analizzatore statico per codice Ruby e Rails (profilo \textit{omakase}) e controllo del caricamento delle classi, eseguiti automaticamente nella pipeline di \glo{CI} del repository \texttt{poc} per assicurare aderenza allo stile e integrità strutturale.
 		\item[\texttt{Minitest}, \texttt{WebMock}, \texttt{json\_schemer} e \texttt{SimpleCov}] \hfill \\
 		Suite di verifica automatica del codice: \texttt{Minitest} per i test in approccio TDD e le prove di contratto, \texttt{WebMock} per bloccare la rete esterna durante i test, \texttt{json\_schemer} per validare i corpi JSON sugli schemi del contratto e \texttt{SimpleCov} per misurare la copertura del codice.
 		\item[Gemma \texttt{mcp}] \hfill \\
@@ -790,6 +926,7 @@
 		\item L'adozione di un nuovo strumento, o l'abbandono di uno esistente, è
 		una decisione del gruppo: viene presa in riunione e registrata nel
 		verbale.
+		\item In caso di fallimenti transitori della pipeline di \glo{CI} del repository \texttt{poc} dovuti a limiti di scaricamento anonimo (\textit{rate-limit}) di Docker Hub sui runner condivisi di GitHub Actions durante l'avvio del contenitore PostgreSQL, si rilanciano i job falliti (\textit{Re-run failed jobs}); qualora il problema diventi ricorrente, l'Amministratore configura credenziali autenticate di Docker Hub nei segreti del repository e nel workflow \texttt{ci.yml}.
 	\end{itemize}
 	
 	% ---------------------------------------------------------------------
@@ -851,8 +988,7 @@
 	\subsubsection{Valutazione del processo}
 	Il gruppo lavora per \glo{sprint} di due settimane, che coincidono con il
 	periodo di rotazione dei ruoli. La valutazione dei processi avviene nella
-	\textbf{retrospettiva}, un punto fisso della riunione interna che chiude
-	ogni sprint, prima del cambio dei ruoli. Durante la retrospettiva ciascun
+	\textbf{\glo[Retrospettiva]{retrospettiva}}, un punto fisso della riunione interna svolta in chiusura dello sprint oppure all'avvio dello sprint successivo, così da disporre dei dati consuntivi definitivi del cruscotto senza vincolare rigidamente l'incontro all'istante del cambio dei ruoli. Durante la retrospettiva ciascun
 	membro risponde a tre domande:
 	\begin{itemize}
 		\item \textbf{che cosa ha funzionato}, e va quindi mantenuto;
@@ -873,6 +1009,8 @@
 		\item i valori degli indicatori operativi del cruscotto e delle metriche di
 		processo definite nel Piano di Qualifica, quando disponibili.
 	\end{itemize}
+	
+	A supporto della valutazione periodica, almeno una volta per sprint il Responsabile coordina una \textbf{macrorevisione trasversale} di conformità e coerenza tra documenti, pianificazione e repository (anche avvalendosi degli strumenti agentici disciplinati in \autoref{sec:uso-agenti}, alimentati con i contesti aggiornati di progetto), in modo da individuare disallineamenti e trasformarli in azioni correttive tracciate prima della consegna delle milestone.
 	
 	Oltre alla retrospettiva, sono occasioni di valutazione i riscontri esterni:
 	le osservazioni del committente (ad esempio in sede di aggiudicazione e alle
@@ -951,9 +1089,66 @@
 			automaticamente i diagrammi di Gantt in \LaTeX{} (\texttt{pgfgantt})
 			in \texttt{.github-private/tabelle/} a partire da \texttt{pianificazione.toml}.
 			Il workflow \textit{Prove} valida inoltre date e giorno dell'incontro.\\
+			\addlinespace
+			2026-12-16 &
+			Negli sprint 2--4 erano stati assegnati due ruoli contemporanei ad alcuni membri del gruppo, in contrasto con il regolamento e con la \textit{Dichiarazione di Impegni}. &
+			Revisione di \texttt{pianificazione.toml} dallo sprint 4 fino a fine progetto per garantire un solo ruolo per persona per sprint (lasciando invariati i totali individuali) e formalizzazione della regola nelle Norme. \\
+			\addlinespace
+			2026-12-17 &
+			Dalla verifica interna di conformità pre-RTB sono emersi conflitti di interesse nella verifica e approvazione, pull request unite con checklist incompleta, sezioni mancanti nelle Norme e uso non regolato degli agenti AI. &
+			Introduzione delle regole di indipendenza sulle ultime due versioni, verifica obbligatoria della checklist prima del merge, completamento dei processi di supporto e formalizzazione del governo dello sviluppo assistito da agenti con sensori deterministici in CI. \\
 			\bottomrule
 		\end{tabularx}
 		
 	\end{table}
+	
+	% ---------------------------------------------------------------------
+	
+	\subsection{Formazione}
+	Il processo di Formazione assicura che tutti i membri del gruppo acquisiscano le competenze tecniche e metodologiche necessarie per svolgere i diversi ruoli a rotazione (strumenti di documentazione e controllo versione, framework \glo{Ruby on Rails}, \glo{Docker}, servizi \glo{AWS} Bedrock, \glo{RAG} e \glo{MCP}).
+	
+	Le attività di formazione seguono questa procedura:
+	\begin{itemize}
+		\item \textbf{Pianificazione:} all'introduzione di una nuova tecnologia o di un nuovo processo, il gruppo individua i fabbisogni formativi in riunione e apre una issue dedicata allo studio quando l'attività è parte degli obiettivi dello sprint;
+		\item \textbf{Apprendimento e sperimentazione:} ciascun membro studia la documentazione ufficiale e, per le tecnologie applicative, convalida la comprensione tramite gli esperimenti tracciati nel repository \texttt{poc};
+		\item \textbf{Condivisione:} le conoscenze acquisite vengono condivise nella riunione interna successiva e consolidate nel manuale \texttt{GUIDA.md}, nei file di istruzioni del repository o nelle presenti Norme.
+	\end{itemize}
+	
+	% ---------------------------------------------------------------------
+	
+	\subsection{Uso di strumenti di intelligenza artificiale e agenti}\label{sec:uso-agenti}
+	Il gruppo impiega strumenti di intelligenza artificiale generativa e agenti di codifica come parte integrante del proprio flusso di sviluppo del \glo{PoC} e di revisione della documentazione. Poiché un agente genera codice e testo più rapidamente di quanto una persona riesca a rileggerlo, il carico critico si sposta sulla specifica e sulla verifica: il suo impiego è quindi governato da regole esplicite di contesto, controllo deterministico, responsabilità e tracciabilità.
+	
+	\subsubsection{Strumenti ammessi e compiti affidati}
+	Lo strumento principale adottato per lo sviluppo del codice nel repository \texttt{poc} è \textit{Claude Code}, affiancato da assistenti AI impiegati dal gruppo per la diagnosi tecnica e le verifiche trasversali di coerenza sulla documentazione. L'uso avviene nel rispetto della riservatezza dei materiali della proponente: nessun documento aziendale riservato o credenziale di accesso può essere pubblicato nei repository o inserito in strumenti non autorizzati. I file di configurazione locale degli agenti (\texttt{.claude/settings.local.json} e \texttt{CLAUDE.local.md}) sono esclusi dal tracciamento tramite \texttt{.gitignore}.
+	
+	In coerenza con il piano a tappe del \glo{PoC}, gli agenti sono impiegati operativamente per:
+	\begin{itemize}
+		\item scrivere il codice applicativo, le migrazioni, gli adattatori e i test automatici del \glo{PoC} sulla base delle specifiche, dei requisiti e delle mappe di contesto predisposte dal gruppo;
+		\item supportare il debug, l'analisi dei log di errore e l'esecuzione degli esperimenti tecnici;
+		\item assistere la revisione linguistica, il controllo di coerenza tra documenti e le macrorevisioni periodiche di conformità.
+	\end{itemize}
+	Restano di competenza \textbf{esclusivamente umana} le decisioni architetturali, la definizione e negoziazione dei requisiti con Eggon, la stesura delle mappe e dei vincoli di contesto, la valutazione critica degli esperimenti, la verifica formale e l'approvazione finale di codice e documenti.
+	
+	\subsubsection{Governo del contesto e sensori deterministici}
+	Per evitare derive architetturali o regressioni introdotte dagli agenti, il repository \texttt{poc} adotta un impianto di vincoli e controlli automatici condivisi:
+	\begin{itemize}
+		\item \textbf{Mappe e contesto progressivo:} il file \texttt{CLAUDE.md} funge da indice breve verso \texttt{AGENTS.md} e verso le mappe \texttt{AGENTS.md} presenti nelle singole cartelle (tra cui \texttt{concierge/}, \texttt{concierge/app/llm/}, \texttt{concierge/app/mcp/}, \texttt{concierge/app/nexum/}, \texttt{concierge/app/trace/} e \texttt{concierge/test/}), affiancate da \texttt{docs/piano-tappe.md}. Le mappe dichiarano esplicitamente i vincoli non negoziabili (architettura a porte e adattatori, gestione dell'identità, scritture solo previa conferma, esclusione dei segreti);
+		\item \textbf{Sensori deterministici e blocco duro in CI:} ogni modifica prodotta con agenti deve superare la pipeline \texttt{.github/workflows/ci.yml}, che esegue \texttt{bin/rubocop} (profilo \textit{omakase}), \texttt{bin/rails zeitwerk:check} e la suite \texttt{Minitest} con \texttt{WebMock} a rete bloccata, incluse le prove di contratto (\texttt{concierge/test/nexum/contract/}, \texttt{concierge/test/llm/contract/}) e le soglie minime di copertura con \texttt{SimpleCov} (80\% delle istruzioni e 70\% dei rami in CI);
+		\item \textbf{Verifica delle mappe stesse:} il test dedicato \texttt{concierge/test/foundations/agents\_maps\_test.rb} controlla automaticamente la forma, i collegamenti e i comandi citati nelle mappe per gli agenti.
+	\end{itemize}
+	
+	\subsubsection{Responsabilità e dichiarazione d'uso}
+	La responsabilità tecnica, qualitativa e formale di qualsiasi artefatto prodotto ricade \textbf{interamente sul membro del gruppo} che propone la modifica e sul Verificatore che la approva. Nessun membro può presentare una pull request contenente codice o testo generato da un agente senza averlo compreso, controllato ed eseguito personalmente.
+	
+	L'impiego di un agente in un'attività significativa (implementazione di moduli del \glo{PoC}, schede di esperimenti, revisioni strutturali) è dichiarato in modo trasparente nella descrizione della pull request, nella scheda dell'esperimento o nei messaggi di \textit{commit}, distinguendo sempre il contributo dello strumento dal responsabile umano.
+	
+	\subsubsection{Rendicontazione oraria e salvaguardia della verifica}
+	Per garantire l'attendibilità dei costi e l'integrità dei controlli si applicano le seguenti regole vincolanti:
+	\begin{itemize}
+		\item \textbf{Registrazione con \texttt{/ore}:} il comando \texttt{/ore} registra esclusivamente il tempo di lavoro effettivo svolto dal membro umano (analisi del problema, preparazione del contesto e dei \glo[Prompt]{prompt}, guida dell'agente, lettura critica del codice prodotto, debug, esecuzione dei test e verifica). Non viene conteggiato il tempo di elaborazione autonoma della macchina in assenza di lavoro attivo della persona;
+		\item \textbf{Divieto di alterazione di test e soglie:} è severamente vietato consentire a un agente di modificare, indebolire o rimuovere test già approvati, prove di contratto, regole di \texttt{RuboCop} o soglie di qualità del \textit{Piano di Qualifica} (inclusi i limiti di copertura \texttt{SimpleCov}) per forzare l'esito positivo della pipeline. Ogni variazione a test o soglie deve essere decisa e motivata da un membro del gruppo e approvata da un Verificatore indipendente;
+		\item \textbf{Controllo del carico di verifica:} chi impiega agenti mantiene le pull request piccole, focalizzate su un solo argomento e accompagnate dalle prove eseguite, così che il Verificatore possa ispezionare effettivamente tutte le modifiche.
+	\end{itemize}
 	
 \end{document}
