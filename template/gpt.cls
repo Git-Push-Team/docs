@@ -551,9 +551,12 @@
   {\sffamily\normalsize\bfseries\color{gptaccento}}
   {\thesubsubsection}{0.7em}{}
 \titlespacing*{\section}{0pt}{1.6em}{0.9em}
-% evita titoli isolati in fondo alla pagina
+% evita titoli isolati in fondo alla pagina. Per le sezioni si usa \Needspace
+% (maiuscolo): con \needspace, quando una tabella delle decisioni o delle
+% azioni seguiva il titolo, la sua intestazione restava stampata da sola
+% sopra il titolo, in una pagina nuova (VE-2026-11-18, VI-2026-12-07).
 \AtBeginDocument{%
-  \preto\section{\par\needspace{14\baselineskip}}%
+  \preto\section{\par\Needspace{14\baselineskip}}%
   \preto\subsection{\par\needspace{6\baselineskip}}}
 \titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
 \titlespacing*{\subsubsection}{0pt}{1em}{0.2em}
