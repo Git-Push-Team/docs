@@ -27,13 +27,13 @@
 \subsection{Consuntivo e retrospettiva dello sprint 3}
 Il gruppo ha esaminato i dati consuntivi dello sprint 3 (2026-11-30 -- 2026-12-13), presentati anche nel Diario di Bordo del 14 dicembre 2026. Nel periodo sono state chiuse tutte le 26 attività aperte, con un consumo di 67,12 ore sulle 69 pianificate (97\,\%, scarto di $-1{,}88$ ore).
 
-L'esito degli obiettivi dello sprint 3, allineato integralmente al \textit{Piano di Progetto}, è il seguente:
+L'esito degli obiettivi dello sprint 3, da riportare nel \textit{Piano di Progetto} (\texttt{docs\#189}), è il seguente:
 \begin{itemize}
   \item \textbf{Studio delle tecnologie:} \textit{raggiunto}. Completato lo studio comune di \glo{Ruby on Rails}, \glo{Bruno}, \glo{RubyLLM}, servizi \glo{AWS}, \glo{PostgreSQL} con \glo{pgvector} e \glo{MCP}; avviato il \glo{repository} \texttt{poc} con \glo{Docker}, \glo{CI}, \glo{Dependabot}, fondamenta Rails e contratto \glo{API} di Eggon per le prove automatiche.
   \item \textbf{Definizione del PoC:} \textit{raggiunto}. Definita l'\glo{architettura a porte e adattatori} del PoC (\glo{orchestratore} centrale, porta \texttt{Nexum::Gateway}, adattatore simulato e server MCP in lettura), ratificata il 2026-12-07 e confermata da Eggon il 2026-12-09 senza modifiche strutturali.
   \item \textbf{Piano di Progetto:} \textit{raggiunto}. Aggiunti consuntivo e retrospettiva dello sprint 2 e pianificazione dello sprint 3, con allineamento delle ore e dei costi al file di pianificazione del gruppo.
   \item \textbf{Piano di Qualifica:} \textit{raggiunto}. Concluso l'aggiornamento dopo l'incontro del 2026-11-25 (versione 0.2.0) e inserite le metriche dello sprint 2 (versione 0.3.0); il 2026-12-09 Eggon ha confermato le soglie di accuratezza, efficienza e sicurezza.
-  \item \textbf{Analisi dei Requisiti:} \textit{raggiunto in parte}. Allineati casi d'uso e \glo[Requisito]{requisiti} alle API e ai riscontri del proponente (versione 0.3.0); i nuovi chiarimenti operativi emersi il 2026-12-09 e la revisione secondo lo standard ISO/IEC/IEEE 29148:2018 vengono rimandati allo sprint 4 (\texttt{docs\#193}).
+  \item \textbf{Analisi dei Requisiti:} \textit{raggiunto}. Allineati casi d'uso e \glo[Requisito]{requisiti} alle API e ai riscontri del proponente (versione 0.3.0); i nuovi chiarimenti operativi emersi il 2026-12-09 verranno integrati nello sprint 4 (\texttt{docs\#193}).
   \item \textbf{Norme di Progetto:} \textit{raggiunto}. Aggiornati i ruoli di Responsabile e Amministratore (versione 0.5.0) e aggiunta la sezione Sviluppo con il \glo{Way of Working} del PoC e l'infrastruttura del repository \texttt{poc} (versione 0.6.0).
   \item \textbf{Verifica:} \textit{raggiunto}. Documenti, verbali e contributi sul repository \texttt{poc} sono stati verificati prima dell'unione.
 \end{itemize}
@@ -58,20 +58,20 @@ Nella riunione odierna il gruppo ha preso atto dei risultati senza ratificare an
 \subsection{Pianificazione dello sprint 4 e assegnazione dei ruoli}
 Lo sprint 4 copre il periodo dal 2026-12-14 al 2026-12-27; in considerazione delle festività natalizie il monte ore complessivo è ridotto a 43,5 ore. Le attività si concentrano sullo sviluppo delle prime tappe del PoC (T3, T5 e T4, in quest'ordine di priorità) e sull'aggiornamento dei documenti \glo{RTB} (\textit{Piano di Progetto}, \textit{Piano di Qualifica}, \textit{Analisi dei Requisiti} e verbale di apertura sprint).
 
-In coerenza con la revisione della pianificazione volta a garantire un solo ruolo per persona in ogni sprint (\texttt{pianificazione.toml} e \textit{Piano di Progetto}), la ripartizione dei ruoli per lo sprint 4 è la seguente:
+La ripartizione dei ruoli per lo sprint 4, riportata in \texttt{pianificazione.toml}, è la seguente:
 \begin{itemize}
   \item \textbf{Responsabile:} \nome{guglielmo} (9 ore);
   \item \textbf{Analista:} \nome{mazzurana} (7 ore);
   \item \textbf{Progettista:} \nome{cescobolla} (5 ore), \nome{corro} (4 ore);
-  \item \textbf{Programmatore:} \nome{biasini} (11,5 ore);
-  \item \textbf{Verificatore:} \nome{spagnoli} (7 ore).
+  \item \textbf{Programmatore:} \nome{biasini} (6,5 ore), \nome{spagnoli} (5 ore);
+  \item \textbf{Verificatore:} \nome{corro} (3,5 ore), \nome{spagnoli} (3,5 ore).
 \end{itemize}
 Per questo periodo non è previsto il ruolo di Amministratore poiché l'infrastruttura dei repository è già operativa.
 
 \section{Decisioni}
 \begin{decisioni}
-  \decisione{Approvazione del consuntivo dello sprint 3 (67,12 ore su 69, 26 attività chiuse) e dell'esito degli obiettivi in forma identica al \textit{Piano di Progetto}.}
-  \decisione{Rinvio allo sprint 4 dell'integrazione nell'\textit{Analisi dei Requisiti} dei chiarimenti dell'incontro del 2026-12-09 e della revisione secondo ISO/IEC/IEEE 29148:2018 (\texttt{docs\#193}).}
+  \decisione{Approvazione del consuntivo dello sprint 3 (67,12 ore su 69, 26 attività chiuse) e dell'esito degli obiettivi, da riportare nel \textit{Piano di Progetto} (\texttt{docs\#189}).}
+  \decisione{Rinvio allo sprint 4 dell'integrazione nell'\textit{Analisi dei Requisiti} dei chiarimenti dell'incontro del 2026-12-09 (\texttt{docs\#193}).}
   \decisione{Avvio dello sviluppo del PoC nello sprint 4 seguendo l'ordine di priorità delle tappe T3 (modelli ed embedding), T5 (server MCP in lettura) e T4 (conoscenza, porzioni citabili e strategie full e RAG), mantenendo il prototipo leggero.}
   \decisione{Presa d'atto del rendiconto dei tre esperimenti preliminari (\texttt{poc\#14}) e rinvio della ratifica formale delle scelte tecnologiche e dei modelli alla prossima riunione interna.}
 \end{decisioni}
@@ -79,21 +79,32 @@ Per questo periodo non è previsto il ruolo di Amministratore poiché l'infrastr
 \section{Azioni da intraprendere}
 \begin{azioni}
   \azione[docs\#192]{Stesura del verbale interno della riunione del 2026-12-14.}{corro}{15/12/2026}
-  \azione[.github\#10]{Aggiornamento di \texttt{pianificazione.toml} con obiettivi, ruoli singoli e scadenze.}{guglielmo}{15/12/2026}
-  \azione[docs\#189]{Aggiornamento del \textit{Piano di Progetto} con consuntivo dello sprint 3 e pianificazione dello sprint 4.}{guglielmo}{17/12/2026}
+  \azione[.github\#10]{Aggiornamento di \texttt{pianificazione.toml} con obiettivi e scadenze.}{guglielmo}{15/12/2026}
+  \azione[docs\#189]{Aggiornamento del \textit{Piano di Progetto} con consuntivo dello sprint 3 e pianificazione dello sprint 4.}{mazzurana}{17/12/2026}
   \azione[docs\#191]{Aggiornamento del \textit{Piano di Qualifica} con le metriche e il cruscotto dello sprint 3.}{cescobolla}{18/12/2026}
-  \azione[docs\#193]{Aggiornamento dell'\textit{Analisi dei Requisiti} con i chiarimenti del 2026-12-09 e revisione ISO/IEC/IEEE 29148:2018.}{mazzurana}{20/12/2026}
+  \azione[docs\#193]{Aggiornamento dell'\textit{Analisi dei Requisiti} con i chiarimenti del 2026-12-09.}{mazzurana}{20/12/2026}
   \azione[poc\#23, poc\#24]{Realizzazione della tappa T3 del PoC: porte verso il modello e adattatori RubyLLM configurabili.}{biasini}{16/12/2026}
   \azione[poc\#25--28]{Realizzazione della tappa T5 del PoC: server MCP in lettura con identità sicura.}{biasini}{21/12/2026}
   \azione[poc\#29--32]{Realizzazione della tappa T4 del PoC: gestione conoscenza, porzioni citabili e strategie full e RAG.}{biasini}{27/12/2026}
   \azione[poc\#33]{Pianificazione degli sprint successivi e preparazione della presentazione del PoC.}{guglielmo}{27/12/2026}
   \azione[poc\#23--32]{Azione di miglioramento: mantenere il PoC leggero e mirato alla verifica tecnica, evitando complessità da prodotto finale.}{biasini,cescobolla}{27/12/2026}
-  \azione[docs\#200]{Azione di miglioramento: riallineare i documenti RTB rispetto a PoC, API e \texttt{pianificazione.toml} (rischio RO8).}{guglielmo,mazzurana}{27/12/2026}
-  \azione[docs\#201]{Azione di miglioramento: completare e aggiornare le \textit{Norme di Progetto} con le sezioni mancanti e le correzioni pre-RTB.}{corro}{27/12/2026}
-  \azione[docs\#200]{Azione di miglioramento: sanare le anomalie del cruscotto (ore mancanti e intervalli sovrapposti) prima della chiusura dello sprint.}{guglielmo}{27/12/2026}
+  \azione{Azione di miglioramento: riallineare i documenti RTB rispetto a PoC, API e \texttt{pianificazione.toml} (rischio RO8).}{guglielmo,mazzurana}{27/12/2026}
+  \azione{Azione di miglioramento: sanare le anomalie del cruscotto (ore mancanti e intervalli sovrapposti) prima della chiusura dello sprint.}{guglielmo}{27/12/2026}
 \end{azioni}
 
 \section{Prossima riunione}
 La prossima riunione interna si terrà su Discord nella settimana successiva (data e orario da confermare su WhatsApp) per monitorare l'avanzamento delle tappe T3, T5 e T4 del PoC, verificare la chiusura delle azioni di riallineamento dei documenti RTB e ratificare formalmente le decisioni sui tre esperimenti preliminari.
+
+\section{Aggiornamenti successivi alla riunione}
+\begin{nota}[Revisioni del 16 e 17 dicembre]
+Le revisioni seguenti sono state fatte dal Responsabile dopo la riunione, il 2026-12-16 e il 2026-12-17, in seguito a un controllo di conformità dei documenti RTB (\texttt{docs\#200}). Non fanno parte delle decisioni del 14 dicembre: sono riportate qui per tracciabilità e verranno ratificate nella prossima riunione interna.
+\begin{itemize}
+  \item \textbf{Ruoli dello sprint 4.} Per rispettare la regola di un solo ruolo per persona alla volta, il 2026-12-16 la ripartizione è stata rivista a monte ore invariato (43,5 ore, stesse ore per ruolo): \nome{corro} resta Progettista (4 ore), \nome{spagnoli} diventa solo Verificatore (7 ore) e \nome{biasini} copre tutte le ore di Programmatore (11,5 ore). Gli altri ruoli non cambiano.
+  \item \textbf{Esito dell'\textit{Analisi dei Requisiti} nello sprint 3.} Nel \textit{Piano di Progetto} l'obiettivo è stato riclassificato da \textit{raggiunto} a \textit{raggiunto in parte}, perché il controllo ha trovato problemi ancora aperti: requisiti da dividere, valori mancanti e codici assenti senza spiegazione. Le correzioni sono state aggiunte a \texttt{docs\#193}.
+  \item \textbf{Norme di Progetto.} Aperta \texttt{docs\#201}, assegnata a \nome{corro}, per le sezioni mancanti e le correzioni pre-RTB; comprende il completamento delle \textit{Norme di Progetto} emerso in retrospettiva.
+  \item \textbf{Correzioni minori e liste di controllo.} Aperta \texttt{docs\#204}, assegnata a \nome{corro}, per le correzioni minori ai verbali e al \textit{Piano di Progetto}; aggiornate le liste di controllo di \texttt{docs\#191} e \texttt{docs\#193}.
+  \item \textbf{Pianificazione.} Il 2026-12-17 è stato aggiunto allo sprint 4 l'obiettivo «Azioni correttive e allineamento documentale» (\texttt{docs\#193}, \texttt{docs\#201}, \texttt{docs\#204}), dal 2026-12-16 al 2026-12-20.
+\end{itemize}
+\end{nota}
 
 \end{document}
