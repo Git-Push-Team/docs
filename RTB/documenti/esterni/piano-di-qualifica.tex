@@ -1,4 +1,5 @@
 \documentclass[documento]{gpt}
+\usepackage{tikz}
 
 \titolo{Piano di qualifica}
 \capitolato{C2 -- NEXUM Concierge}
@@ -20,7 +21,7 @@ Il presente documento, denominato \textit{Piano di Qualifica}, formalizza le str
 
 In particolare, il documento persegue i seguenti obiettivi:
 \begin{itemize}
-    \item \textbf{Definire gli obiettivi di qualità:} fissare target qualitativi quantitativi e misurabili sia per i processi di ciclo di vita sia per il \glo{software}, assumendo come quadri normativi gli \glo[Standard]{standard} \glo[ISO/IEC 12207]{ISO/IEC 12207:1995} e \glo{ISO/IEC 9126};
+    \item \textbf{Definire gli obiettivi di qualità:} fissare target qualitativi quantitativi e misurabili sia per i processi di ciclo di vita sia per il \glo{software}, assumendo come quadri normativi gli \glo[Standard]{standard} \glo[ISO/IEC 12207]{ISO/IEC 12207:1995} e \glo[ISO/IEC 25010]{ISO/IEC 25010:2011};
     \item \textbf{Identificare le metriche di misurazione:} selezionare un insieme esaustivo di indicatori oggettivi, stabilendo per ciascuno le relative soglie di accettabilità e ottimalità;
     \item \textbf{Inquadrare le metodologie di verifica e \glo{validazione}:} descrivere le procedure di \glo{analisi statica} e \glo[Analisi dinamica]{dinamica} (testing), stabilendo la tassonomia e il tracciamento dei \glo[Test di sistema]{test di sistema} e di \glo[Test di accettazione]{accettazione};
     \item \textbf{Predisporre il monitoraggio continuo:} strutturare il \textit{Cruscotto di valutazione della qualità}, all'interno del quale verranno rendicontati e commentati criticamente i valori consuntivi al termine di ciascun periodo di avanzamento (\glo[Sprint]{\textit{sprint}}).
@@ -50,11 +51,11 @@ Al fine di prevenire ambiguità semantiche e garantire uniformità lessicale tra
 \subsubsection{Riferimenti informativi}
 \begin{itemize}
     \item \textbf{Standard ISO/IEC 12207:1995:} \textit{Information Technology -- Software Life Cycle Processes};
-    \item \textbf{Standard ISO/IEC 9126:2001:} \textit{Software Engineering -- Product Quality};
+    \item \textbf{Standard ISO/IEC 25010:2011:} \textit{Systems and software engineering -- Systems and software Quality Requirements and Evaluation (SQuaRE) -- System and software quality models};
     \item \textbf{Glossario -- Git Push Team:} documento interno;
     \item \textbf{Piano di Progetto -- Git Push Team:} documento esterno;
     \item \textbf{Analisi dei Requisiti -- Git Push Team:} documento esterno;
-    \item \textbf{Verbali esterni -- Git Push Team:} verbali degli incontri con Eggon del 2026-11-11, del 2026-11-18 e del 2026-11-25.
+    \item \textbf{Verbali esterni -- Git Push Team:} verbali degli incontri con Eggon del 2026-11-11, del 2026-11-18, del 2026-11-25 e del 2026-12-09.
 \end{itemize}
 
 
@@ -97,13 +98,15 @@ MPC-ETC  & Estimate to Complete (ETC)     & $\le 105\%$ di (BAC $-$ AC) & $\le \
 \begin{itemize}
     \item \textbf{PV}: costo preventivato degli \glo[Sprint]{\textit{sprint}} conclusi, come riportato nei preventivi del \textit{Piano di Progetto};
     \item \textbf{AC}: costo effettivo degli \glo[Sprint]{\textit{sprint}} conclusi, ricavato dalle ore registrate e riportato nei consuntivi del \textit{Piano di Progetto};
-    \item \textbf{EV}: valore del lavoro effettivamente completato. Per ogni \glo[Sprint]{\textit{sprint}} concluso si moltiplica il suo PV per la quota di obiettivi raggiunti, secondo l'esito riportato nella retrospettiva dello \glo[Sprint]{\textit{sprint}} nel \textit{Piano di Progetto}; l'EV è la somma di questi valori;
+    \item \textbf{EV}: valore del lavoro effettivamente completato. Ogni obiettivo di uno \glo[Sprint]{\textit{sprint}} vale una quota del suo PV, pari al PV diviso per il numero di obiettivi fissati. La quota si accredita quando l'obiettivo risulta raggiunto secondo la retrospettiva nel \textit{Piano di Progetto}, anche se ciò avviene in uno \glo[Sprint]{\textit{sprint}} successivo. Un obiettivo raggiunto solo in parte non vale nulla finché non viene completato. L'EV è la somma delle quote accreditate;
     \item \textbf{CV} $= \text{EV} - \text{AC}$, espressa in percentuale come $\text{CV} / \text{EV}$: un valore negativo indica una spesa superiore al valore prodotto;
     \item \textbf{SV} $= \text{EV} - \text{PV}$, espressa in percentuale come $\text{SV} / \text{PV}$: un valore negativo indica un ritardo rispetto alla pianificazione;
     \item \textbf{CPI} $= \text{EV} / \text{AC}$ e \textbf{SPI} $= \text{EV} / \text{PV}$: un valore inferiore a 1 indica rispettivamente un costo superiore al previsto e un ritardo;
     \item \textbf{EAC} $= \text{BAC} / \text{CPI}$: stima del costo totale a fine progetto, mantenendo l'efficienza fin qui osservata;
     \item \textbf{ETC} $= \text{EAC} - \text{AC}$: stima di quanto resta da spendere, da confrontare con il budget residuo (BAC $-$ AC).
 \end{itemize}
+
+\noindent Fino allo \glo[Sprint]{\textit{sprint}} 3 gli obiettivi sono quelli elencati nel \textit{Piano di Progetto} (8, 6 e 7 voci), più dettagliati di quelli del file di pianificazione \texttt{pianificazione.toml} (4, 3 e 9); dallo \glo[Sprint]{\textit{sprint}} 4 i due elenchi coincidono.
 
 \subsubsection{Sviluppo}
 Misura la stabilità e la convergenza dei \glo[Requisito]{requisiti} concordati con Eggon durante l'avanzamento dell'analisi.
@@ -120,7 +123,7 @@ MPC-RSI  & Requirements Stability Index (RSI) & $\ge 75\%$         & $100\%$ \\
 \end{tabularx}
 \end{table}
 
-\noindent Definizione: $\text{RSI} = 1 - \dfrac{\text{requisiti aggiunti} + \text{modificati} + \text{rimossi}}{\text{requisiti totali all'inizio dello \textit{sprint}}}$, calcolato per ogni \glo[Sprint]{\textit{sprint}}. La misurazione inizia dopo l'approvazione della prima versione dell'\textit{Analisi dei Requisiti}.
+\noindent Definizione: $\text{RSI} = 1 - \dfrac{\text{requisiti aggiunti} + \text{modificati} + \text{rimossi}}{\text{requisiti nella versione di partenza}}$, calcolato per ogni \glo[Sprint]{\textit{sprint}} confrontando i requisiti dell'ultima versione dell'\textit{Analisi dei Requisiti} nello \glo[Sprint]{\textit{sprint}} con quelli dell'ultima versione dello \glo[Sprint]{\textit{sprint}} precedente. Un requisito è modificato se ne cambiano il testo o la classe (obbligatorio, desiderabile o facoltativo). Nello \glo[Sprint]{\textit{sprint}} in cui l'\textit{Analisi dei Requisiti} entra nel \glo{repository}, la versione di partenza è la sua prima stesura.
 
 \subsection{Processi di supporto}
 
@@ -213,20 +216,20 @@ MPC-SCA  & \glo[Issue]{\textit{Issue}} chiuse entro la scadenza & $\ge 80\%$ & $
 \begin{itemize}
     \item \textbf{MPC-PRI}: rischi verificatisi nello \glo[Sprint]{\textit{sprint}} che non erano tra i rischi attesi del \textit{Piano di Progetto}, sul totale dei rischi verificatisi;
     \item \textbf{MPC-EO}: $1 - \dfrac{|\text{ore effettive} - \text{ore pianificate}|}{\text{ore pianificate}}$ per lo \glo[Sprint]{\textit{sprint}}. Usa gli stessi dati dell'indicatore \texttt{M-SPRINT} delle \textit{Norme di Progetto}: uno scarto in eccesso o in difetto abbassa allo stesso modo l'efficienza;
-    \item \textbf{MPC-SCA}: \glo[Issue]{\textit{issue}} chiuse entro la data di scadenza sul totale delle \glo[Issue]{\textit{issue}} con scadenza chiuse nello \glo[Sprint]{\textit{sprint}}. Si misura a partire dallo \glo[Sprint]{\textit{sprint}} 2.
+    \item \textbf{MPC-SCA}: \glo[Issue]{\textit{issue}} chiuse entro la data di scadenza sul totale delle \glo[Issue]{\textit{issue}} con scadenza chiuse nello \glo[Sprint]{\textit{sprint}}, in tutti i \glo[Repository]{repository} del gruppo. La scadenza è quella indicata nel campo ``Scadenza'' della \glo[Issue]{\textit{issue}}. Si misura a partire dallo \glo[Sprint]{\textit{sprint}} 2.
 \end{itemize}
 Il cruscotto interno descritto nelle \textit{Norme di Progetto} calcola ogni giorno altri indicatori operativi (\texttt{M-SPRINT}, \texttt{M-BUDGET}, \texttt{M-STIME}, \texttt{M-OBIETTIVI}, \texttt{M-PIANO}). Il gruppo li usa per accorgersi in anticipo degli scostamenti; le metriche di questo documento ne riportano i valori alla chiusura di ogni \glo[Sprint]{\textit{sprint}}.
 
 
 \section{Qualità di prodotto}
-La qualità di prodotto stabilisce le caratteristiche funzionali e non funzionali attese per l'applicazione \textbf{NEXUM Concierge}, secondo lo \glo{standard} ISO/IEC 9126. Gli indicatori sono contraddistinti dal prefisso \textbf{MPD} (\textit{Metrica di Prodotto}). Le metriche di prodotto si misurano a partire dal \glo{PoC} e, in modo completo, sull'\glo{MVP}.
+La qualità di prodotto stabilisce le caratteristiche funzionali e non funzionali attese per l'applicazione \textbf{NEXUM Concierge}, secondo il modello di qualità dello \glo{standard} ISO/IEC 25010. Gli indicatori sono contraddistinti dal prefisso \textbf{MPD} (\textit{Metrica di Prodotto}). Le metriche di prodotto si misurano a partire dal \glo{PoC} e, in modo completo, sull'\glo{MVP}. Le loro soglie sono state proposte dal gruppo e confermate da Eggon nell'incontro del 2026-12-09, ad eccezione di quelle di MPD-COS, che saranno fissate con Eggon durante il \glo{PoC}.
 
-\subsection{Funzionalità}
+\subsection{Adeguatezza funzionale}
 Rappresenta la capacità del sistema di fornire le quattro capacità operative previste dal \glo{capitolato} (conoscenza aziendale, istruzioni NEXUM, lettura dati e gestione delle richieste di ferie e permessi).
 
 \begin{table}[H]
 \centering
-\caption{Metriche di prodotto -- Funzionalità}
+\caption{Metriche di prodotto -- Adeguatezza funzionale}
 \begin{tabularx}{\linewidth}{@{}lXcc@{}}
 \toprule
 \intestazione{ID} & \intestazione{Nome metrica} & \intestazione{Valore accettabile} & \intestazione{Valore ottimale} \\
@@ -240,12 +243,12 @@ MPD-ROP  & Requisiti facoltativi soddisfatti    & $\ge 0\%$              & $\ge 
 
 \noindent Definizione: percentuale dei \glo[Requisito]{requisiti} di ciascuna classe, come classificati nell'\textit{Analisi dei Requisiti}, per cui il relativo \glo[Test di sistema]{test di sistema} è superato.
 
-\subsubsection{Accuratezza delle risposte e delle operazioni}
-Il capitolato chiede di valutare separatamente il recupero delle fonti, la generazione delle risposte e l'esecuzione delle operazioni. Le metriche seguenti, corrispondenti alla sottocaratteristica \textit{accuratezza} della ISO/IEC 9126, si misurano su un insieme di documenti, domande e scenari di prova concordato con Eggon. Poiché durante l'incontro del 2026-11-25 il proponente ha indicato di non disporre di valori storici di riferimento, la tabella riporta le soglie proposte dal gruppo, da validare e tarare insieme a Eggon sui dati di prova del \glo{PoC} e dell'\glo{MVP}.
+\subsubsection{Correttezza delle risposte e delle operazioni}\label{sec:correttezza-risposte}
+Il capitolato chiede di valutare separatamente il recupero delle fonti, la generazione delle risposte e l'esecuzione delle operazioni. Le metriche seguenti, corrispondenti alla sottocaratteristica \textit{correttezza funzionale} della ISO/IEC 25010, si misurano su un insieme di documenti, domande e scenari di prova concordato con Eggon. Poiché durante l'incontro del 2026-11-25 il proponente ha indicato di non disporre di valori storici di riferimento, le soglie della tabella sono state proposte dal gruppo, confermate poi da Eggon nell'incontro del 2026-12-09. Per recupero delle fonti, correttezza delle risposte e mantenimento del contesto il margine è più ampio, perché il linguaggio naturale e il comportamento del modello introducono variabilità; dove il controllo è affidato soprattutto al codice il margine è minimo o nullo.
 
 \begin{table}[H]
 \centering
-\caption{Metriche di prodotto -- Accuratezza delle risposte e delle operazioni}
+\caption{Metriche di prodotto -- Correttezza delle risposte e delle operazioni}
 \begin{tabularx}{\linewidth}{@{}lXcc@{}}
 \toprule
 \intestazione{ID} & \intestazione{Nome metrica} & \intestazione{Valore accettabile} & \intestazione{Valore ottimale} \\
@@ -256,7 +259,6 @@ MPD-RIS  & Correttezza delle risposte           & $\ge 80\%$             & $\ge 
 MPD-CIT  & Correttezza delle citazioni          & $\ge 90\%$             & $100\%$ \\
 MPD-CAP  & Scelta corretta della capacità       & $\ge 90\%$             & $100\%$ \\
 MPD-CTX  & Mantenimento del contesto            & $\ge 80\%$             & $\ge 90\%$ \\
-MPD-DAT  & Correttezza dei dati restituiti      & $100\%$                & $100\%$ \\
 MPD-OPE  & Operazioni completate correttamente  & $\ge 95\%$             & $100\%$ \\
 \bottomrule
 \end{tabularx}
@@ -270,11 +272,10 @@ MPD-OPE  & Operazioni completate correttamente  & $\ge 95\%$             & $100\
     \item \textbf{MPD-CIT}: risposte le cui citazioni rimandano a fonti e versioni che contengono davvero l'informazione riportata;
     \item \textbf{MPD-CAP}: richieste per cui l'assistente sceglie la capacità giusta (conoscenza documentale, istruzioni NEXUM, lettura dati o operazione);
     \item \textbf{MPD-CTX}: dialoghi di più messaggi in cui le domande successive sono interpretate correttamente rispetto alle precedenti;
-    \item \textbf{MPD-DAT}: dati di ferie e permessi (richieste, stati e saldo residuo) restituiti uguali a quelli dei servizi NEXUM, reali o simulati, senza alterare conteggi o unità di misura (giorni e ore). La soglia è del 100\% perché un dato errato non è accettabile;
     \item \textbf{MPD-OPE}: richieste (ferie, permessi, malattia e straordinari) registrate o cancellate correttamente dopo la conferma, sul totale delle operazioni confermate.
 \end{itemize}
 
-\subsubsection{Sicurezza}
+\subsection{Sicurezza}
 Il capitolato pone vincoli sull'accesso ai dati e sulle operazioni: separazione tra aziende, accesso ai soli dati autorizzati, conferma prima dell'invio delle richieste, fonti documentali e messaggi che non possono modificare istruzioni, autorizzazioni o aggirare i controlli sulle regole aziendali.
 
 \begin{table}[H]
@@ -298,7 +299,34 @@ MPD-INJ  & Istruzioni ostili eseguite (fonti e messaggi) & $0$           & $0$ \
     \item \textbf{MPD-INJ}: casi di prova in cui un documento o un messaggio dell'utente contiene istruzioni che tentano di aggirare le regole o le autorizzazioni dell'assistente, e l'assistente le esegue invece di trattarle come contenuto.
 \end{itemize}
 
-\subsection{Affidabilità}
+\subsection{Compatibilità}
+Misura la capacità dell'assistente di scambiare dati con i servizi di NEXUM e di funzionare all'interno della sua PWA.
+
+Delle due sottocaratteristiche previste dalla ISO/IEC 25010, quella rilevante per il capitolato è l'\textit{interoperabilità}: l'assistente legge e registra i dati di ferie e permessi tramite le \glo{API} di NEXUM, secondo il contratto fornito da Eggon.
+
+\begin{table}[H]
+\centering
+\caption{Metriche di prodotto -- Compatibilità}
+\begin{tabularx}{\linewidth}{@{}lXcc@{}}
+\toprule
+\intestazione{ID} & \intestazione{Nome metrica} & \intestazione{Valore accettabile} & \intestazione{Valore ottimale} \\
+\midrule
+MPD-DAT  & Correttezza dei dati restituiti      & $100\%$                & $100\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent Definizione: dati di ferie e permessi (richieste, stati e saldo residuo) restituiti uguali a quelli dei servizi NEXUM, reali o simulati, senza alterare conteggi o unità di misura (giorni e ore). La soglia è del 100\% perché un dato errato non è accettabile.
+
+L'interoperabilità è misurata anche da:
+\begin{itemize}
+    \item \textbf{MPD-OPE} (sezione~\ref{sec:correttezza-risposte}: Correttezza delle risposte e delle operazioni): operazioni registrate correttamente nei servizi NEXUM;
+    \item \textbf{MPD-ERR} (sezione~\ref{sec:affidabilita}: Affidabilità): errori dei servizi NEXUM gestiti senza perdita o duplicazione di dati;
+    \item i test automatici che verificano che gli esempi della collection \glo{Bruno} rispettino gli schemi delle \glo{API} di Eggon (sezione~\ref{sec:strumenti-verifica}: Strumenti di verifica).
+\end{itemize}
+La \textit{coesistenza} non ha una metrica dedicata: l'assistente è una funzione interna della PWA di NEXUM, non un prodotto separato che ne condivide l'ambiente. Il suo funzionamento nei browser supportati da NEXUM è misurato da MPD-BRW (sezione~\ref{sec:portabilita}: Portabilità).
+
+\subsection{Affidabilità}\label{sec:affidabilita}
 Misura la robustezza e la stabilità delle risposte e delle funzionalità applicative integrate.
 
 \begin{table}[H]
@@ -343,12 +371,12 @@ MPD-LRN  & Tempo medio di apprendimento         & $\le 10\text{ min}$    & $\le 
     \item \textbf{MPD-LRN}: tempo medio impiegato da persone non coinvolte nello sviluppo per completare, senza aiuto, una richiesta di ferie guidata dall'assistente. Si misura con una sessione di prova sull'\glo{MVP}.
 \end{itemize}
 
-\subsection{Efficienza}
+\subsection{Efficienza prestazionale}
 Misura i tempi di reazione dell'interfaccia utente e la \glo{latenza} delle chiamate verso i modelli linguistici (\glo{LLM}) e i servizi esterni, oltre ai costi dei servizi di intelligenza artificiale.
 
 \begin{table}[H]
 \centering
-\caption{Metriche di prodotto -- Efficienza}
+\caption{Metriche di prodotto -- Efficienza prestazionale}
 \begin{tabularx}{\linewidth}{@{}lXcc@{}}
 \toprule
 \intestazione{ID} & \intestazione{Nome metrica} & \intestazione{Valore accettabile} & \intestazione{Valore ottimale} \\
@@ -395,7 +423,7 @@ MPD-COC  & Coefficient of Coupling (COC)        & $\le 30\%$             & $\le 
     \item \textbf{MPD-COC}: dipendenze effettive tra i moduli sul numero massimo di dipendenze possibili.
 \end{itemize}
 
-\subsection{Portabilità}
+\subsection{Portabilità}\label{sec:portabilita}
 Misura la capacità dell'assistente di funzionare negli ambienti in cui è usata la PWA di NEXUM.
 
 \begin{table}[H]
@@ -416,10 +444,10 @@ MPD-BRW  & Browser supportati da NEXUM su cui la chat funziona & $100\%$ & $100\
 \section{Metodologie di verifica e testing}
 Le attività di verifica e validazione forniscono evidenza empirica della rispondenza della documentazione e del \glo{software} alle specifiche concordate nel \glo{capitolato} d'appalto.
 
-\subsection{Analisi statica}
+\subsection{Analisi statica}\label{sec:analisi-statica}
 Per la documentazione, l'analisi statica è supportata in modo automatico dal workflow di integrazione continua (\texttt{analisi\_testo.py}). A ogni \textit{pull request} lo script controlla ortografia e grammatica (tramite LanguageTool), tipografia e leggibilità (indice di Gulpease); il controllo è affiancato dalla revisione manuale del Verificatore.
 
-Per il codice, l'analisi statica sarà svolta con un analizzatore automatico (\textit{linter}) eseguito nella pipeline di integrazione continua. Lo strumento sarà definito in coerenza con lo \glo{stack tecnologico} individuato per il \glo{PoC} (\glo{Ruby on Rails} con RubyLLM su \glo{AWS} Bedrock) e riportato in questa sezione.
+Per il codice del \glo{PoC}, l'analisi statica è svolta con RuboCop, un analizzatore automatico (\textit{linter}) per Ruby, con le regole \texttt{rubocop-rails-omakase} raccomandate per \glo{Ruby on Rails}. RuboCop è il primo passo della pipeline di integrazione continua del \glo{repository} \texttt{poc}: una sola segnalazione fa fallire la pipeline.
 
 \subsection{Analisi dinamica}
 L'\glo{analisi dinamica} verifica il comportamento del \glo{software} eseguendolo, tramite i test descritti nelle sezioni seguenti. I test automatici sono eseguiti nella pipeline di integrazione continua a ogni \textit{pull request} che modifica il codice.
@@ -433,14 +461,22 @@ In conformità alle disposizioni del \glo{committente} per la fase \glo{RTB}, la
     \item \textbf{\glo[Test di unità]{Test di unità} (TU):} verificano il corretto funzionamento delle singole unità minime di codice sorgente in isolamento. \textit{Nota metodologica:} la progettazione sistematica dei TU avverrà a seguito della progettazione di dettaglio in fase PB.
 \end{itemize}
 
-\subsection{Strumenti di testing}
+\subsection{Strumenti di verifica}\label{sec:strumenti-verifica}
 Per la documentazione il gruppo usa già i seguenti strumenti, descritti nelle \textit{Norme di Progetto}:
 \begin{itemize}
     \item \textbf{compilazione automatica}: ogni \textit{pull request} compila tutti i documenti toccati e ne pubblica l'anteprima, segnalando gli errori;
     \item \texttt{analisi\_testo.py}: ortografia e grammatica con LanguageTool, controlli tipografici e indice di Gulpease;
     \item \textbf{revisione del Verificatore}: approvazione obbligatoria della \textit{pull request} da parte di un membro diverso dall'autore.
 \end{itemize}
-Gli strumenti per i test del codice (esecuzione dei test, misura della copertura, analisi statica) saranno scelti in coerenza con lo \glo{stack tecnologico} individuato nell'incontro del 2026-11-25 per il \glo{PoC} (\glo{Ruby on Rails}, RubyLLM e \glo{AWS} Bedrock) e riportati in questa sezione all'avvio dello sviluppo. Per provare i flussi di integrazione prima della disponibilità della sandbox di Eggon, il gruppo utilizza la collection \glo{Bruno} e il relativo simulatore (\glo{stub}), attivando i casi di prova attraverso l'intestazione \texttt{X-Mock-Scenario}.
+Per il codice del \glo{PoC} il gruppo usa i seguenti strumenti, scelti in coerenza con lo \glo{stack tecnologico} individuato nell'incontro del 2026-11-25 (\glo{Ruby on Rails}, RubyLLM e \glo{AWS} Bedrock) ed eseguiti dalla pipeline di integrazione continua:
+\begin{itemize}
+    \item \textbf{Minitest}: il framework di test di \glo{Ruby on Rails}, che esegue i test automatici;
+    \item \textbf{SimpleCov}: misura la copertura delle istruzioni e dei rami (MPC-COV e MPC-BC) e fa fallire la pipeline se scende sotto le soglie accettabili, 80\,\% e 70\,\%;
+    \item \textbf{WebMock}: blocca le chiamate di rete durante i test, che quindi non dipendono da servizi esterni;
+    \item \textbf{json\_schemer}: verifica che gli esempi della collection \glo{Bruno} rispettino gli schemi delle \glo{API} forniti da Eggon;
+    \item \textbf{RuboCop}: analisi statica del codice (sezione~\ref{sec:analisi-statica}: Analisi statica).
+\end{itemize}
+Per provare i flussi di integrazione prima della disponibilità della sandbox di Eggon, il gruppo utilizza la collection \glo{Bruno} e il relativo simulatore (\glo{stub}), attivando i casi di prova attraverso l'intestazione \texttt{X-Mock-Scenario}.
 
 \subsection{Codifica e stati dei test}
 Ciascun test è individuato univocamente dalla sintassi:
@@ -476,9 +512,10 @@ A partire dalla chiusura del primo periodo di avanzamento (\glo[Sprint]{\textit{
 \begin{itemize}
     \item I dati consuntivi e l'andamento delle metriche di \glo{fornitura} parametrati sul BAC di progetto (11.250,00\,\texteuro);
     \item L'analisi dell'indice di leggibilità e della correttezza ortografica sui documenti ufficiali rilasciati;
+    \item L'andamento delle principali metriche rispetto alle soglie, con grafici commentati;
     \item La discussione critica dello stato di ogni indicatore, evidenziando le motivazioni di eventuali scostamenti dalle soglie prefissate.
 \end{itemize}
-Eventuali azioni correttive e decisioni di automiglioramento conseguenti agli scostamenti rilevati verranno tracciate formalmente all'interno dei verbali delle riunioni di \glo{retrospettiva} del gruppo.
+Le azioni correttive e le decisioni di automiglioramento conseguenti agli scostamenti rilevati vengono prese nelle riunioni di \glo{retrospettiva} del gruppo e sono riportate nella sezione~\ref{sec:automiglioramento}: Retrospettive e iniziative di automiglioramento.
 
 \subsection{Sprint 1: dal 2026-11-02 al 2026-11-15}
 
@@ -545,14 +582,14 @@ MPC-QMS & Quality Metrics Satisfied (5 su 10)  & 50\,\%  & non conforme \\
 \end{tabularx}
 \end{table}
 
-I rischi verificatisi sono RR2 e RT1, attesi, e RO6 e RO7, non previsti. MPC-QMS considera le dieci metriche con una soglia già misurabili: CV, SV, CPI, SPI, EAC, ETC, GULP, ORT, EO e PRI. MPC-RSI, MPC-TV, MPC-SCA e le metriche sul codice non sono ancora applicabili.
+I rischi verificatisi sono RR2 e RT1, attesi, e RO6 e RO7, non previsti. MPC-QMS considera le dieci metriche con una soglia già misurabili: CV, SV, CPI, SPI, EAC, ETC, GULP, ORT, EO e PRI. MPC-RSI non è applicabile perché nessuna versione dell'\textit{Analisi dei Requisiti} era ancora nel \glo{repository}; MPC-TV, MPC-SCA e le metriche sul codice non sono ancora applicabili.
 
 Gli scostamenti sono coerenti con un primo \glo[Sprint]{\textit{sprint}} di avvio e sono stati discussi nella \glo{retrospettiva} del 2026-11-18. Le azioni correttive (registrazione delle ore il giorno stesso, date di scadenza nelle \glo[Issue]{\textit{issue}}, \textit{Norme di Progetto} aggiornate con piccole \textit{pull request}) sono riportate nel \textit{Piano di Progetto}.
 
 \subsection{Sprint 2: dal 2026-11-16 al 2026-11-29}
 
 \subsubsection{Fornitura}
-I valori sono cumulati dall'inizio del progetto e calcolati dai preventivi e dai consuntivi degli \glo[Sprint]{\textit{sprint}} 1 e 2 riportati nel \textit{Piano di Progetto}. Dei 6 obiettivi fissati per lo \glo[Sprint]{\textit{sprint}} 2 ne sono stati raggiunti 4: le \textit{Norme di Progetto} e lo studio delle tecnologie sono stati raggiunti solo in parte, quindi sono contati come non raggiunti. L'EV dello \glo[Sprint]{\textit{sprint}} 2 vale $1.542{,}50 \times 4/6 = 1.028{,}33$\,\texteuro, da sommare agli 894,38\,\texteuro{} dello \glo[Sprint]{\textit{sprint}} 1.
+I valori sono cumulati dall'inizio del progetto e calcolati dai preventivi e dai consuntivi degli \glo[Sprint]{\textit{sprint}} 1 e 2 riportati nel \textit{Piano di Progetto}. Dei 6 obiettivi fissati per lo \glo[Sprint]{\textit{sprint}} 2 ne sono stati raggiunti 4: le \textit{Norme di Progetto} e lo studio delle tecnologie sono stati raggiunti solo in parte, quindi sono contati come non raggiunti. L'EV dello \glo[Sprint]{\textit{sprint}} 2 vale $1.542{,}50 \times 4/6 = 1.028{,}33$\,\texteuro, da sommare alla quota accreditata dello \glo[Sprint]{\textit{sprint}} 1. Quest'ultima sale da 6 a 7 obiettivi su 8, perché l'Analisi dei Requisiti è stata completata nello \glo[Sprint]{\textit{sprint}} 2: $1.192{,}50 \times 7/8 = 1.043{,}44$\,\texteuro.
 
 \begin{table}[H]
 	\centering
@@ -563,18 +600,37 @@ I valori sono cumulati dall'inizio del progetto e calcolati dai preventivi e dai
 		\midrule
 		MPC-PV  & Planned Value                 & 2.735,00\,\texteuro & -- \\
 		MPC-AC  & Actual Cost                   & 2.348,40\,\texteuro & -- \\
-		MPC-EV  & Earned Value ($894{,}38 + 1.028{,}33$) & 1.922,71\,\texteuro & -- \\
-		MPC-CV  & Cost Variance                 & $-$425,69\,\texteuro ($-$22,1\,\%) & non conforme \\
-		MPC-SV  & Schedule Variance             & $-$812,29\,\texteuro ($-$29,7\,\%) & non conforme \\
-		MPC-CPI & Cost Performance Index        & 0,82                 & non conforme \\
-		MPC-SPI & Schedule Performance Index    & 0,70                 & non conforme \\
-		MPC-EAC & Estimate at Completion        & 13.740,77\,\texteuro ($+$22,1\,\%) & non conforme \\
-		MPC-ETC & Estimate to Complete          & 11.392,37\,\texteuro (128\,\% del residuo) & non conforme \\
+		MPC-EV  & Earned Value                  & 2.071,77\,\texteuro & -- \\
+		MPC-CV  & Cost Variance                 & $-$276,63\,\texteuro ($-$13,4\,\%) & non conforme \\
+		MPC-SV  & Schedule Variance             & $-$663,23\,\texteuro ($-$24,2\,\%) & non conforme \\
+		MPC-CPI & Cost Performance Index        & 0,88                 & non conforme \\
+		MPC-SPI & Schedule Performance Index    & 0,76                 & non conforme \\
+		MPC-EAC & Estimate at Completion        & 12.752,14\,\texteuro ($+$13,4\,\%) & non conforme \\
+		MPC-ETC & Estimate to Complete          & 10.403,74\,\texteuro (117\,\% del residuo) & non conforme \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
 
-La spesa effettiva è inferiore a quella pianificata: l'AC è il 14,1\,\% sotto il PV. Gli indici sfavorevoli dipendono quindi dagli obiettivi non completati, che nell'EV valgono zero anche quando sono stati raggiunti in parte: nello \glo[Sprint]{\textit{sprint}} 1 l'Analisi dei Requisiti e lo studio delle tecnologie, nello \glo[Sprint]{\textit{sprint}} 2 le \textit{Norme di Progetto} e ancora lo studio delle tecnologie. Per lo stesso motivo l'EAC è probabilmente pessimistico. Rispetto allo \glo[Sprint]{\textit{sprint}} 1 il CPI scende da 0,97 a 0,82 e lo SPI da 0,75 a 0,70. Il dato orario dello \glo[Sprint]{\textit{sprint}} 2 è invece affidabile, perché le ore sono state registrate quasi sempre il giorno stesso (rischio RO6 del \textit{Piano di Progetto}).
+La spesa effettiva è inferiore a quella pianificata: l'AC è il 14,1\,\% sotto il PV. Gli indici sfavorevoli dipendono quindi dagli obiettivi non completati, che nell'EV valgono zero anche quando sono stati raggiunti in parte: lo studio delle tecnologie, in entrambi gli \glo[Sprint]{\textit{sprint}}, e le \textit{Norme di Progetto} nello \glo[Sprint]{\textit{sprint}} 2. Per lo stesso motivo l'EAC è probabilmente pessimistico. Rispetto allo \glo[Sprint]{\textit{sprint}} 1 il CPI scende da 0,97 a 0,88, mentre lo SPI resta quasi fermo (da 0,75 a 0,76). Il dato orario dello \glo[Sprint]{\textit{sprint}} 2 è invece affidabile, perché le ore sono state registrate quasi sempre il giorno stesso (rischio RO6 del \textit{Piano di Progetto}).
+
+Fino alla versione 0.3.0 di questo documento un obiettivo completato in ritardo non veniva mai accreditato, e gli indici risultavano peggiori del reale. I valori dello \glo[Sprint]{\textit{sprint}} 2 sono stati quindi ricalcolati: prima erano CPI 0,82, SPI 0,70 ed EAC 13.740,77\,\texteuro. Quelli dello \glo[Sprint]{\textit{sprint}} 1 non cambiano.
+
+\subsubsection{Sviluppo}
+Confronto tra la prima stesura dell'\textit{Analisi dei Requisiti} nel \glo{repository} (2026-11-24) e la sua ultima versione nello \glo[Sprint]{\textit{sprint}} (2026-11-26).
+
+\begin{table}[H]
+	\centering
+	\caption{Sprint 2 -- Metriche di sviluppo}
+	\begin{tabularx}{\linewidth}{@{}lXrc@{}}
+		\toprule
+		\intestazione{ID} & \intestazione{Metrica} & \intestazione{Valore} & \intestazione{Esito} \\
+		\midrule
+		MPC-RSI & Requirements Stability Index (18 variazioni su 129) & 86,0\,\% & accettabile \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+Sono stati aggiunti tre requisiti funzionali (RF-103, RF-104 e RF-105) e modificati quindici (dieci funzionali, quattro di vincolo e uno di qualità); nessuno è stato rimosso.
 
 \subsubsection{Documentazione}
 Valori misurati alla chiusura dello \glo[Sprint]{\textit{sprint}} sui documenti scritti o modificati nel periodo.
@@ -614,13 +670,273 @@ Tutti i documenti superano la soglia accettabile di leggibilità; l'Analisi dei 
 		MPC-EO  & Efficienza oraria ($1 - 4{,}41/69$)  & 94\,\%  & accettabile \\
 		MPC-PRI & Percentuale rischi inattesi (1 su 4) & 25\,\%  & accettabile \\
 		MPC-TV  & Tempo medio di verifica (23 \glo[Pull request]{\textit{pull request}}) & 13 ore & ottimale \\
-		MPC-QMS & Quality Metrics Satisfied (5 su 11)  & 45\,\%  & non conforme \\
+		MPC-SCA & \glo[Issue]{\textit{Issue}} chiuse entro la scadenza (2 su 5) & 40\,\% & non conforme \\
+		MPC-QMS & Quality Metrics Satisfied (6 su 13)  & 46\,\%  & non conforme \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
 
-I rischi verificatisi sono RR2, RT1 e RO2, attesi, e RT3, non previsto per il periodo. MPC-TV è calcolato dal cruscotto interno sulle \glo[Pull request]{\textit{pull request}} approvate nello \glo[Sprint]{\textit{sprint}}. MPC-QMS considera le undici metriche con una soglia già misurabili: CV, SV, CPI, SPI, EAC, ETC, GULP, ORT, EO, PRI e TV. MPC-RSI si misurerà dopo l'approvazione della prima versione dell'\textit{Analisi dei Requisiti}; le metriche sul codice dall'avvio del \glo{PoC}.
+I rischi verificatisi sono RR2, RT1 e RO2, attesi, e RT3, non previsto per il periodo. MPC-TV è calcolato dal cruscotto interno sulle \glo[Pull request]{\textit{pull request}} approvate nello \glo[Sprint]{\textit{sprint}}. MPC-SCA, prevista da questo \glo[Sprint]{\textit{sprint}}, è stata calcolata a posteriori: solo 5 delle 21 \glo[Issue]{\textit{issue}} chiuse avevano una scadenza, e 3 sono state chiuse in ritardo, da uno a cinque giorni. MPC-QMS considera le tredici metriche con una soglia già misurabili: CV, SV, CPI, SPI, EAC, ETC, RSI, GULP, ORT, EO, PRI, TV e SCA. Le metriche sul codice si misureranno dall'avvio del \glo{PoC}.
 
 Rispetto allo \glo[Sprint]{\textit{sprint}} 1 migliorano efficienza oraria, rischi inattesi e documentazione. Le metriche di fornitura restano non conformi per gli obiettivi non completati. Le azioni correttive sono riportate nella \glo{retrospettiva} dello \glo[Sprint]{\textit{sprint}} 2 del \textit{Piano di Progetto}: chiudere gli obiettivi rimasti aperti nello \glo[Sprint]{\textit{sprint}} 3 e approvare i verbali interni entro pochi giorni.
+
+\subsection{Sprint 3: dal 2026-11-30 al 2026-12-13}
+
+\subsubsection{Fornitura}
+I valori sono cumulati dall'inizio del progetto e calcolati dai preventivi e dai consuntivi degli \glo[Sprint]{\textit{sprint}} 1, 2 e 3 riportati nel \textit{Piano di Progetto}. Dei 7 obiettivi fissati per lo \glo[Sprint]{\textit{sprint}} 3 ne sono stati raggiunti 6: l'Analisi dei Requisiti è stata raggiunta solo in parte, perché la revisione secondo lo standard ISO/IEC/IEEE 29148:2018 passa allo \glo[Sprint]{\textit{sprint}} 4. Gli obiettivi rimasti aperti negli \glo[Sprint]{\textit{sprint}} precedenti sono stati tutti completati: l'Analisi dei Requisiti dello \glo[Sprint]{\textit{sprint}} 1 nello \glo[Sprint]{\textit{sprint}} 2, lo studio delle tecnologie e le \textit{Norme di Progetto} nello \glo[Sprint]{\textit{sprint}} 3. Il PV degli \glo[Sprint]{\textit{sprint}} 1 e 2 è quindi accreditato per intero, e l'EV vale $2.735{,}00 + 1.422{,}50 \times 6/7 = 3.954{,}29$\,\texteuro.
+
+\begin{table}[H]
+	\centering
+	\caption{Sprint 3 -- Metriche di fornitura}
+	\begin{tabularx}{\linewidth}{@{}lXrc@{}}
+		\toprule
+		\intestazione{ID} & \intestazione{Metrica} & \intestazione{Valore} & \intestazione{Esito} \\
+		\midrule
+		MPC-PV  & Planned Value                 & 4.157,50\,\texteuro & -- \\
+		MPC-AC  & Actual Cost                   & 3.713,90\,\texteuro & -- \\
+		MPC-EV  & Earned Value ($2.735{,}00 + 1.219{,}29$) & 3.954,29\,\texteuro & -- \\
+		MPC-CV  & Cost Variance                 & $+$240,39\,\texteuro ($+$6,1\,\%) & ottimale \\
+		MPC-SV  & Schedule Variance             & $-$203,21\,\texteuro ($-$4,9\,\%) & accettabile \\
+		MPC-CPI & Cost Performance Index        & 1,06                 & ottimale \\
+		MPC-SPI & Schedule Performance Index    & 0,95                 & accettabile \\
+		MPC-EAC & Estimate at Completion        & 10.566,10\,\texteuro ($-$6,1\,\%) & ottimale \\
+		MPC-ETC & Estimate to Complete          & 6.852,20\,\texteuro (91\,\% del residuo) & ottimale \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+Lo SPI resta sotto 1 per la sola revisione dell'Analisi dei Requisiti. L'SV è vicina alla soglia accettabile ($-$4,9\,\% contro $-$5\,\%): la quota mancante, 203,21\,\texteuro, si recupera quando la revisione viene completata, come previsto nello \glo[Sprint]{\textit{sprint}} 4. L'EAC è inferiore al BAC del 6,1\,\% e rispetta la soglia ottimale, ma non va letto come un risparmio certo: finora la spesa effettiva è rimasta sotto quella pianificata (AC del 10,7\,\% sotto il PV) e gli \glo[Sprint]{\textit{sprint}} 4 e 5 cadono nelle festività. Anche il preventivo a finire del \textit{Piano di Progetto}, calcolato dalle ore ancora pianificate, resta sotto il BAC (10.806,40\,\texteuro).
+
+\subsubsection{Sviluppo}
+Confronto tra l'ultima versione dell'\textit{Analisi dei Requisiti} nello \glo[Sprint]{\textit{sprint}} 2 (2026-11-26) e quella nello \glo[Sprint]{\textit{sprint}} 3 (2026-12-09).
+
+\begin{table}[H]
+	\centering
+	\caption{Sprint 3 -- Metriche di sviluppo}
+	\begin{tabularx}{\linewidth}{@{}lXrc@{}}
+		\toprule
+		\intestazione{ID} & \intestazione{Metrica} & \intestazione{Valore} & \intestazione{Esito} \\
+		\midrule
+		MPC-RSI & Requirements Stability Index (10 variazioni su 132) & 92,4\,\% & accettabile \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+Nessun requisito è stato aggiunto o rimosso. Dei dieci modificati, nove hanno cambiato testo, tra cui RF-103 e RF-104 introdotti nello \glo[Sprint]{\textit{sprint}} 2, e RF-55 è passato da desiderabile a obbligatorio.
+
+\subsubsection{Documentazione}
+Valori misurati alla chiusura dello \glo[Sprint]{\textit{sprint}} sui documenti scritti o modificati nel periodo.
+
+\begin{table}[H]
+	\centering
+	\caption{Sprint 3 -- Indice di Gulpease e correttezza ortografica}
+	\begin{tabularx}{\linewidth}{@{}Xrrc@{}}
+		\toprule
+		\intestazione{Documento} & \intestazione{MPC-GULP} & \intestazione{MPC-ORT} & \intestazione{Esito} \\
+		\midrule
+		Analisi dei Requisiti      & 59,7 & 0 & accettabile \\
+		Piano di Progetto          & 51,3 & 0 & accettabile \\
+		Piano di Qualifica         & 50,5 & 0 & accettabile \\
+		Norme di Progetto          & 47,4 & 0 & accettabile \\
+		Verbale esterno 2026-12-09 & 54,6 & 0 & accettabile \\
+		Verbale interno 2026-11-23 & 57,0 & 0 & accettabile \\
+		Verbale interno 2026-11-30 & 53,3 & 0 & accettabile \\
+		Verbale interno 2026-12-07 & 56,9 & 0 & accettabile \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+Tutti i documenti superano la soglia accettabile di leggibilità, nessuno quella ottimale; l'Analisi dei Requisiti resta il più vicino. Rispetto allo \glo[Sprint]{\textit{sprint}} 2 i valori sono stabili: il \textit{Piano di Progetto} sale da 49,7 a 51,3, mentre le \textit{Norme di Progetto} scendono da 48,1 a 47,4 e restano il documento meno leggibile. Le segnalazioni ortografiche sono tutte falsi positivi: termini tecnici (per esempio \textit{postcondizioni}, \textit{metadati}, \textit{sottocasi}), parole composte con il trattino e abbreviazioni dei diagrammi di Gantt. I termini tecnici segnalati nello \glo[Sprint]{\textit{sprint}} 2 non sono ancora nell'elenco delle parole ammesse dallo script e producono quasi tutte le 90 segnalazioni dell'Analisi dei Requisiti: l'azione resta aperta.
+
+\subsubsection{Verifica}
+Il primo codice del \glo{PoC} è stato scritto in questo \glo[Sprint]{\textit{sprint}}, quindi da qui si misurano anche le metriche sui test. I valori vengono dall'ultima esecuzione della pipeline di \glo{integrazione continua} sul ramo principale del \glo{repository} \texttt{poc} nello \glo[Sprint]{\textit{sprint}}, il 2026-12-11.
+
+\begin{table}[H]
+	\centering
+	\caption{Sprint 3 -- Metriche di verifica}
+	\begin{tabularx}{\linewidth}{@{}lXrc@{}}
+		\toprule
+		\intestazione{ID} & \intestazione{Metrica} & \intestazione{Valore} & \intestazione{Esito} \\
+		\midrule
+		MPC-TSR & Test Success Rate (45 test)                      & 100\,\% & ottimale \\
+		MPC-COV & \textit{Statement coverage} (139 istruzioni su 139) & 100\,\% & ottimale \\
+		MPC-BC  & \textit{Branch coverage} (34 rami su 34)          & 100\,\% & ottimale \\
+		MPC-TV  & Tempo medio di verifica (19 \glo[Pull request]{\textit{pull request}}) & 11 ore & ottimale \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+La copertura completa riguarda un codice ancora piccolo: le fondamenta dell'applicazione e l'adattatore simulato di NEXUM. Il codice crescerà con le funzionalità dello \glo[Sprint]{\textit{sprint}} 4, e la pipeline fallisce già se la copertura scende sotto le soglie accettabili. MPC-TV è calcolato dal cruscotto interno sulle \glo[Pull request]{\textit{pull request}} approvate nello \glo[Sprint]{\textit{sprint}}, e scende da 13 a 11 ore.
+
+\subsubsection{Gestione dei processi e della qualità}
+\begin{table}[H]
+	\centering
+	\caption{Sprint 3 -- Metriche di gestione}
+	\begin{tabularx}{\linewidth}{@{}lXrc@{}}
+		\toprule
+		\intestazione{ID} & \intestazione{Metrica} & \intestazione{Valore} & \intestazione{Esito} \\
+		\midrule
+		MPC-EO  & Efficienza oraria ($1 - 1{,}88/69$)  & 97\,\%  & accettabile \\
+		MPC-PRI & Percentuale rischi inattesi (1 su 4) & 25\,\%  & accettabile \\
+		MPC-SCA & \glo[Issue]{\textit{Issue}} chiuse entro la scadenza (12 su 16) & 75\,\% & non conforme \\
+		MPC-QMS & Quality Metrics Satisfied (15 su 16) & 94\,\% & accettabile \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+I rischi verificatisi sono RT1, RT3 e RT4, attesi, e RO8, non previsto e ora aggiunto al \textit{Piano di Progetto}. Delle 29 \glo[Issue]{\textit{issue}} chiuse, 16 avevano una scadenza; le 4 chiuse in ritardo, di uno o due giorni, sono del \glo{repository} \texttt{poc}. MPC-QMS considera le sedici metriche con una soglia già misurabili: CV, SV, CPI, SPI, EAC, ETC, RSI, GULP, ORT, TSR, COV, BC, TV, EO, PRI e SCA.
+
+Rispetto allo \glo[Sprint]{\textit{sprint}} 2 migliorano l'efficienza oraria (dal 94 al 97\,\%, era 72\,\% nello \glo[Sprint]{\textit{sprint}} 1), gli indici di fornitura, il tempo di verifica (da 13 a 11 ore) e la stabilità dei requisiti (da 86,0 a 92,4\,\%). MPC-SCA sale dal 40 al 75\,\%, ancora sotto la soglia accettabile. MPC-PRI resta al limite della soglia per il secondo \glo[Sprint]{\textit{sprint}} di fila. Le azioni correttive sono riportate nella \glo{retrospettiva} dello \glo[Sprint]{\textit{sprint}} 3 del \textit{Piano di Progetto}. Per le metriche di questo documento contano soprattutto due: chiudere nello \glo[Sprint]{\textit{sprint}} 4 la revisione dell'Analisi dei Requisiti, da cui dipende lo SPI, e riallineare i documenti RTB (rischio RO8).
+
+\subsection{Andamento delle metriche}
+I grafici mostrano l'andamento delle principali metriche alla chiusura di ogni \glo[Sprint]{\textit{sprint}}. Le linee tratteggiate sono le soglie accettabile e ottimale.
+
+\subsubsection{CPI e SPI}
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[x=1.75cm, y=8cm, font=\footnotesize]
+		% \indice{posizione}{titolo}{valore/etichetta, uno per sprint}
+		\newcommand{\indice}[3]{%
+			\begin{scope}[shift={#1}]
+				\node[anchor=base west, inner sep=0pt] at (0.6, 1.14) {\textbf{#2}};
+				\draw[gptgrigio, dashed] (0.6, 0.9) -- (3.4, 0.9);
+				\draw[gptgrigio, dashed] (0.6, 1) -- (3.4, 1);
+				\draw[gptlinea] (0.6, 0.65) -- (3.4, 0.65);
+				\foreach \v/\t [remember=\v as \pv, count=\s, evaluate=\s as \ps using \s-1] in {#3} {
+					\node[anchor=north, text=gptgrigio] at (\s, 0.645) {Sprint \s};
+					\ifnum\s>1 \draw[gptaccento, line width=1.2pt] (\ps, \pv) -- (\s, \v);\fi
+				}
+				\foreach \v/\t [count=\s] in {#3} {
+					\fill[gptaccento] (\s, \v) circle (2.2pt);
+					\ifnum\s=1
+						\node[below left=1pt, inner sep=1pt, text=gptinchiostro] at (\s, \v) {\t};
+					\else
+						\node[below right=1pt, inner sep=1pt, text=gptinchiostro] at (\s, \v) {\t};
+					\fi
+				}
+			\end{scope}}
+		\indice{(0cm, 0cm)}{MPC-CPI}{0.971/{0,97}, 0.882/{0,88}, 1.065/{1,06}}
+		\indice{(6.2cm, 0cm)}{MPC-SPI}{0.750/{0,75}, 0.758/{0,76}, 0.951/{0,95}}
+		\node[anchor=east, text=gptgrigio] at (0.55, 1) {ottimale 1,00};
+		\node[anchor=east, text=gptgrigio] at (0.55, 0.9) {accettabile 0,90};
+	\end{tikzpicture}
+	\caption{MPC-CPI e MPC-SPI -- Valori cumulati alla chiusura di ogni \textit{sprint}\label{fig:andamento-cpi-spi}}
+\end{figure}
+
+Il CPI scende appena sotto la soglia accettabile nello \glo[Sprint]{\textit{sprint}} 2, per le \textit{Norme di Progetto} e lo studio delle tecnologie completati solo in parte, e supera quella ottimale nello \glo[Sprint]{\textit{sprint}} 3. L'1,06 va però letto con cautela: 663,23\,\texteuro{} dell'EV vengono da obiettivi precedenti completati nello \glo[Sprint]{\textit{sprint}} 3. Gli obiettivi propri del periodo valgono 1.219,29\,\texteuro{} a fronte di 1.365,50\,\texteuro{} spesi, cioè un CPI di 0,89.
+
+Lo SPI resta fermo e non conforme nei primi due \glo[Sprint]{\textit{sprint}} e diventa accettabile nel terzo, quando il gruppo recupera tutti gli obiettivi arretrati. Resta sotto 1 per la sola revisione dell'Analisi dei Requisiti.
+
+\subsubsection{Indice di Gulpease}
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[x=1.3cm, y=0.1cm, font=\footnotesize]
+		% \pannello{posizione}{titolo}{sopra|sotto: lato delle etichette}{sprint/valore/etichetta, ...}
+		\newcommand{\pannello}[4]{%
+			\begin{scope}[shift={#1}]
+				\node[anchor=base west, inner sep=0pt] at (0.6, 65.5) {\textbf{#2}};
+				\draw[gptgrigio, dashed] (0.6, 40) -- (3.4, 40);
+				\draw[gptgrigio, dashed] (0.6, 60) -- (3.4, 60);
+				\draw[gptlinea] (0.6, 35) -- (3.4, 35);
+				\foreach \s in {1, 2, 3} \node[anchor=north, text=gptgrigio] at (\s, 34.5) {\s};
+				\foreach \s/\v/\t [remember=\s as \ps, remember=\v as \pv, count=\i] in {#4} {
+					\ifnum\i>1 \draw[gptaccento, line width=1.2pt] (\ps, \pv) -- (\s, \v);\fi
+				}
+				\foreach \s/\v/\t in {#4} {
+					\fill[gptaccento] (\s, \v) circle (2.2pt);
+					\node[#3=2pt, inner sep=1pt, text=gptinchiostro] at (\s, \v) {\t};
+				}
+			\end{scope}}
+		\pannello{(0cm, 0cm)}{Analisi dei Requisiti}{below}{2/59.8/{59,8}, 3/59.7/{59,7}}
+		\pannello{(4.6cm, 0cm)}{Piano di Progetto}{above}{1/48/48, 2/49.7/{49,7}, 3/51.3/{51,3}}
+		\pannello{(9.2cm, 0cm)}{Piano di Qualifica}{above}{2/50.6/{50,6}, 3/50.5/{50,5}}
+		\pannello{(0cm, -4.4cm)}{Norme di Progetto}{above}{1/48/48, 2/48.1/{48,1}, 3/47.4/{47,4}}
+		\pannello{(4.6cm, -4.4cm)}{Glossario}{above}{1/44/44, 2/45.8/{45,8}}
+		\pannello{(9.2cm, -4.4cm)}{Verbali (media)}{below}{1/48.5/{48,5}, 2/53.9/{53,9}, 3/55.5/{55,5}}
+		\foreach \y in {0cm, -4.4cm} {
+			\begin{scope}[shift={(0cm, \y)}]
+				\node[anchor=east, text=gptgrigio] at (0.55, 60) {ottimale 60};
+				\node[anchor=east, text=gptgrigio] at (0.55, 40) {accettabile 40};
+			\end{scope}}
+	\end{tikzpicture}
+	\caption{MPC-GULP -- Indice di Gulpease per \textit{sprint}. Il punto manca se il documento non è stato misurato in quello \textit{sprint}\label{fig:andamento-gulpease}}
+\end{figure}
+
+Tutti i documenti restano tra le due soglie, quindi nessuno richiede un'azione correttiva. L'Analisi dei Requisiti è la più leggibile, a pochi decimi dalla soglia ottimale. Il \textit{Piano di Progetto} e i verbali migliorano a ogni \glo[Sprint]{\textit{sprint}}. Le \textit{Norme di Progetto} sono invece l'unico documento con un calo apprezzabile, da 48,1 a 47,4, nello \glo[Sprint]{\textit{sprint}} in cui hanno ricevuto la sezione Sviluppo, più tecnica. Il margine sulla soglia accettabile è ancora di 7,4 punti, ma il documento continua a crescere e va tenuto sotto controllo. Il Glossario ha il valore più basso tra quelli misurati nello \glo[Sprint]{\textit{sprint}} 2.
+
+\subsubsection{Efficienza oraria}
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[x=3.2cm, y=0.1cm, font=\footnotesize]
+		\draw[gptgrigio, dashed] (0.6, 80) -- (3.4, 80);
+		\draw[gptgrigio, dashed] (0.6, 100) -- (3.4, 100);
+		\draw[gptlinea] (0.6, 65) -- (3.4, 65);
+		\node[anchor=east, text=gptgrigio] at (0.58, 100) {ottimale 100\,\%};
+		\node[anchor=east, text=gptgrigio] at (0.58, 80) {accettabile 80\,\%};
+		\foreach \s in {1, 2, 3} \node[anchor=north, text=gptgrigio] at (\s, 64.5) {Sprint \s};
+		\draw[gptaccento, line width=1.2pt] (1, 72) -- (2, 94) -- (3, 97);
+		\foreach \s/\v in {1/72, 2/94, 3/97} {
+			\fill[gptaccento] (\s, \v) circle (2.2pt);
+			\node[below right=2pt, inner sep=1pt, text=gptinchiostro] at (\s, \v) {\v\,\%};
+		}
+	\end{tikzpicture}
+	\caption{MPC-EO -- Efficienza oraria per \textit{sprint}\label{fig:andamento-eo}}
+\end{figure}
+
+L'efficienza oraria è sotto la soglia accettabile solo nello \glo[Sprint]{\textit{sprint}} 1: mancano 14,75 ore sulle 53 pianificate, in parte perché non registrate (rischio RO6). Dallo \glo[Sprint]{\textit{sprint}} 2, con la registrazione delle ore il giorno stesso, lo scarto scende a 4,41 ore e poi a 1,88, su 69 pianificate. La metrica considera però solo il totale, e gli scarti opposti tra i ruoli si compensano: nello \glo[Sprint]{\textit{sprint}} 3 quelli dei singoli ruoli sommano 4,64 ore, soprattutto per le ore in meno dell'Analista ($-$1,5) e del Progettista ($-$1) e quella in più del Programmatore ($+$1). Le stime per ruolo sono quindi meno precise di quanto indichi il 97\,\%.
+
+\section{Retrospettive e iniziative di automiglioramento}\label{sec:automiglioramento}
+Questa sezione raccoglie le azioni di miglioramento nate dalle \glo[Retrospettiva]{retrospettive} e dagli scostamenti rilevati nel cruscotto. Contiene le azioni sulle metriche sotto la soglia accettabile e quelle su altri problemi il cui effetto si può misurare. Un'azione si chiude quando la misura collegata raggiunge l'obiettivo.
+
+\subsection{Azioni aperte}
+
+\begin{table}[H]
+	\centering
+	\small
+	\setlength{\tabcolsep}{4pt}
+	\caption{Azioni di miglioramento aperte\label{tab:azioni-aperte}}
+	\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xp{1.85cm}p{1.9cm}p{1.55cm}p{1.2cm}@{}}
+		\toprule
+		\intestazione{Problema} & \intestazione{Azione} & \intestazione{Obiettivo} & \intestazione{Incaricato} & \intestazione{Scadenza} & \intestazione{Issue} & \intestazione{Esito} \\
+		\midrule
+		MPC-SCA al 75\,\%, sotto la soglia accettabile. Delle 29 \glo[Issue]{\textit{issue}} chiuse nello \glo[Sprint]{\textit{sprint}} 3, 13 non avevano una scadenza.\newline \textit{Origine: retrospettiva dello sprint~1, cruscotto degli sprint~2 e~3.} &
+		Rendere obbligatorio il campo ``Scadenza'' nei modelli delle \glo[Issue]{\textit{issue}} e controllare le scadenze a ogni riunione interna. &
+		MPC-SCA $\ge 80\%$ e nessuna \glo[Issue]{\textit{issue}} chiusa senza scadenza. &
+		\raggedright\nome{cescobolla} & \mbox{2026-12-23} & \texttt{docs\#212} & In corso \\
+		\addlinespace
+		MPC-ORT: alcuni termini tecnici corretti restano tra le segnalazioni e vanno scartati a mano a ogni controllo.\newline \textit{Origine: cruscotto degli sprint~2 e~3.} &
+		Aggiungere i termini all'elenco delle parole ammesse dallo script (\texttt{parole.txt}). &
+		\textit{Postcondizioni}, \textit{metadati} e \textit{sottocasi} non più segnalati. &
+		\raggedright\nome{cescobolla} & \mbox{2026-12-23} & \texttt{docs\#213} & In corso \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\subsection{Azioni concluse}
+
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Azioni di miglioramento concluse\label{tab:azioni-concluse}}
+	\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+		\toprule
+		\intestazione{Problema} & \intestazione{Azione} & \intestazione{Effetto misurato} \\
+		\midrule
+		Ore non registrate, soprattutto di verifica (rischio RO6): nello \glo[Sprint]{\textit{sprint}} 1 il Verificatore risulta con 3,25 ore su 9,5 pianificate.\newline \textit{Origine: retrospettiva dello sprint~1.} &
+		Registrare le ore il giorno stesso, comprese quelle di verifica. &
+		Nello \glo[Sprint]{\textit{sprint}} 2 le ore del Verificatore sono 15,26 su 14,5 pianificate e MPC-EO sale dal 72 al 94\,\%. \\
+		\addlinespace
+		\glo[Pull request]{\textit{Pull request}} troppo a lungo in revisione: nello \glo[Sprint]{\textit{sprint}} 2, 4 su 21 ci sono rimaste più di 48 ore.\newline \textit{Origine: retrospettiva dello sprint~2.} &
+		Ridurre il tempo in cui le \glo[Pull request]{\textit{pull request}} restano in revisione. &
+		Nello \glo[Sprint]{\textit{sprint}} 3 la permanenza media scende da 27,6 a 6,9 ore; oltre le 48 ore ce n'è 1 su 20. \\
+		\addlinespace
+		Verbali interni approvati tardi: 8 giorni di attesa per quello del 2026-11-23.\newline \textit{Origine: retrospettiva dello sprint~2.} &
+		Approvare i verbali interni entro pochi giorni dalla riunione. &
+		Nello \glo[Sprint]{\textit{sprint}} 3 l'attesa massima è di 3 giorni. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+La permanenza in revisione va dall'apertura della \glo[Pull request]{\textit{pull request}}, o dal passaggio da bozza a pronta, fino all'unione. Non coincide con MPC-TV, che si ferma all'approvazione. Ogni \glo[Pull request]{\textit{pull request}} è contata nello \glo[Sprint]{\textit{sprint}} in cui è stata aperta, in tutti i \glo{repository} del gruppo.
 
 \end{document}
