@@ -1,0 +1,69 @@
+\documentclass[verbale=interno]{gpt}
+
+\titolo{Verifica del PoC, preparazione incontro Eggon e stato sprint 4}
+\data{2026-12-21}
+\orario{18:00}{19:30}
+\luogo{Discord}
+\redattore{corro}
+\verificatore{spagnoli}
+%\assenti{}
+
+\componenti{biasini,cescobolla,corro,guglielmo,mazzurana,spagnoli}
+
+\begin{document}
+
+\section{Ordine del giorno}
+\begin{enumerate}
+  \item Test estensivi dell'ultima versione disponibile del \glo{PoC} e rilievo di mancanze e incongruenze.
+  \item Preparazione dell'incontro con Eggon del 2026-12-23: esposizione dell'architettura e dello stato di codifica.
+  \item Punto della situazione su stato di completamento e assegnatari delle \glo[Issue]{issue} dello \glo{sprint} 4.
+  \item Valutazione del consumo orario dello sprint 4 e accettazione di un lieve sforamento.
+\end{enumerate}
+
+\clearpage
+
+\section{Svolgimento}
+
+\subsection{Test estensivi del PoC e rilievo di mancanze e incongruenze}
+Il gruppo ha eseguito una sessione di prove estensive sull'ultima versione disponibile del PoC. La versione testata integra le tappe T3, T5 e T4 (adattatori \glo{RubyLLM}, server \glo{MCP} in lettura e importazione documentale con strategie \textit{full} e \glo{RAG}).
+
+Durante le prove sono state verificate le funzionalità implementate e rilevati gli aspetti ancora mancanti o incongruenti rispetto ai \glo[Requisito]{requisiti} e alle aspettative del prototipo. I rilievi raccolti guidano gli interventi di rifinitura e il completamento delle tappe successive.
+
+\subsection{Preparazione dell'incontro con Eggon del 2026-12-23}
+In vista dell'incontro con i referenti di Eggon S.r.l.\ fissato per mercoledì 23 dicembre 2026, il gruppo ha definito l'articolazione della presentazione dell'architettura e dello stato attuale di codifica. Le parti espositive sono state ripartite come segue:
+\begin{itemize}
+  \item \textbf{\nome{mazzurana}:} illustrazione dell'\glo{architettura a porte e adattatori} adottata per il PoC e presentazione dei requisiti nuovi e suddivisi, in vista della loro approvazione formale da parte del \glo{proponente} (\texttt{docs\#208});
+  \item \textbf{\nome{cescobolla}:} esposizione dei casi di valutazione predisposti per misurare la qualità delle risposte e il comportamento del sistema;
+  \item \textbf{\nome{spagnoli}:} dimostrazione pratica da terminale dell'ultima versione funzionante del PoC, mostrando i comandi di verifica e il funzionamento dei moduli già codificati.
+\end{itemize}
+
+\subsection{Stato di completamento e assegnatari delle issue}
+Il gruppo ha fatto il punto sulle attività dello sprint 4. Sul fronte documentale sono conclusi gli aggiornamenti pre-\glo{RTB} (\textit{Norme di Progetto}, \textit{Analisi dei Requisiti}, \textit{Piano di Progetto}, \textit{Piano di Qualifica}, \texttt{VI-2026-12-14} e Diario di Bordo del 21 dicembre). Sul \glo{repository} \texttt{poc} risultano invece completate le tappe T3, T5 e T4.
+
+Sono stati quindi confermati stato e assegnatari delle issue aperte. Durante la riunione sono state assegnate la specifica dei test nel \textit{Piano di Qualifica} (\texttt{docs\#216}) e l'aggiornamento di \texttt{parole.txt} (\texttt{docs\#213}), oltre alle nuove issue per i verbali (\texttt{docs\#221}, \texttt{docs\#223}) e per il miglioramento di processi e checklist (\texttt{docs\#222}). Restano già in carico agli assegnatari le restanti issue di sprint (\texttt{docs\#208}, \texttt{docs\#212}, \texttt{poc\#33} e \texttt{poc\#49}).
+
+\subsection{Valutazione del monte ore dello sprint 4}
+Il carico aggiuntivo dei controlli di conformità pre-RTB, delle prove sul PoC e della preparazione per Eggon ha inciso sul lavoro svolto. È quindi emerso il rischio concreto di superare leggermente il monte ore preventivato per lo sprint 4 (43,5 ore complessive).
+
+Il gruppo ha valutato l'impatto sul preventivo di progetto e ha deciso di accettare formalmente un lieve sforamento nello sprint 4. L'eccedenza sarà compensata negli sprint successivi, così da mantenere invariati il tetto individuale di 92 ore e il preventivo complessivo di 552 ore e 11.250,00\,\texteuro.
+
+\section{Decisioni}
+\begin{decisioni}
+  \decisione{Articolazione della presentazione a Eggon del 2026-12-23: \nome{mazzurana} espone architettura e requisiti nuovi o suddivisi, \nome{cescobolla} presenta i casi di valutazione e \nome{spagnoli} esegue la dimostrazione da terminale del PoC.}
+  \decisione{Conferma dello stato di avanzamento e degli assegnatari delle issue aperte dello sprint 4 nei repository \texttt{docs} e \texttt{poc}.}
+  \decisione{Accettazione formale del rischio di sforare leggermente il monte ore preventivato dello sprint 4 (43,5 ore), con impegno a riassorbire l'eventuale eccedenza negli sprint successivi senza alterare il budget finale di progetto.}
+\end{decisioni}
+
+\section{Azioni da intraprendere}
+\begin{azioni}
+  \azione[docs\#221]{Stesura del verbale interno della riunione del 2026-12-21.}{corro}{24/12/2026}
+  \azione[docs\#222]{Miglioramento dei processi e delle checklist operative.}{guglielmo}{27/12/2026}
+  \azione[docs\#223]{Stesura del verbale esterno dell'incontro con Eggon del 2026-12-23.}{biasini}{27/12/2026}
+  \azione[docs\#213]{Aggiornamento di \texttt{parole.txt} per eliminare i falsi positivi nell'analisi dei testi.}{guglielmo}{23/12/2026}
+  \azione[docs\#216]{Stesura della specifica dei test di sistema, accettazione e integrazione nel \textit{Piano di Qualifica}.}{corro,cescobolla}{10/01/2027}
+\end{azioni}
+
+\section{Prossima riunione}
+Il prossimo appuntamento è l'incontro esterno con i referenti di Eggon S.r.l.\ di mercoledì 23 dicembre 2026, dedicato alla presentazione dell'architettura, dei requisiti aggiornati, dei casi di valutazione e della dimostrazione da terminale del PoC.
+
+\end{document}
