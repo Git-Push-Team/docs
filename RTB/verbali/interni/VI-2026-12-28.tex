@@ -1,0 +1,87 @@
+\documentclass[verbale=interno]{gpt}
+
+\titolo{Retrospettiva sprint 4, rischio festività e motivazione delle tecnologie del PoC}
+\data{2026-12-28}
+\orario{18:00}{19:00}
+\luogo{Discord}
+\redattore{spagnoli}
+\verificatore{corro}
+%\assenti{}
+
+\componenti{biasini,cescobolla,corro,guglielmo,mazzurana,spagnoli}
+
+\begin{document}
+
+\section{Ordine del giorno}
+\begin{enumerate}
+  \item \glo{Retrospettiva} dello \glo{sprint} 4.
+  \item Rischio di minore produttività durante il periodo di vacanze.
+  \item Motivazione delle tecnologie scelte per il \glo{PoC} rispetto alle alternative.
+  \item Tracciamento tramite \glo{CI} dei \glo[Requisito]{requisiti} soddisfatti dai test.
+  \item Uso di checklist per rendere più immediato lo stato delle attività.
+\end{enumerate}
+
+\clearpage
+
+\section{Svolgimento}
+
+\subsection{Retrospettiva dello sprint 4}
+Il gruppo ha svolto la retrospettiva dello sprint 4 (2026-12-14 -- 2026-12-27), concluso il giorno precedente la riunione.
+
+Nello sprint 4 sono state completate le tappe del PoC previste:
+\begin{itemize}
+  \item \textbf{T3:} modello ed \glo{embedding};
+  \item \textbf{T5:} server \glo{MCP} in lettura;
+  \item \textbf{T4:} conoscenza, con porzioni citabili e strategie full e \glo{RAG}.
+\end{itemize}
+
+Nello sprint 5 il gruppo si dedicherà alle tappe successive:
+\begin{itemize}
+  \item \textbf{T6:} \glo{orchestratore}, \glo{API} e chat;
+  \item \textbf{T7:} traccia e valutazione;
+  \item \textbf{T8:} operazioni con conferma.
+\end{itemize}
+
+\subsection{Rischio di minore produttività durante le vacanze}
+Il gruppo ha discusso del rischio di essere meno produttivo durante il periodo di vacanze, a causa di motivi personali dei componenti. Il periodo ricade nello sprint 5 (2026-12-28 -- 2027-01-10). Il rischio è riconducibile a \texttt{RO1} (\textit{Sovrapposizione con lezioni, esami e festività}).
+
+\subsection{Motivazione delle tecnologie scelte per il PoC}
+Il gruppo ha discusso della necessità di specificare le motivazioni che hanno portato a scegliere le tecnologie del PoC rispetto alle possibili alternative. Per ciascuna tecnologia non basta quindi indicare la scelta fatta: va spiegato anche perché è stata preferita alle altre opzioni.
+
+\subsection{Tracciamento dei requisiti tramite CI}
+Il gruppo ha discusso dell'importanza di tracciare, attraverso la CI, i requisiti già soddisfatti dai test e quelli ancora da soddisfare.
+
+\subsection{Uso di checklist per lo stato delle attività}
+Il gruppo ha deciso di iniziare a usare checklist, così da rendere più immediata la visualizzazione di cosa è stato fatto e di cosa resta da fare.
+
+\section{Decisioni}
+\begin{decisioni}
+  \decisione{Le tecnologie scelte per il PoC vanno accompagnate dalle motivazioni della scelta rispetto alle alternative.}
+  \decisione{Si inizia a usare checklist per visualizzare in modo più immediato le attività svolte e quelle da svolgere.}
+\end{decisioni}
+
+\section{Azioni da intraprendere}
+\begin{azioni}
+  \azione[docs\#227]{Stesura del verbale interno della riunione del 2026-12-28.}{spagnoli}{29/12/2026}
+  \azione[docs\#225]{Aggiornamento del \textit{Piano di Progetto} con lo sprint 4.}{spagnoli,biasini}{03/01/2027}
+  \azione[docs\#226]{Aggiornamento del \textit{Piano di Qualifica} con lo sprint 4.}{cescobolla}{03/01/2027}
+  \azione[docs\#228]{Specificare le motivazioni delle scelte tecnologiche.}{spagnoli}{10/01/2027}
+  \azione[docs\#212]{Rendere obbligatorio il campo scadenza nelle issue e aggiungere la notifica.}{guglielmo}{10/01/2027}
+  \azione[docs\#213]{Aggiornamento di \texttt{parole.txt} per eliminare i falsi positivi.}{guglielmo}{10/01/2027}
+  \azione[docs\#216]{Specifica dei test di sistema, accettazione e integrazione nel \textit{Piano di Qualifica}.}{spagnoli}{10/01/2027}
+  \azione[poc\#49]{CI per tracciare i requisiti soddisfatti dai test e quelli ancora da soddisfare.}{guglielmo}{10/01/2027}
+  \azione[poc\#51]{Orchestratore della conversazione, istruzioni e controllo delle citazioni.}{mazzurana}{31/12/2026}
+  \azione[poc\#52]{Accesso con gli utenti di prova e API JSON della chat.}{mazzurana}{02/01/2027}
+  \azione[poc\#53]{Chat minimale e prova del percorso completo con il modello vero.}{mazzurana}{02/01/2027}
+  \azione[poc\#54]{Fonti, versioni e costi nella traccia.}{mazzurana}{05/01/2027}
+  \azione[poc\#55]{Esecuzione dei casi di valutazione e calcolo dei punteggi.}{mazzurana}{07/01/2027}
+  \azione[poc\#56]{Comando \texttt{valutazione:esegui} e resoconto del confronto tra full e RAG.}{mazzurana}{07/01/2027}
+  \azione[poc\#57]{Riepilogo e saldi di ferie e permessi.}{mazzurana}{09/01/2027}
+  \azione[poc\#58]{Preparazione di inserimenti e cancellazioni con riepilogo da confermare.}{mazzurana}{10/01/2027}
+  \azione[poc\#59]{Conferma, invio a NEXUM ed esito delle operazioni.}{mazzurana}{10/01/2027}
+\end{azioni}
+
+\section{Prossima riunione}
+La prossima riunione interna è prevista per lunedì 4 gennaio 2027 alle ore 18:00
+
+\end{document}
