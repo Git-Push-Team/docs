@@ -159,7 +159,7 @@ Dentro queste cartelle potete creare sottocartelle a piacere (per esempio una pe
 | `<Milestone>/diapositive/` | PDF delle presentazioni e dei diari di bordo, fatti fuori da LaTeX | ✅ sì ([R15](#r15-aggiornare-il-sito-milestone-diapositive-gruppo)) |
 | `template/gpt.cls` | la classe LaTeX: decide l'aspetto di tutti i documenti | ⚠️ solo Amministratori |
 | `scripts/analisi/parole.txt` | parole che l'analisi dei testi non deve segnalare come errori (nomi, sigle) | ✅ sì, una parola per riga ([R18](#r18-ortografia-e-leggibilità--analisi-dei-testi)) |
-| `scripts/build.py`, `scripts/sito.py`, `latexmkrc`, `.github/`, `.vscode/` | compilazione, pagina del sito e automazioni | ⚠️ solo Amministratori |
+| `scripts/build.py`, `scripts/sito.py`, `scripts/tracciamento.py`, `latexmkrc`, `.github/`, `.vscode/` | compilazione, pagina del sito e automazioni | ⚠️ solo Amministratori |
 | `build/`, `site/` | file generati dalla compilazione sul vostro computer (PDF di prova, sito di prova): si possono cancellare | ❌ non si caricano su GitHub (sono ignorati) |
 
 Ecco come vengono i tre tipi di documento:
@@ -648,6 +648,15 @@ Il sito si costruisce da solo dai documenti. Le poche cose che nei documenti non
 
 In alto c'è la **ricerca** (tasto `/` per andarci): filtra documenti e verbali mentre scrivete.
 
+**La pagina *Requisiti e test*** ([tracciamento.html](https://git-push-team.github.io/docs/tracciamento.html), pulsante nella sezione RTB) incrocia i requisiti dell'Analisi dei Requisiti con i test del repository `poc`. La crea la CI e si aggiorna dopo ogni merge su `docs` e dopo ogni merge su `poc` che esegue i test. Come funziona:
+
+- un test **cita un requisito** con il codice nel nome (`test "… (RF-15)"`) o in un commento subito sopra (`# RF-15`). Il codice dice che il test riguarda il requisito, non che lo verifichi tutto: lo controlla il Verificatore;
+- un requisito è **superato** se tutti i test che lo citano passano, **parziale** se almeno uno passa e gli altri sono saltati o non eseguiti, **non superato** se anche uno solo fallisce;
+- se un test cita un codice che non è nell'Analisi dei Requisiti, nella PR del `poc` compare un avviso. Non blocca nulla;
+- **Piano di Qualifica**: le tabelle LaTeX sono in `.github-private/tabelle/`, aggiornate ogni notte dal cruscotto. Nel documento va solo `tracciamento-riepilogo.tex`. La sua copertura **non** è la metrica MPD-RO, che si misura con i test di sistema.
+
+Le tabelle dei requisiti nell'Analisi devono restare nella forma `\hypertarget{req:RF-01}{…} & descrizione & priorità & verifica & fonti`: è da lì che si leggono.
+
 **Cambiare la milestone in corso** (per esempio dopo la consegna della candidatura). In `template/sito.toml`:
 
 ```toml
@@ -994,6 +1003,7 @@ Dove leggere l'errore: nella **PR**, nel commento automatico (righe `file:riga: 
 | Il commento della PR ha una parte **📖 Glossario** | termini marcati che mancano nel Glossario, voci doppie o fuori ordine: la tabella in [R16](#r16-il-glossario-crearlo-aggiungere-termini-marcarli) dice cosa fare |
 | Il commento **🔎 Analisi dei testi** segnala come errore una parola giusta | se è un nome, una sigla o un termine del progetto, aggiungetelo a `scripts/analisi/parole.txt`; altrimenti ignoratelo: non blocca nulla ([R18](#r18-ortografia-e-leggibilità--analisi-dei-testi)) |
 | Nel commento 🔎 compare *LanguageTool non trovato* o *si è fermato con un errore* | lo scaricamento o l'avvio di LanguageTool non è riuscito: ortografia e grammatica mancano, il resto c'è. Di solito si sistema da solo alla PR successiva; se resta, rilanciate l'Action (*Re-run jobs*) |
+| La pagina **Requisiti e test** dice *Esiti dei test non disponibili* | leggete il passo *Scarica gli esiti dei test del PoC* nell'esecuzione *Pubblica il sito*. Se l'avviso parla di permessi (`403`), alla GitHub App manca *Actions* in lettura ([sezione 8](#8-impostazioni-da-fare-una-volta-sola-amministratori), punto 5). Se dice che su `main` non ci sono esiti, manca un merge sul `poc` che esegua i test, oppure l'ultimo ha più di 90 giorni |
 | Il pulsante **Firmato** non compare | la copia firmata deve stare accanto al `.tex` con lo stesso nome più `-firmato`: `VE-2026-11-05-firmato.pdf` accanto a `VE-2026-11-05.tex` ([R14](#r14-caricare-un-verbale-esterno-firmato)) |
 
 ---
@@ -1006,6 +1016,7 @@ Sul sito di GitHub, nella pagina del repository `docs`, scheda **Settings**:
 2. **Issues → Labels** (dalla scheda *Issues*, pulsante *Labels*): create le etichette `documentazione` ed `errore`, usate dai modelli delle issue. Le etichette di versione (`contenuto`, `correzione`, `approvazione`) le crea da solo il bot alla prima PR.
 3. **La chiave del bot e la protezione di `main`**: passi A–F qui sotto.
 4. **Il registro legge la pianificazione**: autore, verificatore e Responsabile il bot li ricava da `gestione/pianificazione.toml` del repository [`.github`](https://github.com/Git-Push-Team/.github), che deve restare **pubblico**. Se diventa privato, o un membro non ha il suo username GitHub in `[membri]`, le righe non si scrivono (lo dicono la pagina dell'Action e il commento della PR).
+5. **La pagina *Requisiti e test* legge la CI del `poc`** con la GitHub App del gruppo (`GESTIONE_APP_ID` e `GESTIONE_APP_KEY`, già configurati nell'organizzazione per il comando `/ore`). All'App serve il permesso *Actions*: **Read-only**: si aggiunge come spiegato nel [README del repository `.github`](https://github.com/Git-Push-Team/.github#1-creare-la-github-app). Senza, il sito si pubblica lo stesso ma i test compaiono senza esito.
 
 ### La chiave del bot e la protezione di `main`
 
@@ -1064,6 +1075,7 @@ Poi **cancellate i due file** dal computer: non servono più e la parte segreta 
 - Un documento nuovo, prima del suo primo merge, ha in copertina *Versione bozza*.
 - **Branch aperti prima di questa novità**: dopo *Update branch* togliete dal `.tex` le righe `\modifica` che avevate aggiunto e mettete etichetta e descrizione alla PR (se le lasciate, il bot le sposta da solo).
 - **Ore con l'orario**: `/ore 14:00-16:30` al posto di `/ore 2,5`; il bot calcola la durata e segnala sovrapposizioni, giorni oltre 8 ore e ore segnate in ritardo ([R17](#r17-segnare-le-ore-comando-ore)). La vecchia forma vale ancora.
+- **Requisiti e test**: il sito ha una pagina che mostra quali requisiti sono citati dai test del `poc` e con che esito ([R15](#r15-aggiornare-il-sito-milestone-diapositive-gruppo)).
 - **Analisi dei testi**: nelle PR il commento **🔎 Analisi dei testi** segnala errori di ortografia, grammatica e tipografia e dà l'indice Gulpease dei documenti. Non blocca nulla ([R18](#r18-ortografia-e-leggibilità--analisi-dei-testi)).
 
 **Novità precedenti: le regole delle versioni.**

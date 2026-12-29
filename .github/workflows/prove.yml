@@ -1,0 +1,30 @@
+# =====================================================================
+#  Prove degli script  --  parte a ogni pull request che tocca gli script
+#  del tracciamento "Requisiti e test". Non usa la rete.
+# =====================================================================
+name: Prove degli script
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ["scripts/*tracciamento.py", "scripts/*scarica_esiti.py", ".github/workflows/prove.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  prove:
+    name: Prove del tracciamento
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Pagina Requisiti e test
+        run: python3 scripts/test_tracciamento.py
+
+      - name: Scaricamento degli esiti
+        run: python3 scripts/test_scarica_esiti.py

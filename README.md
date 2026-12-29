@@ -37,6 +37,7 @@ docs/
 ├── allegati/              immagini usate nei documenti
 ├── scripts/build.py       compila i documenti (lo usa anche la CI)
 ├── scripts/sito.py        costruisce la pagina del sito
+├── scripts/tracciamento.py  costruisce la pagina "Requisiti e test"
 ├── latexmkrc              dice a LaTeX dove trovare classe, logo e immagini
 ├── GUIDA.md               la guida passo passo
 └── .github/               automazioni, modelli di issue e pull request
@@ -91,7 +92,8 @@ Con **VS Code** e l'estensione *LaTeX Workshop* basta salvare il file: la compil
 | Workflow | Quando parte | Cosa fa |
 | --- | --- | --- |
 | `anteprima-pr.yml` | A ogni pull request verso `main` | Compila **tutto** (documenti, modelli ed esempi) e commenta nella PR i documenti toccati con il link al PDF; diventa rosso se qualcosa non compila |
-| `pubblica-sito.yml` | A ogni merge su `main` | Compila tutti i documenti, salva il PDF accanto a ogni `.tex` cambiato (commit del bot, serve la chiave `CHIAVE_PDF`: [GUIDA, sezione 8](GUIDA.md#8-impostazioni-da-fare-una-volta-sola-amministratori)) e pubblica il sito su GitHub Pages, diviso per milestone |
+| `pubblica-sito.yml` | A ogni merge su `main` e dopo i merge sul `poc` che eseguono i test | Compila tutti i documenti, salva il PDF accanto a ogni `.tex` cambiato (commit del bot, serve la chiave `CHIAVE_PDF`: [GUIDA, sezione 8](GUIDA.md#8-impostazioni-da-fare-una-volta-sola-amministratori)) e pubblica il sito su GitHub Pages, diviso per milestone, con la pagina [Requisiti e test](https://git-push-team.github.io/docs/tracciamento.html) |
+| `prove.yml` | A ogni pull request che tocca gli script del tracciamento | Esegue le loro prove automatiche |
 | `release-milestone.yml` | Su un tag `candidatura*`, `rtb*` o `pb*` | Crea una GitHub Release con i PDF della cartella di quella milestone |
 
 ## Membri

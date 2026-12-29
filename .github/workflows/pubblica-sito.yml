@@ -1,6 +1,7 @@
 # =====================================================================
 #  Pubblica il sito  --  parte a ogni modifica su main (cioè a ogni
-#  pull request unita) e si può lanciare a mano dalla scheda Actions.
+#  pull request unita), quando la CI del poc ha nuovi esiti dei test su
+#  main, e si può lanciare a mano dalla scheda Actions.
 #
 #  0. Aggiorna il registro delle modifiche: per ogni PR unita con
 #     un'etichetta di versione (correzione, contenuto, approvazione)
@@ -12,13 +13,20 @@
 #     Per poterlo fare su main protetto serve la chiave CHIAVE_PDF:
 #     GUIDA.md, sezione 8. Senza chiave il sito si pubblica lo stesso,
 #     ma i PDF accanto ai .tex non vengono salvati (compare un avviso).
-#  3. Pubblica i PDF su GitHub Pages: https://git-push-team.github.io/docs/
+#  3. Prepara la pagina "Requisiti e test" (site/tracciamento.html):
+#     requisiti dell'AdR, test del PoC che li citano e loro esito
+#     nell'ultima CI di main del repository poc (scripts/tracciamento.py).
+#     È solo informativa: se qualcosa manca la pagina lo dice e il sito
+#     si pubblica lo stesso.
+#  4. Pubblica i PDF su GitHub Pages: https://git-push-team.github.io/docs/
 # =====================================================================
 name: Pubblica il sito
 
 on:
   push:
     branches: [main]
+  repository_dispatch:
+    types: [esiti-poc]      # la CI del poc, dopo ogni merge su main che esegue i test
   workflow_dispatch:
 
 permissions:
@@ -98,6 +106,57 @@ jobs:
           else
             echo "::warning::Registro e PDF non salvati: main è cambiato durante la compilazione oppure la chiave non può scavalcare la protezione (GUIDA.md, sezione 8). Il prossimo merge li salverà. Il sito viene pubblicato lo stesso."
           fi
+
+      # ---------------------------------------------------------------
+      #  Pagina "Requisiti e test". Nessuno di questi passi può fermare
+      #  la pubblicazione: se uno non riesce, la pagina spiega cosa manca.
+      # ---------------------------------------------------------------
+      # Il token della GitHub App del gruppo legge gli artifact del repository
+      # poc: all'App serve il permesso Actions in lettura (GUIDA.md, sezione 8).
+      - name: Token per leggere la CI del PoC
+        id: token_poc
+        continue-on-error: true
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.GESTIONE_APP_ID }}    # va bene anche l'App ID
+          private-key: ${{ secrets.GESTIONE_APP_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: poc
+          permission-actions: read
+
+      # tracciamento.json dell'ultima esecuzione dei test su main del PoC
+      # (lo carica la CI del poc, passo "Salva gli esiti dei test").
+      - name: Scarica gli esiti dei test del PoC
+        id: esiti_poc
+        continue-on-error: true
+        env:
+          TOKEN_APP: ${{ steps.token_poc.outputs.token }}
+          TOKEN_REPO: ${{ github.token }}
+          REPO_POC: ${{ github.repository_owner }}/poc
+        run: >-
+          python3 scripts/scarica_esiti.py --repo "$REPO_POC"
+          --uscita .tracciamento/tracciamento.json
+
+      # I file di test allo stesso commit degli esiti, così file e righe
+      # coincidono; senza esiti, l'ultima versione di main.
+      - name: Scarica i test del PoC
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository_owner }}/poc
+          ref: ${{ steps.esiti_poc.outputs.commit || 'main' }}
+          path: .poc
+          sparse-checkout: concierge/test
+          persist-credentials: false
+
+      - name: Prepara la pagina Requisiti e test
+        continue-on-error: true
+        env:
+          REPO_POC: ${{ github.repository_owner }}/poc
+        run: >-
+          python3 scripts/tracciamento.py --poc .poc
+          --risultati .tracciamento/tracciamento.json
+          --repo-poc "$REPO_POC" --uscita site/tracciamento.html
 
       - name: Carica il sito
         uses: actions/upload-pages-artifact@v5
