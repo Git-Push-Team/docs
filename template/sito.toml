@@ -36,7 +36,8 @@ link = []
 
 [milestone.RTB]
 stato = "in corso"
-link = []
+# tracciamento.html la crea la CI (scripts/tracciamento.py)
+link = [ { testo = "Requisiti e test", url = "tracciamento.html" } ]
 
 [milestone.PB]
 stato = "da iniziare"
