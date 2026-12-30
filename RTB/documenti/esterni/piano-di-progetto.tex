@@ -2323,12 +2323,472 @@ riassume per ruolo con il relativo costo.
 \end{figure}
 
 \subsubsubsection{Consuntivo}
+La Tabella~\ref{tab:consuntivo-sprint-4} riporta le ore effettive per membro
+e ruolo; la Tabella~\ref{tab:consuntivo-economico-sprint-4} le riassume per
+ruolo con il relativo costo.
+
+% ---------------------------------------------------------------------
+% Tabelle copiate dal cruscotto (repository .github-private), generate
+% il 2026-12-30:
+%   tabelle/consuntivo-sprint-4.tex             ore per membro e ruolo
+%   tabelle/consuntivo-economico-sprint-4.tex   ore e costi per ruolo
+% ---------------------------------------------------------------------
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Consuntivo dello Sprint 4 (2026-12-14 -- 2026-12-27): ore effettive per membro e ruolo, tra parentesi lo scarto dal preventivo\label{tab:consuntivo-sprint-4}}
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    \intestazione{Membro} & \intestazione{Re} & \intestazione{Am} & \intestazione{An} & \intestazione{Pt} & \intestazione{Pr} & \intestazione{Ve} & \intestazione{Totale} \\
+    \midrule
+    \nome{biasini} & -- & -- & -- & -- & 11,5 & -- & 11,5 \\
+    \nome{cescobolla} & -- & -- & -- & 4,5 \scriptsize($-$0,5) & -- & -- & 4,5 \scriptsize($-$0,5) \\
+    \nome{corro} & -- & -- & -- & 3,25 \scriptsize($-$0,75) & -- & -- & 3,25 \scriptsize($-$0,75) \\
+    \nome{guglielmo} & 9 & -- & -- & -- & -- & -- & 9 \\
+    \nome{mazzurana} & -- & -- & 7,25 \scriptsize(+0,25) & -- & -- & -- & 7,25 \scriptsize(+0,25) \\
+    \nome{spagnoli} & -- & -- & -- & -- & -- & 6,86 \scriptsize($-$0,14) & 6,86 \scriptsize($-$0,14) \\
+    \midrule
+    \textbf{Totale ore} & 9 & -- & 7,25 & 7,75 & 11,5 & 6,86 & 42,36 \\
+    \textbf{Costo (\texteuro)} & 270,00 & -- & 181,25 & 193,75 & 172,50 & 102,90 & 920,40 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 4 -- Consuntivo economico per ruolo\label{tab:consuntivo-economico-sprint-4}}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \intestazione{Ruolo} & \intestazione{Ore} & \intestazione{Scarto ore} &
+      \intestazione{Costo} & \intestazione{Scarto costo} \\
+    \midrule
+    Responsabile & 9 & 0 & 270,00\,\texteuro & 0 \\
+    Amministratore & -- & -- & -- & -- \\
+    Analista & 7,25 & $+$0,25 & 181,25\,\texteuro & $+$6,25\,\texteuro \\
+    Progettista & 7,75 & $-$1,25 & 193,75\,\texteuro & $-$31,25\,\texteuro \\
+    Programmatore & 11,5 & 0 & 172,50\,\texteuro & 0 \\
+    Verificatore & 6,86 & $-$0,14 & 102,90\,\texteuro & $-$2,10\,\texteuro \\
+    \midrule
+    \textbf{Totale} & \textbf{42,36} & \textbf{$-$1,14} & \textbf{920,40\,\texteuro} & \textbf{$-$27,10\,\texteuro} \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  {\footnotesize Scarto = consuntivo $-$ preventivo: un valore positivo
+   indica più ore o più spesa del previsto.}
+\end{table}
+
+Il gruppo ha svolto 42,36 ore sulle 43,5 pianificate, pari al 97\,\%, con
+una spesa inferiore al preventivo di 27,10\,\texteuro. Lo scarto più ampio è
+quello dei Progettisti ($-$1,25 ore). Le ore di Responsabile e di
+Programmatore coincidono con il preventivo. Il lieve sforamento
+ritenuto possibile nella riunione del 2026-12-21 non si è verificato.
+
+\subsubsubsection{Risorse rimanenti e preventivo a finire}
+La Tabella~\ref{tab:rimanenti-sprint-4} riporta le ore e il budget ancora
+disponibili per ruolo dopo i primi quattro \glo[Sprint]{\textit{sprint}}.
+
+% ---------------------------------------------------------------------
+% Tabella copiata dal cruscotto: tabelle/rimanenti-sprint-4.tex
+% (ore consumate dall'inizio del progetto fino allo sprint 4).
+% ---------------------------------------------------------------------
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 4 -- Ore e budget rimanenti per ruolo\label{tab:rimanenti-sprint-4}}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \intestazione{Ruolo} & \intestazione{Ore consumate} & \intestazione{Ore rimanenti} &
+      \intestazione{Costo consumato} & \intestazione{Budget rimanente} \\
+    \midrule
+    Responsabile & 22,5 & 31,5 & 675,00\,\texteuro & 945,00\,\texteuro \\
+    Amministratore & 27,74 & 44,26 & 554,80\,\texteuro & 885,20\,\texteuro \\
+    Analista & 68,08 & 9,92 & 1.702,00\,\texteuro & 248,00\,\texteuro \\
+    Progettista & 29,25 & 72,75 & 731,25\,\texteuro & 1.818,75\,\texteuro \\
+    Programmatore & 26 & 106 & 390,00\,\texteuro & 1.590,00\,\texteuro \\
+    Verificatore & 38,75 & 75,25 & 581,25\,\texteuro & 1.128,75\,\texteuro \\
+    \midrule
+    \textbf{Totale} & \textbf{212,32} & \textbf{339,68} & \textbf{4.634,30\,\texteuro} & \textbf{6.615,70\,\texteuro} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La Tabella~\ref{tab:eac-sprint-4} riporta il preventivo a finire a chiusura
+dello \glo[Sprint]{\textit{sprint}} 4, sommando il costo maturato alle 317,5
+ore ancora pianificate negli \glo[Sprint]{\textit{sprint}} 5--10. Il costo
+finale atteso è di 10.779,30\,\texteuro{} ($-$470,70\,\texteuro{} rispetto al
+tetto invalicabile di 11.250,00\,\texteuro{}). Resta l'unico lieve scostamento
+positivo già rilevato nello \glo[Sprint]{\textit{sprint}} 3, quello del
+Programmatore ($+$1 ora, pari a $+$15,00\,\texteuro{}), da riassorbire nei
+periodi successivi. Gli indici \glo[Earned Value Management (EVM)]{EVM} dello
+\glo[Sprint]{\textit{sprint}} 4 vengono calcolati nel \textit{Piano di
+Qualifica} (\texttt{docs\#226}).
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 4 -- Preventivo a finire per ruolo\label{tab:eac-sprint-4}}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \intestazione{Ruolo} & \intestazione{Ore residue} & \intestazione{Ore a finire} &
+      \intestazione{Costo a finire} & \intestazione{Scarto} \\
+    \midrule
+    Responsabile   & 31,5 & 54     & 1.620,00\,\texteuro & 0 \\
+    Amministratore & 36   & 63,74  & 1.274,80\,\texteuro & $-$165,20\,\texteuro \\
+    Analista       & 7    & 75,08  & 1.877,00\,\texteuro & $-$73,00\,\texteuro \\
+    Progettista    & 66   & 95,25  & 2.381,25\,\texteuro & $-$168,75\,\texteuro \\
+    Programmatore  & 107  & 133    & 1.995,00\,\texteuro & $+$15,00\,\texteuro \\
+    Verificatore   & 70   & 108,75 & 1.631,25\,\texteuro & $-$78,75\,\texteuro \\
+    \midrule
+    \textbf{Totale} & \textbf{317,5} & \textbf{529,82} & \textbf{10.779,30\,\texteuro} & \textbf{$-$470,70\,\texteuro} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsubsection{Retrospettiva}
+La retrospettiva dello \glo[Sprint]{\textit{sprint}} si è svolta il
+2026-12-28, all'apertura dello \glo[Sprint]{\textit{sprint}} 5, ed è
+riportata nel verbale interno \texttt{VI-2026-12-28}. Nel periodo sono state
+chiuse 27 attività.
+
+\textbf{Obiettivi.} La Tabella~\ref{tab:obiettivi-sprint-4} riporta i
+dieci obiettivi dello \glo[Sprint]{\textit{sprint}}, tutti raggiunti. Comprende
+anche le
+azioni correttive e l'allineamento documentale, obiettivo aggiunto a
+\texttt{pianificazione.toml} il 2026-12-17, a periodo già iniziato.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 4 -- Obiettivi raggiunti\label{tab:obiettivi-sprint-4}}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \intestazione{Obiettivo} & \intestazione{Esito} \\
+    \midrule
+    Verbale interno del 14 dicembre & raggiunto: verbale scritto, verificato
+      e approvato (versione 1.0.0 del 2026-12-18) \\
+    \addlinespace
+    Aggiornamento di \texttt{pianificazione.toml} & raggiunto: inseriti
+      obiettivi e scadenze dello \glo[Sprint]{\textit{sprint}} 4 e assegnato
+      un solo ruolo per membro negli \glo[Sprint]{\textit{sprint}} 4--10 \\
+    \addlinespace
+    Piano di Progetto & raggiunto: aggiunti consuntivo, preventivo a finire e
+      retrospettiva dello \glo[Sprint]{\textit{sprint}} 3 e pianificazione
+      dello \glo[Sprint]{\textit{sprint}} 4 (versioni dalla 0.7.0 alla
+      0.8.2) \\
+    \addlinespace
+    Piano di Qualifica & raggiunto: aggiunti le metriche dello
+      \glo[Sprint]{\textit{sprint}} 3, i grafici di andamento e la tabella
+      delle azioni (versione 0.4.0 del 2026-12-20) \\
+    \addlinespace
+    Analisi dei Requisiti & raggiunto: integrati i chiarimenti del
+      2026-12-09 e completata la revisione secondo lo standard ISO/IEC/IEEE
+      29148:2018 rimandata dallo \glo[Sprint]{\textit{sprint}} 3 (versione
+      0.4.0 del 2026-12-18); allineati poi gli scenari di errore (versione
+      0.5.0 del 2026-12-20) \\
+    \addlinespace
+    \glo{PoC} T3: modello ed \glo{Embedding} & raggiunto: completate le porte
+      verso il modello e gli adattatori \glo{RubyLLM} scelti dalla
+      configurazione \\
+    \addlinespace
+    \glo{PoC} T5: server \glo{MCP} in lettura & raggiunto: completato il
+      server \glo{MCP} in lettura con identità sicura e comando di prova \\
+    \addlinespace
+    \glo{PoC} T4: conoscenza & raggiunto: completate l'importazione dei
+      documenti in porzioni citabili e le strategie full e \glo{RAG} \\
+    \addlinespace
+    Pianificazione degli \glo[Sprint]{\textit{sprint}} successivi e
+      presentazione del \glo{PoC} & raggiunto: definiti i passi fino al 31
+      gennaio (Diario di Bordo del 2026-12-21) e preparata la presentazione
+      per l'incontro con Eggon del 2026-12-23 \\
+    \addlinespace
+    Azioni correttive e allineamento documentale & raggiunto: aggiunte le
+      sezioni mancanti alle \textit{Norme di Progetto} (versione 0.7.0 del
+      2026-12-18) e concluse le correzioni emerse dal controllo di
+      conformità pre-RTB \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Rischi incontrati.} Dei rischi attesi se ne è verificato uno,
+già segnalato nel Diario di Bordo del 2026-12-21:
+\begin{itemize}
+  \item \textbf{RO8 -- Disallineamento tra documenti e artefatti di progetto}
+        (sezione~\ref{rischio:RO8}): dati, riferimenti e ruoli non erano
+        coerenti tra documenti, regolamento e pianificazione. Le azioni
+        correttive hanno richiesto più ore di lavoro sui documenti. Per
+        ridurre il rischio il gruppo adotta tre misure: liste di controllo più
+        stringenti per ogni processo documentale; una
+        \glo[Issue]{\textit{issue}} di analisi e riallineamento ogni due
+        settimane, a cura del Responsabile; un'unica fonte di verità per i
+        dati che cambiano spesso, come \glo[Requisito]{requisiti} e attività.
+\end{itemize}
+Gli altri rischi attesi (RO1, RO2, RT1, RT2, RT4 e RT6) non si sono verificati
+e non si sono presentati rischi imprevisti.
+
+\textbf{Altre difficoltà.} Lo \glo[Sprint]{\textit{sprint}} non prevedeva un
+Amministratore, perché la configurazione del \glo{repository} \texttt{poc} era
+considerata completa. La dashboard di tracciamento dei
+\glo[Requisito]{requisiti} è quindi rinviata allo
+\glo[Sprint]{\textit{sprint}} 5 (\texttt{poc\#49}).
+
+\textbf{Cosa ha funzionato.}
+\begin{itemize}
+  \item Le tappe T3, T5 e T4 del \glo{PoC} sono state completate nell'ordine
+        di priorità stabilito in apertura.
+  \item La revisione dell'Analisi dei Requisiti, rimasta aperta nello
+        \glo[Sprint]{\textit{sprint}} 3, è stata chiusa.
+  \item Il carico ridotto a 43,5 ore si è rivelato adeguato al periodo
+        festivo: il lavoro è rimasto entro le ore preventivate.
+  \item Ogni membro ha ricoperto un solo ruolo, come previsto dall'azione
+        correttiva decisa nello \glo[Sprint]{\textit{sprint}} 3.
+\end{itemize}
+
+\textbf{Cosa migliorare.} La Tabella~\ref{tab:azioni-sprint-4} raccoglie i
+miglioramenti concordati nella riunione del 2026-12-28 e le due azioni del
+\textit{Piano di Qualifica} ancora aperte. Le liste di controllo e il
+tracciamento nella \glo{CI} rispondono alle difficoltà appena descritte.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 4 -- Azioni di miglioramento con incaricato, scadenza e \textit{issue}\label{tab:azioni-sprint-4}}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xllc@{}}
+    \toprule
+    \intestazione{Azione di miglioramento} & \intestazione{Incaricato} &
+      \intestazione{Scadenza} & \intestazione{Issue} \\
+    \midrule
+    Migliorare processi e liste di controllo, per vedere subito che cosa è
+    stato fatto e che cosa resta da fare & \nome{guglielmo} & 2027-01-03 &
+      \texttt{docs\#222} \\
+    \addlinespace
+    Motivare le tecnologie scelte per il \glo{PoC} rispetto alle alternative &
+      \nome{spagnoli} & 2027-01-10 & \texttt{docs\#228} \\
+    \addlinespace
+    Tracciare con la \glo{CI} i \glo[Requisito]{requisiti} soddisfatti dai
+    test e quelli ancora da soddisfare & \nome{guglielmo} & 2027-01-10 &
+      \texttt{poc\#49} \\
+    \addlinespace
+    Rendere obbligatoria la scadenza nelle \glo[Issue]{\textit{issue}} e
+    aggiungere la notifica & \nome{guglielmo} & 2027-01-03 &
+      \texttt{docs\#212} \\
+    \addlinespace
+    Aggiornare \texttt{parole.txt} per eliminare i falsi positivi
+    dell'analisi dei testi & \nome{guglielmo} & 2027-01-03 &
+      \texttt{docs\#213} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Aggiornamento della pianificazione.} Nello
+\glo[Sprint]{\textit{sprint}} 5 il \glo{PoC} prosegue con le tappe T6, T7 e
+T8. Il monte ore resta di 43,5 ore, perché il periodo comprende ancora le
+festività. Le 1,14 ore non consumate non vengono recuperate: restano nel
+budget dei ruoli corrispondenti (Tabella~\ref{tab:rimanenti-sprint-4}).
+Dall'inizio del progetto il gruppo ha consumato 212,32 ore delle 234,5
+pianificate per i primi quattro \glo[Sprint]{\textit{sprint}}, pari al
+38,5\,\% del preventivo totale (552 ore), con un costo maturato di
+4.634,30\,\texteuro{} (41,2\,\% del budget complessivo).
+
+% ---------------------------------------------------------------------
+\subsubsection{Sprint 5: dal 2026-12-28 al 2027-01-10}\label{sec:sprint-5}
+% ---------------------------------------------------------------------
+
+\subsubsubsection{Panoramica e obiettivi}
+Il quinto \glo[Sprint]{\textit{sprint}} porta il \glo{PoC} al percorso
+completo, dalla domanda dell'utente alla risposta con le fonti, e prosegue i
+documenti in vista della RTB. Il periodo comprende ancora le festività,
+quindi il monte ore previsto resta di 43,5 ore, come stabilito nel calendario
+di massima (Sezione~\ref{sec:calendario}). Lo \glo[Sprint]{\textit{sprint}}
+si apre con la riunione interna del 2026-12-28, nella quale sono state
+concordate le attività. Gli obiettivi fissati sono:
+\begin{itemize}
+  \item \textbf{Verbale interno del 28 dicembre} (\texttt{docs\#227}):
+        stesura, verifica e approvazione del verbale della riunione di
+        apertura dello \glo[Sprint]{\textit{sprint}};
+  \item \textbf{Piano di Progetto: consuntivo dello sprint 4 e
+        pianificazione sprint 5} (\texttt{docs\#225}): aggiornamento del
+        documento con consuntivo, preventivo a finire, retrospettiva e
+        pianificazione;
+  \item \textbf{Piano di Qualifica: metriche dello sprint 4}
+        (\texttt{docs\#226}): calcolo e inserimento delle metriche dello
+        \glo[Sprint]{\textit{sprint}} 4 e aggiornamento del cruscotto;
+  \item \textbf{Piano di Qualifica: specifica dei test}
+        (\texttt{docs\#216}): specifica dei test di sistema, accettazione e
+        integrazione;
+  \item \textbf{Motivazione delle scelte tecnologiche} (\texttt{docs\#228}):
+        per ogni tecnologia del \glo{PoC}, spiegazione del perché è stata
+        preferita alle alternative;
+  \item \textbf{Miglioramento di processi e controlli} (\texttt{docs\#212},
+        \texttt{docs\#213}, \texttt{docs\#222}): scadenza obbligatoria nelle
+        \glo[Issue]{\textit{issue}}, riduzione dei falsi positivi
+        nell'analisi dei testi e liste di controllo più immediate;
+  \item \textbf{Tracciamento dei \glo[Requisito]{requisiti} nella \glo{CI}}
+        (\texttt{poc\#49}): elenco automatico dei
+        \glo[Requisito]{requisiti} soddisfatti dai test e di quelli ancora da
+        soddisfare;
+  \item \textbf{\glo{PoC} T6: \glo{Orchestratore}, \glo{API} e chat}
+        (\texttt{poc\#51}--\texttt{poc\#53}): conversazione con controllo
+        delle citazioni, accesso con utenti di prova, \glo{API} JSON e chat
+        minimale, con una prova del percorso completo sul modello vero;
+  \item \textbf{\glo{PoC} T7: traccia e valutazione}
+        (\texttt{poc\#54}--\texttt{poc\#56}): fonti, versioni e costi nella
+        traccia, esecuzione dei casi di valutazione e resoconto del confronto
+        tra full e \glo{RAG};
+  \item \textbf{\glo{PoC} T8: operazioni con conferma}
+        (\texttt{poc\#57}--\texttt{poc\#59}): saldi di ferie e permessi,
+        preparazione di inserimenti e cancellazioni con riepilogo da
+        confermare e invio a NEXUM.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+% Gantt: lo genera il cruscotto dagli obiettivi dello sprint 5 in
+% pianificazione.toml. Copiate gantt-sprint-5.tex da .github-private
+% (tabelle/) in tabelle/ e togliete il % dalle righe seguenti.
+%
+% La Figura~\ref{fig:gantt-sprint-5} mostra come gli obiettivi sono distribuiti
+% nei giorni dello \glo[Sprint]{\textit{sprint}}, insieme agli incontri
+% settimanali con Eggon. Ogni barra termina alla scadenza concordata nella
+% riunione del 2026-12-28; le tappe del \glo{PoC} si svolgono in sequenza.
+%
+% \input{tabelle/gantt-sprint-5}
+% ---------------------------------------------------------------------
+
+\subsubsubsection{Rischi attesi}
+Per il quinto \glo[Sprint]{\textit{sprint}} il gruppo prevede i seguenti rischi:
+\begin{itemize}
+  \item \textbf{RO1 -- Sovrapposizione con lezioni, esami e festività}
+        (sezione~\ref{rischio:RO1}): il gruppo potrebbe essere meno produttivo
+        durante le vacanze, per impegni personali dei componenti. Il carico è
+        già ridotto a 43,5 ore e ogni attività ha un incaricato e una
+        scadenza;
+  \item \textbf{RO2 -- Sottostima delle attività e ritardi}
+        (sezione~\ref{rischio:RO2}): le tre tappe del \glo{PoC} ricadono su un
+        solo Programmatore, con 7,5 ore pianificate. Le tappe seguono un
+        ordine di priorità esplicito (T6, T7, T8) e l'avanzamento è
+        monitorato sul cruscotto;
+  \item \textbf{RT1 -- Inesperienza con le tecnologie del capitolato}
+        (sezione~\ref{rischio:RT1}): \glo{Orchestratore}, chat e operazioni
+        con conferma vengono realizzati per la prima volta. Ogni tappa è
+        divisa in \glo[Issue]{\textit{issue}} piccole con test automatici;
+  \item \textbf{RT2 -- Qualità e affidabilità delle risposte del modello}
+        (sezione~\ref{rischio:RT2}): il percorso completo viene provato per la
+        prima volta con il modello vero. Il controllo delle citazioni e i casi
+        di valutazione della tappa T7 misurano le risposte rispetto alle
+        soglie confermate da Eggon;
+  \item \textbf{RT6 -- Uso di agenti e strumenti di generazione del codice}
+        (sezione~\ref{rischio:RT6}): il codice prodotto con il supporto di
+        agenti viene sempre letto, compreso e verificato in modo indipendente
+        prima dell'unione;
+  \item \textbf{RO8 -- Disallineamento tra documenti e artefatti di progetto}
+        (sezione~\ref{rischio:RO8}): \glo{PoC}, \textit{Piano di Progetto} e
+        \textit{Piano di Qualifica} vengono aggiornati in parallelo, e il
+        rischio si è già verificato nello \glo[Sprint]{\textit{sprint}} 4. Si
+        applicano le misure decise allora: liste di controllo più stringenti,
+        riallineamento ogni due settimane a cura del Responsabile e un'unica
+        fonte di verità per i dati che cambiano spesso.
+\end{itemize}
+
+\subsubsubsection{Ruoli assegnati}
+I ruoli del quinto \glo[Sprint]{\textit{sprint}} sono riportati nella
+Tabella~\ref{tab:ruoli-sprint-5}. Ciascun membro ricopre un solo ruolo.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 5 -- Ruoli assegnati\label{tab:ruoli-sprint-5}}
+  \begin{tabular}{@{}llr@{}}
+    \toprule
+    \intestazione{Ruolo} & \intestazione{Membro} & \intestazione{Ore pianificate} \\
+    \midrule
+    Responsabile   & \nome{cescobolla} & 4,5 \\
+    Amministratore & \nome{guglielmo}  & 6 \\
+    Analista       & \nome{biasini}    & 7 \\
+    Progettista    & \nome{spagnoli}   & 9 \\
+    Programmatore  & \nome{mazzurana}  & 7,5 \\
+    Verificatore   & \nome{corro}      & 9,5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Tutti i ruoli sono coperti. Torna l'Amministratore, assente nello
+\glo[Sprint]{\textit{sprint}} 4, per il miglioramento dei processi e la
+\glo{CI} di tracciamento. Il peso maggiore è sulla verifica (9,5 ore) e sulla
+progettazione (9 ore).
+
+\subsubsubsection{Preventivo}
+La Tabella~\ref{tab:preventivo-sprint-5} riporta le ore pianificate per
+membro e ruolo; la Tabella~\ref{tab:preventivo-economico-sprint-5} le
+riassume per ruolo con il relativo costo.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 5 -- Preventivo orario per membro e ruolo\label{tab:preventivo-sprint-5}}
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    \intestazione{Membro} & \intestazione{Re} & \intestazione{Am} & \intestazione{An} &
+      \intestazione{Pt} & \intestazione{Pr} & \intestazione{Ve} & \intestazione{Totale} \\
+    \midrule
+    \nome{biasini}    & --  & -- & 7  & -- & --  & --  & 7 \\
+    \nome{cescobolla} & 4,5 & -- & -- & -- & --  & --  & 4,5 \\
+    \nome{corro}      & --  & -- & -- & -- & --  & 9,5 & 9,5 \\
+    \nome{guglielmo}  & --  & 6  & -- & -- & --  & --  & 6 \\
+    \nome{mazzurana}  & --  & -- & -- & -- & 7,5 & --  & 7,5 \\
+    \nome{spagnoli}   & --  & -- & -- & 9  & --  & --  & 9 \\
+    \midrule
+    \textbf{Totale ore}         & 4,5    & 6      & 7      & 9      & 7,5    & 9,5    & 43,5 \\
+    \textbf{Costo (\texteuro)}  & 135,00 & 120,00 & 175,00 & 225,00 & 112,50 & 142,50 & 910,00 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sprint 5 -- Preventivo economico per ruolo\label{tab:preventivo-economico-sprint-5}}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    \intestazione{Ruolo} & \intestazione{Ore} & \intestazione{Quota ore} & \intestazione{Costo} \\
+    \midrule
+    Responsabile   & 4,5 & 10,3\,\% & 135,00\,\texteuro \\
+    Amministratore & 6   & 13,8\,\% & 120,00\,\texteuro \\
+    Analista       & 7   & 16,1\,\% & 175,00\,\texteuro \\
+    Progettista    & 9   & 20,7\,\% & 225,00\,\texteuro \\
+    Programmatore  & 7,5 & 17,2\,\% & 112,50\,\texteuro \\
+    Verificatore   & 9,5 & 21,8\,\% & 142,50\,\texteuro \\
+    \midrule
+    \textbf{Totale} & \textbf{43,5} & 100\,\% & \textbf{910,00\,\texteuro} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[x=0.32cm, y=0.62cm, font=\small]
+    % una barra per ruolo, lunga quanto le ore preventivate
+    \foreach \ruolo/\ore/\testo [count=\i] in
+      {Responsabile/4.5/4{,}5, Amministratore/6/6, Analista/7/7,
+       Progettista/9/9, Programmatore/7.5/7{,}5, Verificatore/9.5/9{,}5} {
+      \node[anchor=east] at (-0.4, -\i) {\ruolo};
+      \ifdim \ore pt > 0pt
+        \fill[gptaccento] (0, -\i-0.32) rectangle (\ore, -\i+0.32);
+      \fi
+      \node[anchor=west, text=gptinchiostro] at (\ore+0.3, -\i) {\testo\ h};
+    }
+    \draw[gptgrigio] (0, -0.4) -- (0, -6.6);
+  \end{tikzpicture}
+  \caption{Sprint 5 -- Ore preventivate per ruolo\label{fig:preventivo-sprint-5}}
+\end{figure}
+
+\subsubsubsection{Consuntivo}
 \textit{Da compilare alla chiusura dello \glo[Sprint]{\textit{sprint}}.}
 
 % ---------------------------------------------------------------------
 % Le tabelle si trovano nel cruscotto (repository .github-private):
-%   tabelle/consuntivo-sprint-4.tex             ore per membro e ruolo
-%   tabelle/consuntivo-economico-sprint-4.tex   ore e costi per ruolo
+%   tabelle/consuntivo-sprint-5.tex             ore per membro e ruolo
+%   tabelle/consuntivo-economico-sprint-5.tex   ore e costi per ruolo
 % Incollatele qui al posto della riga "Da compilare...".
 % ---------------------------------------------------------------------
 
@@ -2336,7 +2796,7 @@ riassume per ruolo con il relativo costo.
 \textit{Da compilare alla chiusura dello \glo[Sprint]{\textit{sprint}}.}
 
 % ---------------------------------------------------------------------
-% Tabella nel cruscotto: tabelle/rimanenti-sprint-4.tex
+% Tabella nel cruscotto: tabelle/rimanenti-sprint-5.tex
 % ---------------------------------------------------------------------
 
 \subsubsubsection{Retrospettiva}
